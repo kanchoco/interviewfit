@@ -1,0 +1,141 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(var(--header-h) * -1);
+  padding-top: var(--header-h);
+  /* 이미지가 없을 때의 CSS fallback */
+  background: linear-gradient(100deg, #ffffff 0%, #eef4fd 45%, #a9cbf2 100%);
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.bgImage {
+  object-fit: cover;
+  object-position: right center;
+}
+.bgFade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 30%, rgba(255, 255, 255, 0.5) 52%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 65%, rgba(255, 255, 255, 0.9) 100%);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  min-height: 340px;
+  padding-block: 56px 72px;
+}
+.withVisual .inner {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  min-height: 500px;
+  padding-block: 40px 56px;
+}
+.compact .inner {
+  min-height: 300px;
+  padding-block: 48px 56px;
+}
+
+.copy {
+  max-width: 760px;
+}
+.withVisual .copy {
+  max-width: 520px;
+}
+.titleLine {
+  display: block;
+}
+.eyebrow {
+  color: var(--brand);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.title {
+  font-size: clamp(40px, 3.8vw, 52px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+}
+.desc {
+  margin-top: 18px;
+  max-width: 460px;
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.65;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.visual {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .actions > a {
+    padding-inline: 18px;
+  }
+}
+
+/* 시안: 태블릿·모바일에서는 제품 미리보기를 생략하고 카피만 표시 */
+@media (max-width: 1023px) {
+  .withVisual .inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .visual {
+    display: none;
+  }
+  .inner,
+  .withVisual .inner,
+  .compact .inner {
+    min-height: 0;
+    padding-block: 48px 56px;
+  }
+  .bgFade {
+    background:
+      linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 45%, rgba(255, 255, 255, 0.3) 75%, rgba(255, 255, 255, 0.15) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.9) 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .inner,
+  .withVisual .inner,
+  .compact .inner {
+    padding-block: 32px 40px;
+  }
+  .eyebrow {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .title {
+    font-size: clamp(30px, 8.6vw, 36px);
+  }
+  .desc {
+    margin-top: 12px;
+    font-size: 15.5px;
+    max-width: 330px;
+  }
+  .actions {
+    margin-top: 24px;
+  }
+  .actions > a {
+    flex: 1 1 100%;
+  }
+  .bgFade {
+    background:
+      linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.85) 55%, rgba(255, 255, 255, 0.35) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.9) 100%);
+  }
+}

@@ -1,0 +1,75 @@
+.title {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ring {
+  position: relative;
+  flex: none;
+}
+.ringText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--brand-strong);
+}
+.ringText small {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.bars {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 4px;
+  font-size: 12px;
+}
+.barLabel {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.barState {
+  font-weight: 700;
+  font-size: 11.5px;
+}
+.good {
+  color: var(--success);
+}
+.warn {
+  color: var(--warning);
+}
+.barTrack {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--brand-soft);
+  overflow: hidden;
+}
+.barTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cta-from), var(--cta-to));
+}
+.footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}

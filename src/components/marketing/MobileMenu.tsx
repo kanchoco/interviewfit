@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { primaryNav, routes } from "@/config/routes";
+import { isCurrent } from "./HeaderNav";
 import styles from "./SiteHeader.module.css";
 
 export function MobileMenu() {
@@ -67,7 +68,12 @@ export function MobileMenu() {
           <ul>
             {primaryNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={styles.mobileLink} onClick={() => setOpen(false)}>
+                <Link
+                  href={item.href}
+                  className={`${styles.mobileLink} ${isCurrent(pathname, item.href) ? styles.navLinkCurrent : ""}`}
+                  aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
                 </Link>
               </li>

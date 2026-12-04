@@ -23,6 +23,22 @@ const defaults = {
   answerDesign: "preview",
   /** 무료 체험에 전문가 피드백 포함 여부 */
   freeExpertFeedback: "planned",
+  /** 같은 질문 재답변 비교 */
+  answerRetryCompare: "planned",
+  /** 텍스트 답변 입력 */
+  textAnswer: "preview",
+
+  /* ── 요금·결제 (정책 미확정) ── */
+  /** 무료 체험 (횟수·범위 미정) */
+  freeTrial: "planned",
+  /** 월 구독 결제 (월 9,900원은 기획 가격) */
+  monthlySubscription: "planned",
+  /** 전문가 코칭 (가격·횟수 미정) */
+  expertCoaching: "planned",
+  /** 단기 이용권 */
+  shortTermPass: "planned",
+  /** 기관·대학 라이선스 */
+  institutionLicense: "planned",
 } as const satisfies Record<string, Availability>;
 
 export type FeatureKey = keyof typeof defaults;

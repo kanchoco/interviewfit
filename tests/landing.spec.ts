@@ -48,8 +48,6 @@ test.describe("랜딩페이지", () => {
   });
 
   for (const [path, title] of [
-    ["/how-it-works", "이용 방법"],
-    ["/pricing", "요금제"],
     ["/login", "로그인"],
     ["/signup", "무료로 시작하기"],
     ["/terms", "이용약관"],

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { RefreshCw, X } from "lucide-react";
+import { ChevronRight, House, RefreshCw, X } from "lucide-react";
 
 /**
  * 제공된 아이콘 SVG(public/assets/icons/*.svg)의 path를 그대로 옮겨
  * currentColor로 색을 바꿀 수 있게 만든 인라인 아이콘.
- * 제공 세트에 없는 refresh, close만 lucide-react로 보충한다.
+ * 제공 세트에 없는 refresh, close, home, chevron-right만 lucide-react로 보충한다.
  */
 const provided = {
   bot: (
@@ -53,9 +53,13 @@ const provided = {
   "chevron-down": <path d="m6 9 6 6 6-6" />,
   "arrow-right": <path d="M4 12h15m-6-6 6 6-6 6" />,
   check: <path d="m5 12 4 4L19 6" />,
+  plane: <path d="M17 21v-8l5-3V8l-5 1-4-7h-2l1 8-6 2-3-2-1 1 3 5 7-1 3 6z" />,
+  building: (
+    <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
+  ),
 } satisfies Record<string, ReactNode>;
 
-const lucide = { refresh: RefreshCw, close: X } as const;
+const lucide = { refresh: RefreshCw, close: X, home: House, "chevron-right": ChevronRight } as const;
 
 export type IconName = keyof typeof provided | keyof typeof lucide;
 

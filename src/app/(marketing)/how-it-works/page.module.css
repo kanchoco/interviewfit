@@ -1,0 +1,16 @@
+.process {
+  padding-top: 64px;
+  padding-bottom: 48px;
+}
+.steps {
+  margin: 40px 0 48px;
+}
+@media (max-width: 767px) {
+  .process {
+    padding-top: 48px;
+    padding-bottom: 24px;
+  }
+  .steps {
+    margin: 28px 0 32px;
+  }
+}
