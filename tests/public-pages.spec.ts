@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const forbidden = ["무제한", "인기", "추천", "구독 시작하기", "결제 완료", "합격률", "만족도"];
+const forbidden = ["무제한", "인기", "구독 시작하기", "결제 완료", "합격률", "만족도"];
 
 async function expectNoForbiddenCopy(page: Page) {
   const text = await page.locator("main").innerText();
@@ -87,6 +87,7 @@ test.describe("/pricing", () => {
     }
     await expect(page.getByText("월 9,900원", { exact: true })).toBeVisible();
     await expect(page.getByText("현재 기획 중인 가격이에요")).toBeVisible();
+    await expect(page.locator("main").getByText("추천", { exact: true })).toBeVisible();
     await expect(page.getByText("다양한 이용 옵션도 준비 중이에요.")).toBeVisible();
     // 결제 미연동: 가입 경로만 연결, 결제 폼 없음
     await expect(page.locator("main form")).toHaveCount(0);

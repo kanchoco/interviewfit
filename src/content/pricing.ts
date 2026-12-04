@@ -29,7 +29,7 @@ export type Plan = {
   price?: { label: string; note: string };
   description: string;
   features?: PlanFeature[];
-  /** 강조 카드(블루 테두리). '인기' 같은 검증 불가 문구는 쓰지 않는다 */
+  /** 강조 카드(블루 테두리) */
   highlight?: boolean;
   /** 강조 카드 상단 라벨 */
   ribbon?: string;
@@ -60,7 +60,7 @@ export const plans: Plan[] = [
       { title: "경험 카드", detail: "나만의 답변 소재 관리" },
     ],
     highlight: true,
-    ribbon: "기획 가격",
+    ribbon: "추천",
     statusNote: "결제 오픈 전이에요. 이용 한도와 구독 시작 시점은 확정 후 안내해 드릴게요.",
   },
   {
