@@ -83,10 +83,6 @@
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
-.priceNote {
-  color: var(--text-muted);
-  font-size: 13px;
-}
 
 .desc {
   margin-top: 16px;

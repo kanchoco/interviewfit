@@ -86,7 +86,6 @@ test.describe("/pricing", () => {
       await expect(page.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
     }
     await expect(page.getByText("월 9,900원", { exact: true })).toBeVisible();
-    await expect(page.getByText("현재 기획 중인 가격이에요")).toBeVisible();
     await expect(page.locator("main").getByText("추천", { exact: true })).toBeVisible();
     await expect(page.getByText("다양한 이용 옵션도 준비 중이에요.")).toBeVisible();
     // 결제 미연동: 가입 경로만 연결, 결제 폼 없음
@@ -111,7 +110,7 @@ test.describe("/pricing", () => {
     await expect(first).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAttribute("role", "region");
-    await expect(panel).toContainText("기획 중인 가격");
+    await expect(panel).toContainText("월 9,900원");
 
     await page.keyboard.press("Space");
     await expect(first).toHaveAttribute("aria-expanded", "false");
