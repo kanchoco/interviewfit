@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { ChevronRight, House, RefreshCw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, RefreshCw, TriangleAlert, X } from "lucide-react";
 
 /**
  * 제공된 아이콘 SVG(public/assets/icons/*.svg)의 path를 그대로 옮겨
  * currentColor로 색을 바꿀 수 있게 만든 인라인 아이콘.
- * 제공 세트에 없는 refresh, close, home, chevron-right만 lucide-react로 보충한다.
+ * 제공 세트에 없는 refresh, close, chevron-right/left, alert만 lucide-react로 보충한다.
  */
 const provided = {
   bot: (
@@ -54,12 +54,58 @@ const provided = {
   "arrow-right": <path d="M4 12h15m-6-6 6 6-6 6" />,
   check: <path d="m5 12 4 4L19 6" />,
   plane: <path d="M17 21v-8l5-3V8l-5 1-4-7h-2l1 8-6 2-3-2-1 1 3 5 7-1 3 6z" />,
+  bell: <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />,
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M7 3v4M17 3v4M3 10h18" />
+    </>
+  ),
+  headphones: <path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h2a2 2 0 0 0 2-2z" />,
+  home: (
+    <>
+      <path d="m3 10 9-7 9 7v10H4V10" />
+      <path d="M9 20v-7h6v7" />
+    </>
+  ),
+  logout: <path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4" />,
+  play: <path d="m8 4 13 8-13 8z" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 5 5" />
+    </>
+  ),
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="m10 3-1 3-3 1-3 3v4l3 3 3 1 1 3h4l1-3 3-1 3-3v-4l-3-3-3-1-1-3z" />
+    </>
+  ),
+  stop: <rect x="6" y="6" width="12" height="12" rx="2" />,
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  trash: <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7" />,
+  volume: <path d="M3 9h4l5-5v16l-5-5H3zM16 9q4 3 0 6m3-9q7 6 0 12" />,
+  waveform: <path d="M3 10v4m3-7v10m3-13v16m3-11v6m3-13v20m3-15v10m3-7v4" />,
   building: (
     <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
   ),
 } satisfies Record<string, ReactNode>;
 
-const lucide = { refresh: RefreshCw, close: X, home: House, "chevron-right": ChevronRight } as const;
+const lucide = {
+  refresh: RefreshCw,
+  close: X,
+  "chevron-right": ChevronRight,
+  "chevron-left": ChevronLeft,
+  alert: TriangleAlert,
+} as const;
 
 export type IconName = keyof typeof provided | keyof typeof lucide;
 

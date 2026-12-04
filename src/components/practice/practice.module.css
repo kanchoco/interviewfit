@@ -1,0 +1,135 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #dce4f0;
+}
+.tab,
+.tabOn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-sub);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tabOn {
+  border-bottom-color: var(--brand);
+  color: var(--brand);
+  font-weight: 800;
+}
+.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.recoList {
+  display: grid;
+  gap: 10px;
+}
+.reco {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #dce4f0;
+}
+.recoIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.recoBody {
+  flex: 1;
+  min-width: 0;
+}
+.recoTitle {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.recoHint {
+  color: var(--text-sub);
+  font-size: 13.5px;
+}
+.recoReason {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+.recoReason b {
+  margin-right: 4px;
+  color: var(--brand);
+}
+.recoQ {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.disabledLink {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.picker {
+  display: grid;
+  gap: 12px;
+}
+.pickField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.pickField label {
+  font-size: 14px;
+  font-weight: 700;
+}
+.pickField select {
+  width: 100%;
+  min-width: 0;
+}
+.pickRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+}
+.wide {
+  width: 100%;
+  border-radius: 999px;
+}
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .reco {
+    flex-wrap: wrap;
+  }
+  .reco > a {
+    width: 100%;
+  }
+}

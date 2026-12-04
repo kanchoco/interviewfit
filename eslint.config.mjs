@@ -6,7 +6,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const compat = new FlatCompat({ baseDirectory: __dirname });
 
 const eslintConfig = [
-  { ignores: [".next/**", "node_modules/**", "test-results/**", "playwright-report/**", "screenshots/**", "next-env.d.ts"] },
+  { ignores: [".next/**", ".next-dev/**", ".data*/**", "node_modules/**", "test-results/**", "playwright-report/**", "screenshots/**", "next-env.d.ts"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 

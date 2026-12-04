@@ -5,7 +5,8 @@
 | `/` | 랜딩페이지 | `CLAUDE.md`, `references/landing-approved.png` |
 | `/how-it-works` | 이용 방법 | `CLAUDE_ADDON.md`, `references/how-it-works.png` |
 | `/pricing` | 요금제 | `CLAUDE_ADDON.md`, `references/pricing.png` |
-| `/login`, `/signup`, `/terms`, `/privacy` | 준비 중 화면 | `CLAUDE.md` |
+| `/login`, `/signup`, `/terms`, `/privacy` | 준비 중 화면 (개발 환경에서는 로컬 계정 시작 버튼) | `CLAUDE.md` |
+| `/dashboard` 외 로그인 이후 앱 | Phase 3 사용자 플랫폼 | `CLAUDE_APP.md`, `references/app/` |
 
 ## 스택
 - Next.js 15 (App Router) + TypeScript + CSS Modules
@@ -89,3 +90,68 @@ tests/landing.spec.ts
 - 실제 AI 평가, STT, 음성 지표, 꼬리질문
 - 이용약관·개인정보처리방침 실제 문서 게시
 - 사업자 정보(주소, 사업자번호, 고객센터)는 확정 후 푸터에 추가
+
+## Phase 3: 사용자 학습 플랫폼
+
+### 실행
+```bash
+npm install
+cp .env.example .env.local   # 필요한 값만 채우기
+npm run dev                  # http://localhost:3000/login → "로컬 개발 계정으로 시작"
+```
+- **인증**: 저장소에 실제 인증 공급자가 없어요. 개발 환경(`next dev`)에서만 로컬 개발 계정(쿠키)으로 앱에 들어갈 수 있고, 운영(`next start`)에서는 앱 영역이 항상 `/login`으로 차단돼요. 운영 배포 전에 `src/lib/auth`의 `getCurrentUser`를 실제 공급자로 교체해야 해요.
+- **저장소**: 개발 환경은 파일 저장소(`.data/db.json`, 음성은 `.data/audio/`, git 제외). 운영 DB는 `db/migrations/0001_user_platform.sql`(Postgres + RLS 제안 스키마)을 기준으로 `Repository` 인터페이스(`src/lib/db/types.ts`) 어댑터를 구현하면 돼요.
+- **전사·평가**: `OPENAI_API_KEY`가 있으면 제출 후 Whisper 전사 → 모델 평가(JSON schema, 근거 구절 원문 검증). 키가 없으면 녹음은 저장하고 '전사 미연동' 상태로 표시해요. 텍스트 답변은 규칙 기반 지표(언어 습관)만 계산하고 점수는 '측정 불가'.
+- **데모 모드**: 설정에서 켜고 끄며, 읽기 전용 샘플 데이터(실제 계정 데이터와 분리)를 보여줘요. 켜져 있으면 모든 앱 화면에 '샘플 데이터' 배너가 표시되고 쓰기 API는 409로 막혀요.
+
+### 환경변수
+| 이름 | 필수 | 설명 |
+|---|---|---|
+| `OPENAI_API_KEY` | 선택 | 음성 전사·AI 평가. 없으면 미연동 상태 |
+| `OPENAI_TRANSCRIBE_MODEL` | 선택 | 기본 `whisper-1` (길이·구간 타임스탬프 반환) |
+| `OPENAI_EVAL_MODEL` | 선택 | 기본 `gpt-4o-mini` |
+| `AUDIO_SIGNING_SECRET` | 운영 필수 | 음성 재생 서명 URL. 미설정 시 프로세스마다 임의 생성 |
+| `IF_DATA_DIR` | 선택 | 개발 파일 저장소 위치 (기본 `.data`) |
+| `AUTH_MODE` | 선택 | `disabled`면 개발 환경에서도 로컬 계정 끔 |
+
+### 구조
+```
+src/app/(app)/                 AppShell + 인증 가드, 8개 화면
+src/app/api/                   interviews, answers(전사·평가·음성), experiences, profile, consents, demo, account, dev-session
+src/config/airlines.ts         항공사 단일 source of truth (airlines.seed.json)
+src/config/interview-policy.ts 40~60초 권장, 60초 안내, 120초 안전 상한, 기본 3문항, 꼬리질문 1개
+src/domain/                    metrics(주간 집계·답변 시간), evaluation(습관·근거 검증), insights(취약점·추세), experience, interview
+src/lib/                       auth, db(파일/데모 저장소), storage(비공개 음성·서명 URL), ai(OpenAI REST), evaluation-service
+src/content/                   공통 연습 질문(questions), 평가 기준(rubrics)
+db/migrations/                 운영 DB 제안 스키마
+```
+
+### 지표 정의
+- **한 주 인터뷰 연습 누적 시간**: Asia/Seoul 월요일 00:00 ~ 현재, 제출된 음성 답변의 활성 녹음 시간 합(일시정지·대기 제외, 재답변 포함, 텍스트 제외, answer ID 중복 제거, 120초 상한). 지난주 같은 경과 구간과 비교하며 지난주 기록이 없으면 비교를 표시하지 않아요.
+- **답변 시간**: 초 단위 내림 기준 40~60초 권장, 미만 짧음, 초과 김, 음성 없음 측정 불가. 길이로 점수·합격을 판단하지 않아요.
+- **불필요한 언어 습관**: 습관어·불필요한 반복·장황한 연결 표현 후보(확신도 높음·보통만 집계). 지시어로 쓰인 '그', '저'는 제외. 전사에서 습관어가 지워졌을 수 있음을 표시.
+- **말하기 속도**: 전사 글자 수(공백·문장부호 제외) ÷ 활성 녹음 분. 기준이 검증되지 않아 적정 여부는 판단하지 않아요.
+- **활성 녹음 시간 검증**: 클라이언트 값을 [1초, 120초]로 제한해 저장하고, 전사 API가 길이를 돌려주면 그 값으로 다시 상한을 보정해요.
+
+### 테스트
+```bash
+npm run build && npm test     # unit + public(next start) + app(next dev, 가짜 마이크)
+```
+
+### Phase 3 시안과 다른 점
+| 항목 | 시안 | 구현 | 이유 |
+|---|---|---|---|
+| 대시보드 인사 | 다빈님, … | 표시 이름이 있을 때만 이름, 없으면 일반 인사 | 이름 하드코딩 금지 |
+| KPI | 3개 | 평가 점수가 있을 때만 4번째 카드 | 명세 4장 |
+| 피드백 리포트 점수 | 76점, 82/74/72 등 | 실제 평가값, 미연동이면 '측정 불가' | 임의 점수 금지 |
+| 답변 분석 '3회' 등 | 횟수 강조 | 후보 수는 보조 지표, 원문 구절과 함께 | 명세 7장 |
+| 반복 훈련 '연습하기' | 고정 목록 | 실제 기록에서 도출한 취약점과 추천 이유, 같은 질문 재답변 | 완료/횟수 조작 금지 |
+| 구독 관리(구 시안) | 무료 5회, 무제한, 인기 요금제 | 구독 없음·결제 오픈 예정, 무료/전문가 제공 예정 | 미확정 정책 |
+| 항공사 로고 | 각 사 로고 | 공통 plane 아이콘 + 이름 | 공식 로고 미확보 |
+
+### 미구현 / 제공 예정
+- 실제 회원가입·로그인 (인증 공급자), 운영 DB 어댑터, 객체 저장소
+- 결제·구독, 무료 체험 정책, 전문가 코칭·검토 요청 (UI는 비활성 + 제공 예정)
+- 항공사별 검수 질문·합격 데이터 (현재 모두 '공통 연습 질문')
+- 알림, AI 기반 꼬리질문 생성 (현재 질문 은행의 고정 꼬리질문)
+- 실제 OpenAI 호출은 이 환경에서 네트워크가 막혀 검증하지 못했어요 (키 없는 경로만 E2E 검증)
