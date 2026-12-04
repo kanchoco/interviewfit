@@ -20,7 +20,6 @@
 .preview {
   grid-area: preview;
   min-width: 0;
-  padding-top: 14px;
 }
 .checks {
   grid-area: checks;

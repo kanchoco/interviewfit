@@ -10,15 +10,16 @@ test.describe("랜딩페이지", () => {
     expect(await page.locator('script[type="application/ld+json"]').count()).toBe(0);
   });
 
-  test("다섯 기능 섹션과 화면 예시 라벨", async ({ page }) => {
+  test("다섯 기능 섹션", async ({ page }) => {
     await page.goto("/");
     const rows = page.locator("#features article");
     await expect(rows).toHaveCount(5);
     for (const t of ["데이터 기반 평가", "면접관 출신 인간 전문가 검증", "구체적인 맞춤형 피드백", "실전형 면접 연습", "나만의 답변 설계"]) {
       await expect(page.getByRole("heading", { level: 3, name: new RegExp(t) })).toBeVisible();
     }
-    // 프리뷰마다 '화면 예시' 표시 (히어로 포함 6개)
-    await expect(page.locator("figure", { hasText: "화면 예시" })).toHaveCount(6);
+    // 제품 미리보기 6개(히어로 포함), '화면 예시' 배지는 표시하지 않음
+    await expect(page.locator("main figure")).toHaveCount(6);
+    await expect(page.locator("main")).not.toContainText("화면 예시");
     // 확정되지 않은 약속 문구 금지
     await expect(page.locator("body")).not.toContainText("무제한");
     await expect(page.getByText("전문가 피드백 제공 예정")).toBeVisible();
