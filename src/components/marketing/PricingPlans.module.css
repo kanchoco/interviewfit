@@ -1,0 +1,330 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.card {
+  position: relative;
+  border-radius: 18px;
+  /* 카드 자체는 클릭 대상이 아니므로 hover 효과를 주지 않는다 */
+}
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+.plain {
+  padding: 36px 28px;
+  background: var(--bg-soft);
+  border: 1px solid var(--divider);
+}
+.highlight {
+  padding: 40px 32px 32px;
+  background: #fff;
+  border: 2px solid var(--brand);
+  box-shadow: var(--shadow-card);
+}
+.ribbon {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.icon {
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.badge {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 10px;
+}
+.price strong {
+  color: var(--brand);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.priceNote {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.desc {
+  margin-top: 16px;
+  color: var(--text-sub);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.highlight .desc {
+  margin-top: 12px;
+}
+
+.features {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  text-align: left;
+  width: 100%;
+  max-width: 320px;
+}
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+.features b {
+  color: var(--navy);
+  font-weight: 700;
+}
+.check {
+  flex: none;
+  margin-top: 3px;
+  color: var(--navy);
+}
+
+.cta {
+  width: 100%;
+  margin-top: 24px;
+}
+.ctaButton {
+  width: 100%;
+  border-radius: 999px;
+}
+.statusNote {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ───── 이용 옵션 안내 바 ───── */
+.options {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  max-width: 1040px;
+  margin: 28px auto 0;
+  padding: 20px 28px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+}
+.optionsIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--brand);
+}
+.optionsTitle {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.optionsDesc {
+  margin-top: 2px;
+  color: var(--text-sub);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.optionsFoot {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.optionsItems {
+  display: grid;
+  gap: 8px;
+}
+.optionsItems li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.optionIcon {
+  flex: none;
+  color: var(--brand);
+}
+.optionState {
+  margin-left: auto;
+  padding-left: 10px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* 태블릿: 단일 열. 무료·전문가 카드는 가로형 */
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    max-width: 720px;
+  }
+  .highlight {
+    order: 0;
+  }
+  .plain {
+    padding: 22px 26px;
+  }
+  .plain .cardInner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+  }
+  .plain .head {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .plain .icon {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    flex: none;
+  }
+  .plain .name {
+    font-size: 20px;
+  }
+  .plain .desc {
+    margin-top: 0;
+    font-size: 14.5px;
+  }
+  .highlight .cardInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "head features"
+      "price features"
+      "desc features"
+      "cta cta";
+    column-gap: 28px;
+    align-items: start;
+    text-align: left;
+  }
+  .highlight .head {
+    grid-area: head;
+    align-items: flex-start;
+  }
+  .highlight .price {
+    grid-area: price;
+    align-items: flex-start;
+  }
+  .highlight .desc {
+    grid-area: desc;
+  }
+  .highlight .features {
+    grid-area: features;
+    margin-top: 0;
+    max-width: none;
+    align-self: center;
+  }
+  .highlight .cta {
+    grid-area: cta;
+    text-align: center;
+  }
+  .options {
+    max-width: 720px;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .optionsItems {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 모바일: 모두 세로 쌓기 */
+@media (max-width: 767px) {
+  .plain {
+    padding: 18px;
+  }
+  .plain .cardInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .highlight {
+    padding: 30px 20px 22px;
+  }
+  .highlight .cardInner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "price"
+      "desc"
+      "features"
+      "cta";
+  }
+  .highlight .features {
+    margin-top: 16px;
+  }
+  .name {
+    font-size: 21px;
+  }
+  .price strong {
+    font-size: 30px;
+  }
+  .options {
+    padding: 18px;
+    gap: 14px;
+  }
+  .optionsIcon {
+    width: 44px;
+    height: 44px;
+  }
+  .optionsTitle {
+    font-size: 16.5px;
+  }
+  .optionsItems {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

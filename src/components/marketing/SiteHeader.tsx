@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Brand } from "@/components/ui/Brand";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { primaryNav, routes } from "@/config/routes";
+import { routes } from "@/config/routes";
+import { HeaderNav } from "./HeaderNav";
 import { MobileMenu } from "./MobileMenu";
 import styles from "./SiteHeader.module.css";
 
@@ -13,15 +14,7 @@ export function SiteHeader() {
         <Brand />
 
         <nav aria-label="주요 메뉴" className={styles.nav}>
-          <ul className={styles.navList}>
-            {primaryNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={styles.navLink}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <HeaderNav />
         </nav>
 
         <div className={styles.actions}>

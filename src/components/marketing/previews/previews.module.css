@@ -563,3 +563,192 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ───────── 이용 방법: 02 질문 화면(compact) ───────── */
+.voiceCompactBody {
+  display: grid;
+  gap: 12px;
+}
+.voiceQHead {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: -8px;
+}
+.voiceQCount {
+  color: var(--brand);
+  font-weight: 700;
+}
+.voiceModes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.modeLabel {
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+.modeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 12px;
+}
+.modeChipActive {
+  border-color: #b9cff3;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ───────── 이용 방법: 01 초기 설정 ───────── */
+.onbBody {
+  display: grid;
+  gap: 12px;
+}
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--divider);
+}
+.stepper li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.stepperNum {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.stepper_done {
+  color: var(--brand) !important;
+}
+.stepper_done .stepperNum {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.stepper_current {
+  color: var(--brand) !important;
+  font-weight: 700;
+}
+.onbPrompt {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.onbFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.fakeSelect {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.fakeSelect > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fakeSelectCaret {
+  flex: none;
+  color: var(--text-muted);
+}
+.onbExp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--border);
+}
+.onbExpLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.onbExpLabel em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.onbStar {
+  display: flex;
+  gap: 4px;
+}
+.onbStar b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11.5px;
+}
+
+/* ───────── 이용 방법: 03 분석 리포트 ───────── */
+.analysisBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.analysisSide {
+  padding-left: 16px;
+  border-left: 1px solid var(--divider);
+}
+
+@media (max-width: 767px) {
+  .analysisBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .analysisSide {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: 0;
+    border-top: 1px solid var(--divider);
+  }
+}
+@media (max-width: 380px) {
+  .onbFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

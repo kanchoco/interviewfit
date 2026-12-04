@@ -1,0 +1,26 @@
+.plans {
+  padding-top: 56px;
+}
+.plansBody {
+  margin-top: 44px;
+}
+.faq {
+  padding: 64px 0 56px;
+}
+.faqBody {
+  margin-top: 32px;
+}
+@media (max-width: 767px) {
+  .plans {
+    padding-top: 40px;
+  }
+  .plansBody {
+    margin-top: 32px;
+  }
+  .faq {
+    padding: 48px 0 40px;
+  }
+  .faqBody {
+    margin-top: 24px;
+  }
+}

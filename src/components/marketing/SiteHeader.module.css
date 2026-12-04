@@ -38,6 +38,21 @@
   font-weight: 600;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
+.navLinkCurrent {
+  position: relative;
+  color: var(--brand);
+  font-weight: 700;
+}
+.navList .navLinkCurrent::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+}
 .navLink:hover {
   color: var(--brand);
   background: rgba(232, 240, 252, 0.7);
@@ -102,6 +117,10 @@
   }
   .navLink {
     padding: 0 12px;
+  }
+  .navList .navLinkCurrent::after {
+    left: 12px;
+    right: 12px;
   }
 }
 
