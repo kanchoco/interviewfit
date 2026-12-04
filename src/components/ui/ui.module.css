@@ -1,0 +1,150 @@
+/* ───── Container ───── */
+.container {
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ───── Brand ───── */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand);
+  min-height: 44px;
+}
+.brandMark {
+  flex: none;
+}
+.brandText {
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .brandText {
+    font-size: 19px;
+  }
+}
+.brandWhite,
+.brandWhite .brandText {
+  color: #fff;
+}
+.brandSm {
+  gap: 8px;
+}
+.brandSm .brandText {
+  font-size: 17px;
+}
+
+/* ───── Button ───── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-btn);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.btnSm {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+  border-radius: 999px;
+}
+.btnIcon {
+  flex: none;
+}
+.btn_primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  box-shadow: 0 8px 20px -8px rgba(18, 69, 170, 0.6);
+}
+.btn_primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(18, 69, 170, 0.65);
+}
+.btn_secondary {
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--border);
+}
+.btn_secondary:hover {
+  border-color: #b9c9e4;
+  background: var(--bg-soft);
+}
+.btn_inverse {
+  color: var(--brand-strong);
+  background: #fff;
+  border-radius: 999px;
+}
+.btn_inverse:hover {
+  transform: translateY(-1px);
+  background: #f2f6fe;
+}
+.btn_inverse:focus-visible {
+  outline-color: #fff;
+}
+
+/* ───── PreviewFrame ───── */
+.frame {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.frameBadge {
+  position: absolute;
+  top: -13px;
+  right: 18px;
+  z-index: 2;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #eef2f8;
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.frameHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--divider);
+}
+.frameHeaderIcon {
+  color: var(--brand);
+  flex: none;
+}
+.frameTitle {
+  font-size: 15px;
+  font-weight: 700;
+}
+.frameBody {
+  padding: 16px 20px 20px;
+}
+@media (max-width: 767px) {
+  .frameHeader {
+    padding: 14px 16px 10px;
+  }
+  .frameBody {
+    padding: 14px 16px 16px;
+  }
+}

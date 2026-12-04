@@ -1,0 +1,75 @@
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 40px;
+  color: #fff;
+  /* 이미지가 없을 때의 CSS fallback */
+  background: linear-gradient(120deg, #0b1f4d 0%, #123a8a 60%, #2a5fc4 100%);
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.bgImage {
+  object-fit: cover;
+  object-position: center;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 90% at 50% 50%, rgba(8, 22, 58, 0.55) 0%, rgba(8, 22, 58, 0.15) 70%),
+    linear-gradient(180deg, rgba(11, 24, 54, 0.35), rgba(11, 24, 54, 0.2));
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding-block: 56px;
+  text-align: center;
+}
+.title {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.desc {
+  margin-top: 12px;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 16.5px;
+}
+.note {
+  margin-top: 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  font-weight: 600;
+}
+.button {
+  margin-top: 24px;
+  min-width: 220px;
+}
+@media (max-width: 767px) {
+  .cta {
+    margin-top: 16px;
+  }
+  .inner {
+    min-height: 280px;
+    padding-block: 48px;
+  }
+  .desc {
+    font-size: 15px;
+  }
+  .button {
+    width: 100%;
+    max-width: 320px;
+  }
+}

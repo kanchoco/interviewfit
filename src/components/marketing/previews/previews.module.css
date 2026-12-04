@@ -1,0 +1,565 @@
+/* ───────── 공통 ───────── */
+.blockTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.mutedIcon {
+  flex: none;
+  color: var(--text-muted);
+}
+.checkIcon {
+  flex: none;
+  color: var(--success);
+}
+.textGood {
+  color: var(--success);
+}
+.textDanger {
+  color: var(--danger);
+}
+.pendingTag {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff7ed;
+  border: 1px dashed #f4c58f;
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.miniTag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: var(--warning);
+  font-size: 11px;
+  font-weight: 700;
+}
+.sampleNote {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.sampleChip {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.headerMeta {
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* ───────── 01 평가 기준 ───────── */
+.rubricBody {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 150px;
+  gap: 0;
+  padding: 0;
+}
+.sideTabs {
+  padding: 14px 10px;
+  border-right: 1px solid var(--divider);
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.sideTabs li {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text-sub);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.sideTabDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  flex: none;
+}
+.sideTabs li.sideTabActive {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+.rubricMain {
+  padding: 16px 18px;
+}
+.checklist {
+  display: grid;
+  gap: 4px;
+}
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 12.5px;
+}
+.checklist li:last-child {
+  border-bottom: 0;
+}
+.checklist li svg {
+  margin-top: 2px;
+}
+.sources {
+  margin: 12px 12px 12px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.sources ul {
+  display: grid;
+  gap: 8px;
+}
+.sources li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-sub);
+}
+
+/* ───────── 02 전문가 검증 ───────── */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px 0 4px;
+}
+.flowStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 20px 10px 16px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--divider);
+  text-align: center;
+}
+.flowStepHi {
+  background: var(--brand-soft);
+  border-color: #b9cff3;
+}
+.flowBadge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.flowIcon {
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.flowStep:last-of-type .flowIcon {
+  color: var(--success);
+}
+.flowTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.flowSub {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.flowStepHi .flowSub {
+  color: var(--brand);
+}
+.flowArrow {
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+}
+
+/* ───────── 03 피드백 ───────── */
+.feedbackFrameBody {
+  padding: 0;
+}
+.topTabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--divider);
+  padding: 0 16px;
+}
+.topTabs li {
+  padding: 20px 4px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.topTabs li.topTabActive {
+  color: var(--brand);
+  font-weight: 700;
+  border-bottom-color: var(--brand);
+}
+.feedbackBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+.issues {
+  display: grid;
+  gap: 12px;
+}
+.issues li {
+  display: flex;
+  gap: 8px;
+}
+.issueDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+.dotDanger {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.14);
+}
+.dotWarn {
+  background: #ea8a1a;
+  box-shadow: 0 0 0 3px rgba(234, 138, 26, 0.16);
+}
+.issueTitle {
+  font-size: 13px;
+  font-weight: 700;
+}
+.issueText {
+  margin-top: 2px;
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.quoteBox {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--divider);
+}
+.quote {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffaf0;
+  border: 1px solid #f6e2b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.quote mark {
+  background: linear-gradient(transparent 45%, #fde68a 45%);
+  color: inherit;
+  padding: 0 1px;
+}
+
+/* ───────── 04 실전 연습 ───────── */
+.voiceBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.voiceQuestion {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--divider);
+}
+.voiceQText {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.voicePlayer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.voiceWave {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.voiceTime {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.voiceTime span {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.voicePause {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+}
+.voiceSide {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.metrics {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.metrics > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.metrics dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-sub);
+}
+.metrics dd {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.followUp {
+  padding-top: 10px;
+  border-top: 1px solid var(--divider);
+}
+.followUp .blockTitle {
+  margin-bottom: 6px;
+}
+.followUpText {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ───────── 05 경험 카드 ───────── */
+.expBody {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px;
+}
+.expList ul {
+  display: grid;
+  gap: 4px;
+}
+.expCount {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.expList li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text-sub);
+  font-size: 12.5px;
+}
+.expList li.expActive {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+.expCard {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--divider);
+  background: #fff;
+}
+.expCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.star {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.star > div {
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--divider);
+  text-align: center;
+}
+.star dt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.starKey {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand);
+  line-height: 1.2;
+}
+.starName {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+.star dd {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+/* ───────── 1024–1199: 2열이라 프리뷰 폭이 좁음 → 내용 재배치 ───────── */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .rubricBody {
+    grid-template-columns: 124px minmax(0, 1fr);
+  }
+  .sources {
+    grid-column: 1 / -1;
+    margin: 0 12px 12px;
+  }
+  .sources ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expBody {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .star {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ───────── Mobile: 내용 재배치 (글자 축소 대신) ───────── */
+@media (max-width: 767px) {
+  .rubricBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sideTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--divider);
+  }
+  .sideTabs li {
+    padding: 5px 10px;
+    border: 1px solid var(--divider);
+  }
+  .sideTabs li.sideTabActive {
+    border-color: #b9cff3;
+  }
+  .rubricMain {
+    padding: 14px 16px 4px;
+  }
+  .sources {
+    margin: 4px 14px 14px;
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-top: 14px;
+  }
+  .flowStep {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 14px;
+    text-align: left;
+    flex-wrap: wrap;
+  }
+  .flowIcon {
+    margin-bottom: 0;
+  }
+  .flowBadge {
+    left: auto;
+    right: 12px;
+    transform: none;
+  }
+  .flowArrow {
+    transform: rotate(90deg);
+  }
+
+  .feedbackBody {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 16px 16px;
+  }
+  .topTabs {
+    padding: 0 8px;
+  }
+
+  .headerMeta {
+    display: none;
+  }
+  .voiceBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .expBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .expList ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .expList li {
+    border: 1px solid var(--divider);
+  }
+  .expList li.expActive {
+    border-color: #b9cff3;
+  }
+  .star {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,33 @@
+.wrap {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--divider);
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: calc(100vh - var(--header-h) - 160px);
+  min-height: calc(100svh - var(--header-h) - 160px);
+  padding-block: 96px;
+  justify-content: center;
+}
+.badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+.title {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.desc {
+  max-width: 560px;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}

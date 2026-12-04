@@ -1,0 +1,133 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(var(--header-h) * -1);
+  padding-top: var(--header-h);
+  /* 이미지가 없을 때의 CSS fallback */
+  background: linear-gradient(100deg, #ffffff 0%, #eef4fd 45%, #a9cbf2 100%);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.bgImage {
+  object-fit: cover;
+  object-position: right center;
+}
+.bgFade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 28%, rgba(255, 255, 255, 0.55) 46%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  gap: 32px;
+  min-height: 540px;
+  padding-block: 48px 72px;
+}
+
+.copy {
+  max-width: 480px;
+}
+.eyebrow {
+  color: var(--brand);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.title {
+  font-size: clamp(44px, 4.2vw, 56px);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+}
+.titleLine {
+  display: block;
+}
+.lead {
+  margin-top: 20px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.desc {
+  margin-top: 14px;
+  color: var(--text-sub);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.visual {
+  position: relative;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .ctas > a {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    min-height: 0;
+    padding-block: 48px 64px;
+  }
+  .copy {
+    max-width: 640px;
+  }
+  .visual {
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .bgFade {
+    background:
+      linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 40%, rgba(255, 255, 255, 0.25) 75%, rgba(255, 255, 255, 0.85) 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    padding-block: 32px 48px;
+    gap: 40px;
+  }
+  .eyebrow {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .title {
+    font-size: clamp(32px, 9vw, 38px);
+  }
+  .lead {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .desc {
+    font-size: 15px;
+  }
+  .ctas {
+    margin-top: 24px;
+  }
+  .ctas > a {
+    flex: 1 1 100%;
+  }
+}

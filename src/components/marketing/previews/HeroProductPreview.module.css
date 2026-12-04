@@ -1,0 +1,331 @@
+.stage {
+  position: relative;
+  padding: 16px 0 40px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  left: 4px;
+  z-index: 3;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ───── Browser card ───── */
+.browser {
+  position: relative;
+  width: 78%;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(220, 229, 242, 0.9);
+  box-shadow: var(--shadow-float);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+.chrome {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--divider);
+  background: rgba(247, 249, 253, 0.9);
+}
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f87171;
+}
+.dots i:nth-child(2) {
+  background: #fbbf24;
+}
+.dots i:nth-child(3) {
+  background: #34d399;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 22px 22px;
+}
+.appBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 14px;
+}
+.appBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 13px;
+}
+.appMark {
+  color: var(--navy);
+}
+.appUser {
+  color: var(--brand);
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.progressLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand);
+  font-weight: 700;
+}
+.progressCount {
+  color: var(--text-sub);
+  font-weight: 600;
+}
+.progressTrack {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--brand-soft);
+  overflow: hidden;
+}
+.progressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+}
+
+.question {
+  width: 100%;
+  max-width: 360px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.55;
+}
+
+.micWrap {
+  margin: 18px 0 12px;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(36, 105, 239, 0.1);
+  box-shadow: 0 0 0 10px rgba(36, 105, 239, 0.05);
+}
+.mic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  box-shadow: 0 8px 18px -6px rgba(18, 69, 170, 0.6);
+}
+
+.waveRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wave {
+  width: auto;
+  height: 24px;
+}
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.timer span {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.donePill {
+  margin-top: 14px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ───── Report card ───── */
+.report {
+  position: absolute;
+  right: 0;
+  top: 22%;
+  width: 46%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-float);
+  z-index: 2;
+}
+.reportTitle {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.reportMain {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ring {
+  position: relative;
+  flex: none;
+}
+.ringText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--brand-strong);
+}
+.ringText small {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.bars {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 4px;
+  font-size: 12px;
+}
+.barLabel {
+  font-weight: 600;
+}
+.barState {
+  font-weight: 700;
+  font-size: 11.5px;
+}
+.good {
+  color: var(--success);
+}
+.warn {
+  color: var(--warning);
+}
+.barTrack {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--brand-soft);
+  overflow: hidden;
+}
+.barTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cta-from), var(--cta-to));
+}
+.oneLine {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.oneLineTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.oneLineText {
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.appMain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* 데스크톱에서만 시안처럼 살짝 기울인 원근감 */
+@media (min-width: 1024px) {
+  .browser {
+    transform: perspective(1800px) rotateY(-9deg) rotateX(3deg);
+    transform-origin: left center;
+  }
+  .report {
+    transform: perspective(1800px) rotateY(-6deg);
+  }
+  /* 분석 카드가 겹치는 오른쪽 영역을 비워 질문·타이머가 가려지지 않게 한다 */
+  .browser {
+    width: 76%;
+  }
+  .appMain {
+    padding-right: 22%;
+  }
+  .report {
+    width: 42%;
+    top: 26%;
+  }
+}
+
+@media (max-width: 767px) {
+  .stage {
+    padding: 14px 0 0;
+  }
+  .browser {
+    width: 100%;
+  }
+  .app {
+    padding: 12px 16px 44px;
+  }
+  .question {
+    font-size: 13.5px;
+    padding: 12px 14px;
+  }
+  .report {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: calc(100% - 24px);
+    margin: -28px 0 0 auto;
+  }
+}

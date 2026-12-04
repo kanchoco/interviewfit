@@ -1,0 +1,128 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid rgba(220, 229, 242, 0.6);
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin-left: -80px; /* 로고/액션 폭 차이를 보정해 시각적 중앙 정렬 */
+}
+.navList {
+  display: flex;
+  gap: 8px;
+}
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  color: var(--navy);
+  font-size: 15.5px;
+  font-weight: 600;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.navLink:hover {
+  color: var(--brand);
+  background: rgba(232, 240, 252, 0.7);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.login {
+  padding: 0 14px;
+}
+.actions .ctaMobile {
+  display: none;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+.menuButton:hover {
+  background: var(--brand-soft);
+}
+
+.mobilePanel {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  right: 0;
+  padding: 8px var(--gutter) 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 16px 32px -16px rgba(11, 24, 54, 0.25);
+}
+.mobilePanel[hidden] {
+  display: none;
+}
+.mobileLink {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--divider);
+  font-size: 16px;
+  font-weight: 600;
+}
+.mobilePanel li:last-child .mobileLink {
+  border-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .nav {
+    margin-left: 0;
+  }
+  .navLink {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    position: static;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nav,
+  .actions .login,
+  .actions .ctaDesktop {
+    display: none;
+  }
+  .actions .ctaMobile {
+    display: inline-flex;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .menuButton {
+    display: inline-flex;
+  }
+}
