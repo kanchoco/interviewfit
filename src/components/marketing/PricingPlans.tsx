@@ -31,7 +31,6 @@ function PlanCard({ plan }: { plan: Plan }) {
         {plan.price ? (
           <p className={styles.price}>
             <strong>{plan.price.label}</strong>
-            <span className={styles.priceNote}>{plan.price.note}</span>
           </p>
         ) : null}
 

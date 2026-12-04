@@ -26,7 +26,7 @@ export type Plan = {
   icon?: IconName;
   availability: FeatureKey;
   /** 가격이 확정되지 않았으면 생략 */
-  price?: { label: string; note: string };
+  price?: { label: string };
   description: string;
   features?: PlanFeature[];
   /** 강조 카드(블루 테두리) */
@@ -51,7 +51,7 @@ export const plans: Plan[] = [
     id: "monthly",
     name: "월 구독",
     availability: "monthlySubscription",
-    price: { label: "월 9,900원", note: "현재 기획 중인 가격이에요" },
+    price: { label: "월 9,900원" },
     description: "승무원 면접 준비에 필요한 핵심 기능을 하나의 구독으로 담을 예정이에요.",
     features: [
       { title: "AI 모의면접", detail: "항공사별 맞춤 질문" },
@@ -91,7 +91,7 @@ export const faqs: FaqItem[] = [
     id: "faq-features",
     question: "월 구독에는 어떤 기능이 포함되나요?",
     answer:
-      "항공사 맞춤 모의면접, 답변 구조·내용·전달력 분석, 피드백 리포트, 경험 카드 기능을 담을 예정이에요. 월 9,900원은 현재 기획 중인 가격이며, 최종 가격과 이용 한도는 출시 전에 확정해 안내해 드릴게요.",
+      "월 9,900원 구독에는 항공사 맞춤 모의면접, 답변 구조·내용·전달력 분석, 피드백 리포트, 경험 카드 기능이 포함될 예정이에요. 이용 한도 등 세부 내용은 출시 전에 안내해 드릴게요.",
   },
   {
     id: "faq-free",
