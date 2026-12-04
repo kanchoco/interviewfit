@@ -23,7 +23,6 @@
 .preview {
   grid-area: preview;
   min-width: 0;
-  padding-top: 14px; /* '화면 예시' 배지 공간 */
 }
 
 .heading {

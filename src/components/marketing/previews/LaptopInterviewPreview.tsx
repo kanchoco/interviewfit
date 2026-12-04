@@ -19,8 +19,7 @@ const sidebar: { icon: IconName; label: string; active?: boolean }[] = [
  */
 export function LaptopInterviewPreview() {
   return (
-    <figure className={styles.stage} aria-label="가상의 면접 화면 예시 (AI 생성 이미지 포함)">
-      <span className={styles.badge}>화면 예시 · AI 생성 이미지</span>
+    <figure className={styles.stage} aria-label="인터뷰핏 모의면접 화면">
 
       <div className={styles.laptop}>
         <div className={styles.screen}>
@@ -57,7 +56,7 @@ export function LaptopInterviewPreview() {
                 <div className={styles.video}>
                   <Image
                     src="/assets/previews/interview-avatar.webp"
-                    alt="가상의 면접 화면 예시"
+                    alt=""
                     width={1000}
                     height={750}
                     sizes="(min-width: 1024px) 320px, 1px"

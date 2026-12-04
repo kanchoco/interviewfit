@@ -11,8 +11,7 @@ import styles from "./HeroProductPreview.module.css";
 
 export function HeroProductPreview() {
   return (
-    <figure className={styles.stage} aria-label="인터뷰핏 모의면접 및 답변 분석 화면 예시">
-      <span className={styles.badge}>화면 예시</span>
+    <figure className={styles.stage} aria-label="인터뷰핏 모의면접 및 답변 분석 화면">
 
       {/* 면접 질문 카드 */}
       <div className={styles.browser}>

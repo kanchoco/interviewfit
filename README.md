@@ -56,7 +56,7 @@ tests/landing.spec.ts
 - 콘텐츠: `src/content/how-it-works.ts`, `src/content/pricing.ts`
 - 요금·기능 상태: `featureAvailability.ts`의 `freeTrial`, `monthlySubscription`, `expertCoaching`, `shortTermPass`, `institutionLicense`, `answerRetryCompare`, `textAnswer`
 - FAQ는 `button[aria-expanded]` + `role="region"` 패널(Client Component). 나머지는 Server Component
-- AI 생성 인물(`public/assets/previews/interview-avatar.webp`)은 이용 방법 히어로의 노트북 미리보기에만 사용하고 "화면 예시 · AI 생성 이미지"로 표시
+- AI 생성 인물(`public/assets/previews/interview-avatar.webp`)은 이용 방법 히어로의 노트북 미리보기에만 사용 (실제 면접관·합격생으로 소개하지 않음)
 
 ### Phase 2 시안과 다른 점
 | 항목 | 시안 | 구현 | 이유 |

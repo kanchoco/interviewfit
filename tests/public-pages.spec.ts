@@ -39,7 +39,7 @@ test.describe("헤더 내비게이션", () => {
 });
 
 test.describe("/how-it-works", () => {
-  test("구성, CTA, 화면 예시 라벨", async ({ page }) => {
+  test("구성과 CTA", async ({ page }) => {
     const res = await page.goto("/how-it-works");
     expect(res?.status()).toBe(200);
     await expect(page).toHaveTitle(/이용 방법/);
@@ -47,22 +47,22 @@ test.describe("/how-it-works", () => {
     await expect(page.locator("h1")).toContainText("나만의 AI 승무원");
     await expect(page.getByRole("heading", { level: 2, name: "이용 흐름, 이렇게 진행돼요." })).toBeVisible();
     await expect(page.locator("article[id^='step-']")).toHaveCount(4);
-    // 상세 미리보기 4개는 모두 '화면 예시'
-    await expect(page.locator("article[id^='step-'] figure", { hasText: "화면 예시" })).toHaveCount(4);
+    await expect(page.locator("article[id^='step-'] figure")).toHaveCount(4);
+    await expect(page.locator("main")).not.toContainText("화면 예시");
+    await expect(page.locator("main")).not.toContainText("AI 생성 이미지");
     await expect(page.locator('main a[href="/signup"]')).toHaveCount(2); // 히어로 + 하단 CTA
     await expect(page.getByRole("link", { name: /서비스 소개 보기/ })).toHaveAttribute("href", "/");
     await expect(page.getByText("제공 예정").first()).toBeVisible();
     await expectNoForbiddenCopy(page);
   });
 
-  test("데스크톱 노트북 미리보기와 AI 생성 이미지 표시", async ({ page }) => {
+  test("데스크톱 노트북 미리보기", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/how-it-works");
-    const laptop = page.getByRole("figure", { name: /가상의 면접 화면 예시/ });
+    const laptop = page.getByRole("figure", { name: "인터뷰핏 모의면접 화면" });
     await expect(laptop).toBeVisible();
-    await expect(laptop).toContainText("AI 생성 이미지");
     const img = laptop.locator("img");
-    await expect(img).toHaveAttribute("alt", "가상의 면접 화면 예시");
+    await expect(img).toHaveAttribute("alt", "");
     await expect(img).toHaveAttribute("width", "1000");
   });
 

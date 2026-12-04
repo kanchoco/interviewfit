@@ -6,20 +6,6 @@
   color: var(--navy);
 }
 
-.badge {
-  position: absolute;
-  top: -6px;
-  left: 4px;
-  z-index: 3;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border);
-  color: var(--text-sub);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 /* ───── Browser card ───── */
 .browser {
   position: relative;
