@@ -1,0 +1,81 @@
+[
+  {
+    "id": "ke",
+    "name": "대한항공",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "oz",
+    "name": "아시아나항공",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "tw",
+    "name": "트리니티항공",
+    "aliases": [
+      "티웨이항공"
+    ],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "yp",
+    "name": "에어프레미아",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "7c",
+    "name": "제주항공",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "lj",
+    "name": "진에어",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "ze",
+    "name": "이스타항공",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "bx",
+    "name": "에어부산",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "rs",
+    "name": "에어서울",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "rf",
+    "name": "에어로케이",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  },
+  {
+    "id": "we",
+    "name": "파라타항공",
+    "aliases": [],
+    "rubricStatus": "generic",
+    "enabled": true
+  }
+]

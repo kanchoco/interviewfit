@@ -6,3 +6,7 @@ next-env.d.ts
 test-results
 playwright-report
 screenshots
+.data
+.data-*
+.env*.local
+.next-dev

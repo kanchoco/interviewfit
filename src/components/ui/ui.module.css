@@ -97,6 +97,36 @@
   outline-color: #fff;
 }
 
+.btn_ghost {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+.btn_ghost:hover {
+  background: #dbe7fb;
+}
+.btn_danger {
+  color: #fff;
+  background: #c53030;
+}
+.btn_danger:hover {
+  background: #a82727;
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+button.btn {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+button.btn_secondary {
+  border: 1px solid var(--border);
+}
+
 /* ───── PreviewFrame ───── */
 .frame {
   position: relative;
