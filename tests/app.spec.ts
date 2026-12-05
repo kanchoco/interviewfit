@@ -5,6 +5,12 @@ import { expect, test, type Page } from "@playwright/test";
  * 전사·AI 평가 키는 비워서 '미연동' 경로와 규칙 기반 지표를 검증한다.
  */
 
+// 각 테스트가 만든 계정 데이터 정리 (Supabase로 실행할 때 DB에 남지 않도록)
+test.afterEach(async ({ page }) => {
+  await page.request.post("/api/demo", { data: { enabled: false } }).catch(() => undefined);
+  await page.request.delete("/api/account").catch(() => undefined);
+});
+
 async function login(page: Page, next = "/dashboard") {
   await page.goto(`/login?next=${encodeURIComponent(next)}`);
   await page.getByRole("button", { name: "로컬 개발 계정으로 시작" }).click();

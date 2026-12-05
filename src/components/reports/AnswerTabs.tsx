@@ -98,7 +98,9 @@ function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
             권장 {interviewPolicy.recommendedMinSec}~{interviewPolicy.recommendedMaxSec}초
           </p>
           {a.mode === "text" ? <p className={s.footnote}>텍스트 답변은 답변 시간을 측정하지 않아요.</p> : null}
-          {a.durationSource === "transcription" ? <p className={s.footnote}>전사 길이로 서버에서 확인한 값이에요.</p> : null}
+          {a.durationSource === "transcription" || a.durationSource === "audio_metadata" ? (
+            <p className={s.footnote}>{a.durationSource === "audio_metadata" ? "녹음 파일 길이로" : "전사 길이로"} 서버에서 확인한 값이에요.</p>
+          ) : null}
         </div>
         <div className={s.metricBox}>
           <p className={s.metricLabel}>

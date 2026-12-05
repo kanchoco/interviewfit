@@ -31,9 +31,9 @@ export default async function SettingsPage() {
         <section className={s.section} aria-labelledby="sec-account">
           <h2 id="sec-account">계정</h2>
           <p className={s.desc}>
-            {v.user.source === "dev"
-              ? "개발 환경의 로컬 계정이에요. 실제 회원가입·로그인은 아직 연결되지 않았어요."
-              : "로그인한 계정이에요."}
+            {v.user.source === "test"
+              ? "테스트 계정으로 이용 중이에요. 회원가입은 준비 중이에요."
+              : "개발 환경의 로컬 계정이에요. 실제 회원가입·로그인은 아직 연결되지 않았어요."}
           </p>
         </section>
       </div>

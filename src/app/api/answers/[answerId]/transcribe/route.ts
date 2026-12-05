@@ -21,8 +21,8 @@ export async function POST(_req: Request, { params }: Ctx) {
     const audio = await readAudio(answer.audioKey);
     const t = await transcribeAudio(audio, answer.audioMime ?? "audio/webm", answer.audioKey.split("/")[1]);
     if (!t.text) throw new Error("전사 결과가 비어 있어요. 다시 녹음해 주세요.");
-    // 서버 측 길이 검증: 전사 API가 돌려준 실제 길이로 상한 보정
-    const verified = t.durationSec ? Math.min(answer.activeMs ?? Infinity, Math.round(t.durationSec * 1000)) : answer.activeMs;
+    // 전사 API가 길이를 돌려주면(whisper-1) 한 번 더 상한 보정. gpt-transcribe는 길이를 주지 않아 업로드 시 검증값 유지
+    const verified = t.durationSec ? Math.min(answer.activeMs ?? Infinity, Math.round(t.durationSec * 1000) + 300) : answer.activeMs;
     const updated = await v.repo.updateAnswer(v.dataUserId, answerId, {
       transcript: t.text,
       transcriptSource: "stt",

@@ -146,3 +146,15 @@ export function dailyVoiceDuration(answers: CountableAnswer[], from: Date | null
   }
   return [...map.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, ms]) => ({ date, ms }));
 }
+
+/**
+ * 클라이언트가 보낸 활성 녹음 시간과 파일 길이를 비교해 서버 검증 값을 만든다.
+ * - 일시정지 구간은 녹음 파일에도 없으므로 두 값은 거의 같아야 한다.
+ * - 클라이언트 값이 파일보다 길면 파일 길이(+0.3초 허용)로 제한한다.
+ */
+export function verifiedActiveMs(clientMs: number, fileSec: number | null, capMs: number): { ms: number; source: "audio_metadata" | "client_clamped" } {
+  const clamped = Math.min(Math.max(0, Math.round(clientMs)), capMs);
+  if (fileSec === null) return { ms: clamped, source: "client_clamped" };
+  const fileMs = Math.round(fileSec * 1000);
+  return { ms: Math.min(clamped, fileMs + 300, capMs), source: "audio_metadata" };
+}

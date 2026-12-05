@@ -5,6 +5,7 @@ import { resolveQuestion } from "@/content/questions";
 import type { Answer } from "@/domain/interview";
 import { apiError, isResponse, rateLimit, requireViewer } from "@/lib/api";
 import { hasConsent } from "@/lib/consent";
+import { audioDurationSec, verifiedActiveMs } from "@/lib/audio-duration";
 import { saveAudio } from "@/lib/storage";
 
 type Ctx = { params: Promise<{ sessionId: string }> };
@@ -16,7 +17,7 @@ const MIN_ACTIVE_MS = 1000;
  * fields: questionId, mode(voice|text), idempotencyKey, activeMs(voice), parentAnswerId?, text(text), audio(File, voice)
  * - 같은 idempotencyKey는 기존 답변을 그대로 반환 (중복 저장 방지)
  * - 제출 이후 재답변은 parentAnswerId를 가진 새 answer row
- * - activeMs는 클라이언트 값을 신뢰하지 않고 [1초, 안전 상한]으로 제한해 저장한 뒤, 전사 결과 길이로 재검증
+ * - activeMs는 클라이언트 값을 신뢰하지 않고, 업로드 파일에서 읽은 실제 길이와 안전 상한(120초)으로 제한
  */
 export async function POST(req: Request, { params }: Ctx) {
   const v = await requireViewer({ write: true });
@@ -93,9 +94,12 @@ export async function POST(req: Request, { params }: Ctx) {
     if (!interviewPolicy.allowedAudioMimePrefixes.some((p) => mime.startsWith(p))) return apiError("BAD_MIME", "지원하지 않는 음성 형식이에요.", 415);
     const rawMs = Number(str("activeMs"));
     if (!Number.isFinite(rawMs) || rawMs < MIN_ACTIVE_MS) return apiError("TOO_SHORT", "녹음이 너무 짧아요.", 400);
-    const activeMs = Math.min(Math.round(rawMs), interviewPolicy.hardCapSec * 1000);
-    const audioKey = await saveAudio(v.dataUserId, answerId, Buffer.from(await file.arrayBuffer()), mime);
-    answer = { ...base, activeMs, durationSource: "client_clamped", audioKey, audioMime: mime, transcript: null, transcriptSource: null, status: "uploaded" };
+    const buf = Buffer.from(await file.arrayBuffer());
+    // 서버 검증: 파일에서 읽은 실제 길이로 클라이언트 값을 제한
+    const verified = verifiedActiveMs(rawMs, await audioDurationSec(buf, mime), interviewPolicy.hardCapSec * 1000);
+    if (verified.ms < MIN_ACTIVE_MS) return apiError("TOO_SHORT", "녹음이 너무 짧아요.", 400);
+    const audioKey = await saveAudio(v.dataUserId, answerId, buf, mime);
+    answer = { ...base, activeMs: verified.ms, durationSource: verified.source, audioKey, audioMime: mime, transcript: null, transcriptSource: null, status: "uploaded" };
   }
 
   // 꼬리질문은 처음 답할 때 세션 문항에 기록 (기본 문항당 최대 1개)

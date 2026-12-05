@@ -9,6 +9,8 @@ import { defineConfig } from "@playwright/test";
 const publicPort = Number(process.env.PORT ?? 3100);
 const appPort = Number(process.env.APP_PORT ?? 3101);
 const channel = process.env.PW_CHANNEL ?? "chrome";
+/** file(기본): 개발용 파일 저장소 / supabase: .env.local의 Supabase로 앱 E2E 실행 (npm run test:supabase) */
+const backend = process.env.TEST_BACKEND === "supabase" ? "supabase" : "file";
 
 export default defineConfig({
   testDir: "./tests",
@@ -36,14 +38,22 @@ export default defineConfig({
     },
   ],
   webServer: [
+    ...(backend === "file"
+      ? [
+          {
+            command: `npm run start -- -p ${publicPort}`,
+            port: publicPort,
+            reuseExistingServer: true,
+            timeout: 120_000,
+          },
+        ]
+      : []),
     {
-      command: `npm run start -- -p ${publicPort}`,
-      port: publicPort,
-      reuseExistingServer: true,
-      timeout: 120_000,
-    },
-    {
-      command: `rm -rf .data-test && NEXT_DIST_DIR=.next-dev IF_DATA_DIR=.data-test OPENAI_API_KEY= npx next dev -p ${appPort}`,
+      // 테스트는 여러 사용자가 필요하므로 AUTH_MODE=dev (계정마다 새 UUID)
+      command:
+        backend === "file"
+          ? `rm -rf .data-test && NEXT_DIST_DIR=.next-dev DATA_BACKEND=file AUTH_MODE=dev IF_DATA_DIR=.data-test OPENAI_API_KEY= GROQ_API_KEY= npx next dev -p ${appPort}`
+          : `NEXT_DIST_DIR=.next-dev DATA_BACKEND=supabase AUTH_MODE=dev OPENAI_API_KEY= GROQ_API_KEY= npx next dev -p ${appPort}`,
       port: appPort,
       reuseExistingServer: false,
       timeout: 180_000,

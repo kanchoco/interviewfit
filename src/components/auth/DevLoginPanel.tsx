@@ -6,10 +6,11 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import styles from "./DevLoginPanel.module.css";
 
 /**
- * 개발 환경 전용 로컬 계정 시작 패널.
- * 실제 회원가입·로그인(인증 공급자)은 아직 연동되지 않았으며 운영 환경에서는 표시되지 않는다.
+ * 테스트 계정(과제·시연) 또는 개발용 로컬 계정 시작 패널.
+ * 실제 회원가입·로그인은 아직 연동되지 않았다.
  */
-export function DevLoginPanel({ next, signedIn }: { next: string; signedIn: boolean }) {
+export function DevLoginPanel({ next, signedIn, mode }: { next: string; signedIn: boolean; mode: "test-account" | "dev" }) {
+  const test = mode === "test-account";
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -17,9 +18,9 @@ export function DevLoginPanel({ next, signedIn }: { next: string; signedIn: bool
   const start = async () => {
     setBusy(true);
     setError(null);
-    const res = await fetch("/api/dev-session", { method: "POST" });
+    const res = await fetch("/api/session", { method: "POST" });
     if (!res.ok) {
-      setError("로컬 계정을 만들지 못했어요.");
+      setError("시작하지 못했어요. 잠시 후 다시 시도해 주세요.");
       setBusy(false);
       return;
     }
@@ -29,9 +30,11 @@ export function DevLoginPanel({ next, signedIn }: { next: string; signedIn: bool
 
   return (
     <div className={styles.panel}>
-      <p className={styles.tag}>개발 환경 전용</p>
+      <p className={styles.tag}>{test ? "테스트 계정" : "개발 환경 전용"}</p>
       <p className={styles.desc}>
-        실제 회원가입·로그인은 아직 연결되지 않았어요. 개발 환경에서는 이 브라우저에만 저장되는 로컬 계정으로 앱 화면을 확인할 수 있어요.
+        {test
+          ? "회원가입은 준비 중이에요. 지금은 테스트 계정 하나로 모든 기능을 이용할 수 있어요."
+          : "실제 회원가입·로그인은 아직 연결되지 않았어요. 개발 환경에서는 이 브라우저에만 저장되는 로컬 계정으로 앱 화면을 확인할 수 있어요."}
       </p>
       {signedIn ? (
         <ButtonLink href={next} icon="arrow-right">
@@ -39,7 +42,7 @@ export function DevLoginPanel({ next, signedIn }: { next: string; signedIn: bool
         </ButtonLink>
       ) : (
         <Button onClick={start} disabled={busy} icon="arrow-right">
-          {busy ? "준비 중…" : "로컬 개발 계정으로 시작"}
+          {busy ? "준비 중…" : test ? "테스트 계정으로 시작" : "로컬 개발 계정으로 시작"}
         </Button>
       )}
       {error ? (
