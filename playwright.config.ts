@@ -52,8 +52,8 @@ export default defineConfig({
       // 테스트는 여러 사용자가 필요하므로 AUTH_MODE=dev (계정마다 새 UUID)
       command:
         backend === "file"
-          ? `rm -rf .data-test && NEXT_DIST_DIR=.next-dev DATA_BACKEND=file AUTH_MODE=dev IF_DATA_DIR=.data-test OPENAI_API_KEY= npx next dev -p ${appPort}`
-          : `NEXT_DIST_DIR=.next-dev DATA_BACKEND=supabase AUTH_MODE=dev OPENAI_API_KEY= npx next dev -p ${appPort}`,
+          ? `rm -rf .data-test && NEXT_DIST_DIR=.next-dev DATA_BACKEND=file AUTH_MODE=dev IF_DATA_DIR=.data-test OPENAI_API_KEY= GROQ_API_KEY= npx next dev -p ${appPort}`
+          : `NEXT_DIST_DIR=.next-dev DATA_BACKEND=supabase AUTH_MODE=dev OPENAI_API_KEY= GROQ_API_KEY= npx next dev -p ${appPort}`,
       port: appPort,
       reuseExistingServer: false,
       timeout: 180_000,

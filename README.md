@@ -101,15 +101,15 @@ npm run dev                  # http://localhost:3000/login → "로컬 개발 �
 ```
 - **인증**: 회원가입 기능은 없어요. `AUTH_MODE=test-account`면 테스트 계정 하나로 배포 환경에서도 동작하고, 설정하지 않으면 개발 환경에서만 브라우저별 로컬 계정을 써요. 실제 서비스 전에 `src/lib/auth`의 `getCurrentUser`를 실제 인증으로 교체해야 해요.
 - **저장소**: Supabase(아래 "Supabase 연결"). 환경변수가 없으면 개발 환경에서만 파일 저장소(`.data/`, git 제외)를 써요.
-- **전사·평가**: `OPENAI_API_KEY`가 있으면 제출 후 Whisper 전사 → 모델 평가(JSON schema, 근거 구절 원문 검증). 키가 없으면 녹음은 저장하고 '전사 미연동' 상태로 표시해요. 텍스트 답변은 규칙 기반 지표(언어 습관)만 계산하고 점수는 '측정 불가'.
+- **전사·평가**: `GROQ_API_KEY`(무료) 또는 `OPENAI_API_KEY`가 있으면 제출 후 전사 → 모델 평가(JSON schema, 근거 구절 원문 검증). 키가 없으면 녹음은 저장하고 '전사 미연동' 상태로 표시해요.
 - **데모 모드**: 설정에서 켜고 끄며, 읽기 전용 샘플 데이터(실제 계정 데이터와 분리)를 보여줘요. 켜져 있으면 모든 앱 화면에 '샘플 데이터' 배너가 표시되고 쓰기 API는 409로 막혀요.
 
 ### 환경변수
 | 이름 | 필수 | 설명 |
 |---|---|---|
-| `OPENAI_API_KEY` | 선택 | 음성 전사·AI 평가. 없으면 미연동 상태 |
-| `OPENAI_TRANSCRIBE_MODEL` | 선택 | 기본 `gpt-transcribe` (`whisper-1` 지정 시 구간 타임스탬프 포함, 2027-02-26 종료) |
-| `OPENAI_EVAL_MODEL` | 선택 | 기본 `gpt-6.1-terra`, 비용 절감 시 `gpt-6-luna` |
+| `GROQ_API_KEY` | 선택(권장) | 무료 티어로 전사(`whisper-large-v3`)·평가(`openai/gpt-oss-120b`). 없으면 미연동 상태 |
+| `OPENAI_API_KEY` | 선택 | 유료 대안. 전사 `gpt-transcribe`, 평가 `gpt-6.1-terra` (Groq 키가 있으면 Groq 우선) |
+| `AI_PROVIDER` / `AI_TRANSCRIBE_MODEL` / `AI_EVAL_MODEL` | 선택 | 공급자·모델 직접 지정 |
 | `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | 필수(운영) | Supabase 연결, 서버 전용 |
 | `TEST_ACCOUNT_ID` | 선택 | 테스트 계정 UUID |
 | `AUDIO_SIGNING_SECRET` | 운영 필수 | 음성 재생 서명 URL. 미설정 시 프로세스마다 임의 생성 |
@@ -166,7 +166,9 @@ npm run build && npm test     # unit + public(next start) + app(next dev, 가짜
 - 인증: 회원가입 기능 없이 `AUTH_MODE=test-account`로 테스트 계정 하나를 사용 (회원가입 화면은 시안 전달 후 진행)
 - 저장소 선택: Supabase 환경변수가 있으면 Supabase, 없으면 개발 환경에서만 `.data` 파일 저장소
 - 답변 시간 검증: 업로드한 음성 파일 길이를 서버에서 읽어(music-metadata) 클라이언트 값을 제한
-- AI 모델 기본값: 전사 `gpt-transcribe`, 평가 `gpt-6.1-terra` (`whisper-1`·`gpt-4o-mini`는 종료 예정이라 교체)
+- AI: 과제용 기본은 Groq 무료 티어 (`GROQ_API_KEY`). 전사 `whisper-large-v3`(구간 타임스탬프 포함), 평가 `openai/gpt-oss-120b`(strict JSON schema). OpenAI 키를 넣으면 `gpt-transcribe` + `gpt-6.1-terra`로 전환
+  - Groq 무료 한도(콘솔 기준 변동 가능): 전사 분당 20회·하루 2,000회·하루 음성 8시간, gpt-oss-120b 분당 8K·하루 200K 토큰 → 평가 하루 약 80건 안팎
+  - 한도를 넘으면 해당 답변은 '분석 실패'로 남고 리포트에서 다시 시도할 수 있어요
 
 | 명령 | 설명 |
 |---|---|
