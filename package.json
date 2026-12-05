@@ -8,10 +8,14 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:supabase": "TEST_BACKEND=supabase playwright test --project=app",
+    "db:check": "node scripts/db-check.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.84.0",
+    "music-metadata": "^13.0.5",
     "next": "^15.5.29",
     "pretendard": "^1.3.9",
     "react": "^19.3.1",

@@ -99,8 +99,8 @@ npm install
 cp .env.example .env.local   # 필요한 값만 채우기
 npm run dev                  # http://localhost:3000/login → "로컬 개발 계정으로 시작"
 ```
-- **인증**: 저장소에 실제 인증 공급자가 없어요. 개발 환경(`next dev`)에서만 로컬 개발 계정(쿠키)으로 앱에 들어갈 수 있고, 운영(`next start`)에서는 앱 영역이 항상 `/login`으로 차단돼요. 운영 배포 전에 `src/lib/auth`의 `getCurrentUser`를 실제 공급자로 교체해야 해요.
-- **저장소**: 개발 환경은 파일 저장소(`.data/db.json`, 음성은 `.data/audio/`, git 제외). 운영 DB는 `db/migrations/0001_user_platform.sql`(Postgres + RLS 제안 스키마)을 기준으로 `Repository` 인터페이스(`src/lib/db/types.ts`) 어댑터를 구현하면 돼요.
+- **인증**: 회원가입 기능은 없어요. `AUTH_MODE=test-account`면 테스트 계정 하나로 배포 환경에서도 동작하고, 설정하지 않으면 개발 환경에서만 브라우저별 로컬 계정을 써요. 실제 서비스 전에 `src/lib/auth`의 `getCurrentUser`를 실제 인증으로 교체해야 해요.
+- **저장소**: Supabase(아래 "Supabase 연결"). 환경변수가 없으면 개발 환경에서만 파일 저장소(`.data/`, git 제외)를 써요.
 - **전사·평가**: `OPENAI_API_KEY`가 있으면 제출 후 Whisper 전사 → 모델 평가(JSON schema, 근거 구절 원문 검증). 키가 없으면 녹음은 저장하고 '전사 미연동' 상태로 표시해요. 텍스트 답변은 규칙 기반 지표(언어 습관)만 계산하고 점수는 '측정 불가'.
 - **데모 모드**: 설정에서 켜고 끄며, 읽기 전용 샘플 데이터(실제 계정 데이터와 분리)를 보여줘요. 켜져 있으면 모든 앱 화면에 '샘플 데이터' 배너가 표시되고 쓰기 API는 409로 막혀요.
 
@@ -108,11 +108,13 @@ npm run dev                  # http://localhost:3000/login → "로컬 개발 �
 | 이름 | 필수 | 설명 |
 |---|---|---|
 | `OPENAI_API_KEY` | 선택 | 음성 전사·AI 평가. 없으면 미연동 상태 |
-| `OPENAI_TRANSCRIBE_MODEL` | 선택 | 기본 `whisper-1` (길이·구간 타임스탬프 반환) |
-| `OPENAI_EVAL_MODEL` | 선택 | 기본 `gpt-4o-mini` |
+| `OPENAI_TRANSCRIBE_MODEL` | 선택 | 기본 `gpt-transcribe` (`whisper-1` 지정 시 구간 타임스탬프 포함, 2027-02-26 종료) |
+| `OPENAI_EVAL_MODEL` | 선택 | 기본 `gpt-6.1-terra`, 비용 절감 시 `gpt-6-luna` |
+| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | 필수(운영) | Supabase 연결, 서버 전용 |
+| `TEST_ACCOUNT_ID` | 선택 | 테스트 계정 UUID |
 | `AUDIO_SIGNING_SECRET` | 운영 필수 | 음성 재생 서명 URL. 미설정 시 프로세스마다 임의 생성 |
 | `IF_DATA_DIR` | 선택 | 개발 파일 저장소 위치 (기본 `.data`) |
-| `AUTH_MODE` | 선택 | `disabled`면 개발 환경에서도 로컬 계정 끔 |
+| `AUTH_MODE` | 선택 | `test-account`(과제·시연), `dev`(개발 기본), `disabled` |
 
 ### 구조
 ```
@@ -123,7 +125,7 @@ src/config/interview-policy.ts 40~60초 권장, 60초 안내, 120초 안전 상�
 src/domain/                    metrics(주간 집계·답변 시간), evaluation(습관·근거 검증), insights(취약점·추세), experience, interview
 src/lib/                       auth, db(파일/데모 저장소), storage(비공개 음성·서명 URL), ai(OpenAI REST), evaluation-service
 src/content/                   공통 연습 질문(questions), 평가 기준(rubrics)
-db/migrations/                 운영 DB 제안 스키마
+supabase/migrations/           Supabase 스키마 (테이블, RLS, 비공개 버킷)
 ```
 
 ### 지표 정의
@@ -155,3 +157,18 @@ npm run build && npm test     # unit + public(next start) + app(next dev, 가짜
 - 항공사별 검수 질문·합격 데이터 (현재 모두 '공통 연습 질문')
 - 알림, AI 기반 꼬리질문 생성 (현재 질문 은행의 고정 꼬리질문)
 - 실제 OpenAI 호출은 이 환경에서 네트워크가 막혀 검증하지 못했어요 (키 없는 경로만 E2E 검증)
+
+## Supabase 연결 (과제용 테스트 계정)
+
+- DB: Supabase Postgres. 스키마 `supabase/migrations/20261205000000_interviewfit_init.sql`, 연결 순서는 `supabase/README.md`
+- 접근: 서버(Route Handler, Server Component)만 service role 키로 접근. 브라우저에는 Supabase 키를 노출하지 않고, RLS(정책 없음)로 anon 접근을 막음. 모든 쿼리에 `user_id` 조건
+- 음성: 비공개 버킷 `interview-audio`, 재생은 소유권 확인 + 5분 서명 URL
+- 인증: 회원가입 기능 없이 `AUTH_MODE=test-account`로 테스트 계정 하나를 사용 (회원가입 화면은 시안 전달 후 진행)
+- 저장소 선택: Supabase 환경변수가 있으면 Supabase, 없으면 개발 환경에서만 `.data` 파일 저장소
+- 답변 시간 검증: 업로드한 음성 파일 길이를 서버에서 읽어(music-metadata) 클라이언트 값을 제한
+- AI 모델 기본값: 전사 `gpt-transcribe`, 평가 `gpt-6.1-terra` (`whisper-1`·`gpt-4o-mini`는 종료 예정이라 교체)
+
+| 명령 | 설명 |
+|---|---|
+| `npm run db:check` | 테이블·버킷·RLS 점검 (`-- --write`로 쓰기 왕복) |
+| `npm run test:supabase` | 앱 E2E를 Supabase에 연결해 실행 |

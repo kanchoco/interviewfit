@@ -8,8 +8,10 @@ import type { ResolvedQuestion } from "@/content/questions";
  *
  * 환경변수
  *   OPENAI_API_KEY           필수
- *   OPENAI_TRANSCRIBE_MODEL  기본 whisper-1 (verbose_json으로 길이·구간 타임스탬프 반환)
- *   OPENAI_EVAL_MODEL        기본 gpt-4o-mini
+ *   OPENAI_TRANSCRIBE_MODEL  기본 gpt-transcribe (파일 전사 권장 모델, 텍스트만 반환)
+ *                            whisper-1을 지정하면 verbose_json으로 길이·구간 타임스탬프도 받는다 (2027-02-26 종료 예정)
+ *   OPENAI_EVAL_MODEL        기본 gpt-6.1-terra (structured outputs), 비용 절감 시 gpt-6-luna
+ *   OPENAI_EVAL_REASONING    기본 low (none | low | medium | high)
  */
 export class NotConfiguredError extends Error {
   constructor(what: string) {
@@ -35,14 +37,17 @@ export type Transcription = {
 export async function transcribeAudio(data: Buffer, mime: string, filename: string): Promise<Transcription> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw new NotConfiguredError("음성 전사");
-  const model = process.env.OPENAI_TRANSCRIBE_MODEL ?? "whisper-1";
+  const model = process.env.OPENAI_TRANSCRIBE_MODEL ?? "gpt-transcribe";
+  const whisper = model.startsWith("whisper");
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(data)], { type: mime }), filename);
   form.append("model", model);
-  form.append("language", "ko");
-  form.append("response_format", "verbose_json");
   // 습관어를 지우지 않고 받아쓰도록 유도 (완전히 보장되지는 않음)
-  form.append("prompt", "음, 어, 그... 같은 말버릇도 들리는 그대로 받아 적어 주세요.");
+  form.append("prompt", "객실승무원 모의면접에서 지원자가 한국어로 답변한 녹음입니다. '음', '어', '그...' 같은 말버릇과 반복도 들리는 그대로 받아 적어 주세요.");
+  if (whisper) {
+    form.append("language", "ko");
+    form.append("response_format", "verbose_json");
+  }
   const res = await fetch(`${API}/audio/transcriptions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}` },
@@ -104,7 +109,8 @@ export async function evaluateAnswer(input: {
 }): Promise<{ raw: unknown; model: string }> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw new NotConfiguredError("AI 평가");
-  const model = process.env.OPENAI_EVAL_MODEL ?? "gpt-4o-mini";
+  const model = process.env.OPENAI_EVAL_MODEL ?? "gpt-6.1-terra";
+  const effort = process.env.OPENAI_EVAL_REASONING ?? "low";
   const system = [
     "당신은 객실승무원 모의면접 연습 답변을 평가하는 코치입니다.",
     `평가 기준(${currentRubric.label}, ${currentRubric.version}):`,
@@ -123,7 +129,8 @@ export async function evaluateAnswer(input: {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model,
-      temperature: 0.2,
+      reasoning_effort: effort,
+      max_completion_tokens: 4000,
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },

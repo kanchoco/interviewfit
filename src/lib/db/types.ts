@@ -35,7 +35,7 @@ export type Consent = {
  * 운영 DB(Postgres + RLS, db/migrations 참고)로 교체할 때 이 인터페이스만 구현하면 된다.
  */
 export interface Repository {
-  readonly kind: "file" | "demo";
+  readonly kind: "file" | "demo" | "supabase";
 
   getProfile(userId: string): Promise<Profile | null>;
   upsertProfile(userId: string, patch: Partial<Pick<Profile, "displayName" | "targetAirlineId">>): Promise<Profile>;

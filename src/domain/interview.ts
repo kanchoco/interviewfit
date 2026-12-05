@@ -79,7 +79,7 @@ export type Answer = {
   /** 서버 검증을 거친 활성 녹음 시간 (ms). 텍스트 답변은 null */
   activeMs: number | null;
   /** activeMs 검증 근거 */
-  durationSource: "client_clamped" | "transcription" | null;
+  durationSource: "client_clamped" | "transcription" | "audio_metadata" | null;
   submittedAt: string;
   audioKey: string | null;
   audioMime: string | null;
