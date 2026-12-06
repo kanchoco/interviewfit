@@ -35,7 +35,7 @@ export type Consent = {
  * 운영 DB(Postgres + RLS, db/migrations 참고)로 교체할 때 이 인터페이스만 구현하면 된다.
  */
 export interface Repository {
-  readonly kind: "file" | "demo" | "supabase";
+  readonly kind: "file" | "supabase";
 
   getProfile(userId: string): Promise<Profile | null>;
   upsertProfile(userId: string, patch: Partial<Pick<Profile, "displayName" | "targetAirlineId">>): Promise<Profile>;
@@ -66,8 +66,4 @@ export interface Repository {
   deleteAllUserData(userId: string): Promise<void>;
 }
 
-export class DemoReadOnlyError extends Error {
-  constructor() {
-    super("데모 모드에서는 저장할 수 없어요.");
-  }
-}
+

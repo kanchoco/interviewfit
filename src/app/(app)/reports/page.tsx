@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card, EmptyState, PageBanner, Pill } from "@/components/app/ui";
+import { Card, EmptyState, PageBanner, Pill, SampleNotice } from "@/components/app/ui";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { getAirline } from "@/config/airlines";
@@ -21,6 +21,7 @@ export default async function ReportsPage() {
   return (
     <>
       <PageBanner compact title="피드백 리포트" description="모의면접 답변에 대한 분석과 개선 방향을 확인하세요." />
+      {withAnswers.some((x) => x.isSample) ? <SampleNotice /> : null}
       <Card title="면접 기록" icon="file" id="history">
         {withAnswers.length === 0 ? (
           <EmptyState icon="file" title="아직 기록이 없습니다" description="모의면접에서 답변을 제출하면 이곳에서 리포트를 볼 수 있어요." action={<ButtonLink href={routes.interviewSetup}>모의면접 시작</ButtonLink>} />
@@ -39,6 +40,7 @@ export default async function ReportsPage() {
                       <small>{dateFmt.format(new Date(ses.createdAt))}</small>
                     </span>
                     <span className={s.historyMeta}>답변 {as.length}개</span>
+                    {ses.isSample ? <Pill tone="planned">샘플</Pill> : null}
                     {pending ? <Pill tone="warn">분석 대기 {pending}</Pill> : <Pill tone="good">분석 완료</Pill>}
                     <Icon name="chevron-right" size={18} />
                   </Link>

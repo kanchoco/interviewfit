@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card, EmptyState, MetricCard, PageBanner, Pill } from "@/components/app/ui";
+import { Card, EmptyState, MetricCard, PageBanner, Pill, SampleNotice } from "@/components/app/ui";
 import a from "@/components/app/app.module.css";
 import { TargetAirlineForm } from "@/components/settings/TargetAirlineForm";
 import { ButtonLink } from "@/components/ui/Button";
@@ -8,7 +8,8 @@ import { Icon } from "@/components/ui/Icon";
 import { getAirline } from "@/config/airlines";
 import { interviewPolicy, interviewTypes } from "@/config/interview-policy";
 import { routes } from "@/config/routes";
-import { questions, resolveQuestion } from "@/content/questions";
+import { questionLookup, questions } from "@/content/questions";
+import { rubricLabel } from "@/content/rubrics";
 import { findWeaknesses, joinEvaluations, recentAverageDuration, recentAverageScore, recentHabits, weaknessMeta } from "@/domain/insights";
 import { classifyAnswerDuration, durationClassLabel, formatDuration, weeklyVoiceDuration } from "@/domain/metrics";
 import { requirePageViewer } from "@/lib/viewer";
@@ -36,8 +37,10 @@ export default async function DashboardPage() {
   const name = profile?.displayName;
 
   const diff = weekly.previousSamePeriodMs === null ? null : weekly.currentMs - weekly.previousSamePeriodMs;
+  const lookup = questionLookup(sessions);
+  const hasSample = sessions.some((x) => x.isSample);
   const recommendation = weaknesses[0]
-    ? { question: resolveQuestion(weaknesses[0].target.questionId), reason: weaknesses[0].reason, href: `/interview/${weaknesses[0].target.sessionId}?retry=${weaknesses[0].target.id}` }
+    ? { question: lookup(weaknesses[0].target.questionId), reason: weaknesses[0].reason, href: `/interview/${weaknesses[0].target.sessionId}?retry=${weaknesses[0].target.id}` }
     : null;
   const starter = questions.find((q) => q.id === "b-intro-1")!;
 
@@ -58,6 +61,7 @@ export default async function DashboardPage() {
         description="꾸준한 연습 기록이 쌓이면 나에게 필요한 연습을 추천해 드려요."
       />
 
+      {hasSample ? <SampleNotice /> : null}
       <section aria-labelledby="kpi-title" className={s.kpis}>
         <h2 id="kpi-title" className="sr-only">
           학습 지표
@@ -72,7 +76,7 @@ export default async function DashboardPage() {
           }
         />
         {score ? (
-          <MetricCard icon="chart" label="최근 평균 평가 점수" value={`${score.value}점`} sub={`최근 평가 ${score.count}개 평균 · 검증 전 연습용 기준`} note="합격 가능성을 뜻하지 않아요." />
+          <MetricCard icon="chart" label="최근 평균 평가 점수" value={`${score.value}점`} sub={`최근 평가 ${score.count}개 평균 · ${rubricLabel(score.rubricVersion)}`} note="합격 가능성을 뜻하지 않아요." />
         ) : null}
         <MetricCard
           icon="chat"
@@ -130,6 +134,7 @@ export default async function DashboardPage() {
                         <span className={s.rowMeta}>
                           답변 {count}개 · {dateFmt.format(new Date(ses.createdAt))}
                         </span>
+                        {ses.isSample ? <Pill tone="planned">샘플</Pill> : null}
                         <Pill tone={ses.status === "completed" ? "good" : ses.status === "cancelled" ? "neutral" : "brand"}>
                           {ses.status === "completed" ? "완료" : ses.status === "cancelled" ? "취소" : "진행 중"}
                         </Pill>
@@ -171,7 +176,7 @@ export default async function DashboardPage() {
                 "아직 목표 항공사를 정하지 않았어요."
               )}
             </p>
-            <TargetAirlineForm current={profile?.targetAirlineId ?? null} disabled={v.demo} />
+            <TargetAirlineForm current={profile?.targetAirlineId ?? null} />
             <p className={s.hint}>항공사별 검수 질문이 준비되기 전까지는 공통 연습 질문으로 연습해요.</p>
           </Card>
 

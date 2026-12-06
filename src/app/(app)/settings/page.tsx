@@ -5,6 +5,7 @@ import { TargetAirlineForm } from "@/components/settings/TargetAirlineForm";
 import { getAirline } from "@/config/airlines";
 import { hasConsent } from "@/lib/consent";
 import { consentPurposes } from "@/lib/db/types";
+import { getAuthStore } from "@/lib/auth/store";
 import { requirePageViewer } from "@/lib/viewer";
 import s from "@/components/settings/settings.module.css";
 
@@ -12,7 +13,13 @@ export const metadata: Metadata = { title: "설정" };
 
 export default async function SettingsPage() {
   const v = await requirePageViewer();
-  const [profile, consents] = await Promise.all([v.repo.getProfile(v.dataUserId), v.repo.listConsents(v.dataUserId)]);
+  const [profile, consents, accountConsents] = await Promise.all([
+    v.repo.getProfile(v.dataUserId),
+    v.repo.listConsents(v.dataUserId),
+    getAuthStore()?.listAccountConsents(v.user.id) ?? Promise.resolve([]),
+  ]);
+  const marketing = accountConsents.find((c) => c.purpose === "marketing")?.agreed ?? false;
+  const joined = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }).format(new Date(v.user.createdAt));
   const target = getAirline(profile?.targetAirlineId);
   return (
     <>
@@ -21,20 +28,32 @@ export default async function SettingsPage() {
         <section className={s.section} aria-labelledby="sec-target">
           <h2 id="sec-target">목표 항공사</h2>
           <p className={s.desc}>현재: {target ? target.name : "선택 안 함"}</p>
-          <TargetAirlineForm current={profile?.targetAirlineId ?? null} disabled={v.demo} />
+          <TargetAirlineForm current={profile?.targetAirlineId ?? null} />
         </section>
         <SettingsPanel
           displayName={profile?.displayName ?? null}
           consents={Object.fromEntries(consentPurposes.map((p) => [p, hasConsent(consents, p)]))}
-          demo={v.demo}
+          marketing={marketing}
         />
         <section className={s.section} aria-labelledby="sec-account">
           <h2 id="sec-account">계정</h2>
-          <p className={s.desc}>
-            {v.user.source === "test"
-              ? "테스트 계정으로 이용 중이에요. 회원가입은 준비 중이에요."
-              : "개발 환경의 로컬 계정이에요. 실제 회원가입·로그인은 아직 연결되지 않았어요."}
-          </p>
+          <dl className={s.kv}>
+            <div>
+              <dt>아이디</dt>
+              <dd>{v.user.username}</dd>
+            </div>
+            <div>
+              <dt>이메일</dt>
+              <dd>
+                {v.user.email} {v.user.emailVerified ? "(확인됨)" : "(이메일 확인 기능 준비 중)"}
+              </dd>
+            </div>
+            <div>
+              <dt>가입일</dt>
+              <dd>{joined}</dd>
+            </div>
+          </dl>
+          <p className={s.desc}>비밀번호 변경·재설정은 이메일 발송 기능이 연결된 뒤 제공돼요.</p>
         </section>
       </div>
     </>

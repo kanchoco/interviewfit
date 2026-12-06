@@ -16,7 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!viewer) redirect("/login?next=/dashboard");
   const profile = await viewer.repo.getProfile(viewer.dataUserId);
   return (
-    <AppShell displayName={profile?.displayName ?? null} demo={viewer.demo}>
+    <AppShell displayName={profile?.displayName ?? viewer.user.username}>
       {children}
     </AppShell>
   );

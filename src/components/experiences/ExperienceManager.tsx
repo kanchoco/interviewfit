@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { EmptyState } from "@/components/app/ui";
+import { EmptyState, Pill } from "@/components/app/ui";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { routes } from "@/config/routes";
@@ -15,11 +15,11 @@ import s from "./experiences.module.css";
 type Mode = { kind: "view" } | { kind: "create" } | { kind: "edit"; id: string };
 
 /** 경험 카드 목록·선택·작성·수정·삭제 */
-export function ExperienceManager({ initial, startNew, demo }: { initial: Experience[]; startNew: boolean; demo: boolean }) {
+export function ExperienceManager({ initial, startNew }: { initial: Experience[]; startNew: boolean }) {
   const router = useRouter();
   const [items, setItems] = useState(initial);
   const [selectedId, setSelectedId] = useState<string | null>(initial[0]?.id ?? null);
-  const [mode, setMode] = useState<Mode>(startNew && !demo ? { kind: "create" } : { kind: "view" });
+  const [mode, setMode] = useState<Mode>(startNew ? { kind: "create" } : { kind: "view" });
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -92,7 +92,12 @@ export function ExperienceManager({ initial, startNew, demo }: { initial: Experi
                   <Icon name="folder" size={18} />
                   <span>
                     <b>{e.title}</b>
-                    {e.tags.length ? <small>{e.tags.map((t) => `#${t}`).join(" ")}</small> : null}
+                    {e.tags.length || e.isSample ? (
+                      <small>
+                        {e.tags.map((t) => `#${t}`).join(" ")}
+                        {e.isSample ? `${e.tags.length ? " · " : ""}샘플` : ""}
+                      </small>
+                    ) : null}
                   </span>
                 </button>
               </li>
@@ -114,12 +119,13 @@ export function ExperienceManager({ initial, startNew, demo }: { initial: Experi
             <div className={s.paneHead}>
               <h2>
                 <Icon name="folder" size={19} /> {selected.title}
+                {selected.isSample ? <Pill tone="planned">샘플</Pill> : null}
               </h2>
               <div className={s.headActions}>
-                <Button size="sm" variant="secondary" icon="pen" iconFirst onClick={() => setMode({ kind: "edit", id: selected.id })} disabled={demo}>
+                <Button size="sm" variant="secondary" icon="pen" iconFirst onClick={() => setMode({ kind: "edit", id: selected.id })}>
                   수정
                 </Button>
-                <Button size="sm" variant="secondary" icon="trash" iconFirst onClick={() => setConfirmDelete(true)} disabled={demo}>
+                <Button size="sm" variant="secondary" icon="trash" iconFirst onClick={() => setConfirmDelete(true)}>
                   삭제
                 </Button>
               </div>
@@ -171,7 +177,7 @@ export function ExperienceManager({ initial, startNew, demo }: { initial: Experi
 
       {mode.kind === "view" ? (
         <div className={s.fabRow}>
-          <Button icon="plus" iconFirst onClick={() => setMode({ kind: "create" })} disabled={demo}>
+          <Button icon="plus" iconFirst onClick={() => setMode({ kind: "create" })}>
             새 경험 카드 작성
           </Button>
         </div>

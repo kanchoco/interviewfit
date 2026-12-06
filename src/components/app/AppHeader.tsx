@@ -54,7 +54,7 @@ export function AppHeader({ displayName }: { displayName: string | null }) {
   }, [drawer, account, closeDrawer]);
 
   const logout = async () => {
-    await fetch("/api/session", { method: "DELETE" });
+    await fetch("/api/auth/logout", { method: "POST" });
     router.push(routes.home);
     router.refresh();
   };

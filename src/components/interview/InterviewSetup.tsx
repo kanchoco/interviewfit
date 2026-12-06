@@ -18,10 +18,9 @@ type Props = {
   targetAirlineId: string | null;
   experiences: Pick<Experience, "id" | "title" | "tags">[];
   voiceConsented: boolean;
-  demo: boolean;
 };
 
-export function InterviewSetup({ targetAirlineId, experiences, voiceConsented, demo }: Props) {
+export function InterviewSetup({ targetAirlineId, experiences, voiceConsented }: Props) {
   const router = useRouter();
   const [airline, setAirline] = useState(targetAirlineId ?? "");
   const [saveTarget, setSaveTarget] = useState(!targetAirlineId);
@@ -73,7 +72,7 @@ export function InterviewSetup({ targetAirlineId, experiences, voiceConsented, d
             </span>
             {airline && airline !== targetAirlineId ? (
               <label className={s.check}>
-                <input type="checkbox" checked={saveTarget} onChange={(e) => setSaveTarget(e.target.checked)} disabled={demo} />
+                <input type="checkbox" checked={saveTarget} onChange={(e) => setSaveTarget(e.target.checked)} />
                 목표 항공사로 저장
               </label>
             ) : null}
@@ -156,7 +155,7 @@ export function InterviewSetup({ targetAirlineId, experiences, voiceConsented, d
             {inputMode === "voice" ? (
               <div className={s.voiceSetup}>
                 <label className={s.check}>
-                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} disabled={voiceConsented || demo} />
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} disabled={voiceConsented} />
                   <span>
                     <b>음성 녹음 보관·처리 동의 (필수)</b>
                     <small>
@@ -209,8 +208,7 @@ export function InterviewSetup({ targetAirlineId, experiences, voiceConsented, d
           <p className={s.muted}>
             {interviewPolicy.timerGuideSec}초가 지나도 계속 답할 수 있어요. 안전을 위해 {interviewPolicy.hardCapSec}초가 되면 녹음을 멈추고 저장 안내를 드려요.
           </p>
-          {demo ? <p className={s.errText}>데모 모드에서는 면접을 시작할 수 없어요. 설정에서 데모 모드를 꺼 주세요.</p> : null}
-          {missing.length && !demo ? (
+          {missing.length ? (
             <ul className={s.missing} aria-label="시작 전 확인할 항목">
               {missing.map((m) => (
                 <li key={m}>{m}</li>
@@ -222,7 +220,7 @@ export function InterviewSetup({ targetAirlineId, experiences, voiceConsented, d
               {error}
             </p>
           ) : null}
-          <Button onClick={start} disabled={demo || busy || missing.length > 0} icon="arrow-right" className={s.startBtn}>
+          <Button onClick={start} disabled={busy || missing.length > 0} icon="arrow-right" className={s.startBtn}>
             {busy ? "준비 중…" : "면접 시작하기"}
           </Button>
         </div>

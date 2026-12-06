@@ -1,0 +1,3518 @@
+{
+  "schemaVersion": 1,
+  "description": "모든 데이터는 발표용 합성 예시. 실제 합격생 및 실제 음성 기록 아님.",
+  "anchorDate": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "profile": {
+    "username": "testuser01",
+    "email": "testuser01@example.invalid",
+    "displayName": "테스트 사용자",
+    "targetAirlineId": "ke",
+    "isDemo": true
+  },
+  "experiences": [
+    {
+      "id": "exp-cafe",
+      "title": "카페 고객 불만 응대",
+      "tags": [
+        "고객 응대"
+      ],
+      "s": "주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다.",
+      "t": "주문 상태를 확인하고 대기 고객에게 정확히 안내해야 했습니다.",
+      "a": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+      "r": "고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다.",
+      "lesson": "공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "isDemo": true
+    },
+    {
+      "id": "exp-team",
+      "title": "팀 프로젝트 역할 조율",
+      "tags": [
+        "팀워크"
+      ],
+      "s": "대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다.",
+      "t": "마감 전에 역할을 명확히 하고 발표를 준비해야 했습니다.",
+      "a": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+      "r": "팀원들이 합의한 일정으로 발표 자료를 완성했습니다.",
+      "lesson": "상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "isDemo": true
+    },
+    {
+      "id": "exp-volunteer",
+      "title": "봉사활동 안내 개선",
+      "tags": [
+        "봉사활동"
+      ],
+      "s": "지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다.",
+      "t": "참가자에게 이동 경로를 쉽게 안내해야 했습니다.",
+      "a": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+      "r": "참가자들이 접수 장소를 더 쉽게 찾을 수 있었습니다.",
+      "lesson": "상대방 관점에서 필요한 정보를 먼저 제공해야 합니다.",
+      "isDemo": true
+    },
+    {
+      "id": "exp-mistake",
+      "title": "예약 확인 실수와 개선",
+      "tags": [
+        "실패 경험"
+      ],
+      "s": "아르바이트 중 예약 시간을 잘못 확인했습니다.",
+      "t": "고객에게 정확한 정보를 다시 전달하고 실수를 바로잡아야 했습니다.",
+      "a": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+      "r": "예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다.",
+      "lesson": "실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "isDemo": true
+    },
+    {
+      "id": "exp-safety",
+      "title": "행사 통로 안전 관리",
+      "tags": [
+        "안전"
+      ],
+      "s": "교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다.",
+      "t": "참가자의 이동을 방해하지 않도록 통로를 확보해야 했습니다.",
+      "a": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+      "r": "통로가 정리되어 참가자들이 이동할 수 있었습니다.",
+      "lesson": "서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "isDemo": true
+    },
+    {
+      "id": "exp-language",
+      "title": "외국인 방문객 안내",
+      "tags": [
+        "의사소통"
+      ],
+      "s": "행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다.",
+      "t": "방문객이 필요한 장소를 찾도록 도와야 했습니다.",
+      "a": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+      "r": "방문객이 목적지로 이동할 수 있었습니다.",
+      "lesson": "상대가 이해할 수 있는 표현을 선택해야 합니다.",
+      "isDemo": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-motivation",
+      "category": "지원동기",
+      "text": "객실승무원을 지원한 이유는 무엇인가요?",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-cafe"
+    },
+    {
+      "id": "q-conflict",
+      "category": "상황 대응",
+      "text": "불만을 제기하는 고객에게 어떻게 대응하시겠습니까?",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-cafe"
+    },
+    {
+      "id": "q-teamwork",
+      "category": "팀워크",
+      "text": "팀원과 의견이 달랐던 경험을 말씀해 주세요.",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-team"
+    },
+    {
+      "id": "q-service",
+      "category": "서비스",
+      "text": "상대의 입장에서 문제를 해결한 경험을 말씀해 주세요.",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-volunteer"
+    },
+    {
+      "id": "q-failure",
+      "category": "실패 경험",
+      "text": "실수했던 경험과 이후 개선한 점을 말씀해 주세요.",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-mistake"
+    },
+    {
+      "id": "q-safety",
+      "category": "안전",
+      "text": "서비스와 안전이 충돌한다면 어떻게 하시겠습니까?",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-safety"
+    },
+    {
+      "id": "q-communication",
+      "category": "의사소통",
+      "text": "의사소통이 어려운 고객을 어떻게 도우시겠습니까?",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-language"
+    },
+    {
+      "id": "q-strength",
+      "category": "자기소개",
+      "text": "본인의 강점과 이를 보여주는 경험을 말씀해 주세요.",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-team"
+    },
+    {
+      "id": "q-followup",
+      "category": "꼬리질문",
+      "text": "그 상황에서 상대가 계속 불만을 표현했다면 어떻게 하시겠습니까?",
+      "source": "가상 공통 연습 질문 (실제 기출 아님)",
+      "experienceId": "exp-cafe"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "demo-session-01",
+      "airlineId": "ke",
+      "mode": "basic",
+      "status": "completed",
+      "createdAt": "2026-11-09T17:00:00+09:00",
+      "dayOffset": -27,
+      "isDemo": true,
+      "questionIds": [
+        "q-motivation",
+        "q-conflict",
+        "q-teamwork"
+      ]
+    },
+    {
+      "id": "demo-session-02",
+      "airlineId": "oz",
+      "mode": "advanced",
+      "status": "completed",
+      "createdAt": "2026-11-12T17:00:00+09:00",
+      "dayOffset": -24,
+      "isDemo": true,
+      "questionIds": [
+        "q-teamwork",
+        "q-service",
+        "q-failure"
+      ]
+    },
+    {
+      "id": "demo-session-03",
+      "airlineId": "yp",
+      "mode": "personalized",
+      "status": "completed",
+      "createdAt": "2026-11-15T17:00:00+09:00",
+      "dayOffset": -21,
+      "isDemo": true,
+      "questionIds": [
+        "q-failure",
+        "q-safety",
+        "q-communication"
+      ]
+    },
+    {
+      "id": "demo-session-04",
+      "airlineId": "7c",
+      "mode": "basic",
+      "status": "completed",
+      "createdAt": "2026-11-18T17:00:00+09:00",
+      "dayOffset": -18,
+      "isDemo": true,
+      "questionIds": [
+        "q-communication",
+        "q-strength",
+        "q-followup"
+      ]
+    },
+    {
+      "id": "demo-session-05",
+      "airlineId": "lj",
+      "mode": "advanced",
+      "status": "completed",
+      "createdAt": "2026-11-21T17:00:00+09:00",
+      "dayOffset": -15,
+      "isDemo": true,
+      "questionIds": [
+        "q-followup",
+        "q-motivation",
+        "q-conflict"
+      ]
+    },
+    {
+      "id": "demo-session-06",
+      "airlineId": "tw",
+      "mode": "personalized",
+      "status": "completed",
+      "createdAt": "2026-11-24T17:00:00+09:00",
+      "dayOffset": -12,
+      "isDemo": true,
+      "questionIds": [
+        "q-conflict",
+        "q-teamwork",
+        "q-service"
+      ]
+    },
+    {
+      "id": "demo-session-07",
+      "airlineId": "ke",
+      "mode": "basic",
+      "status": "completed",
+      "createdAt": "2026-11-26T17:00:00+09:00",
+      "dayOffset": -10,
+      "isDemo": true,
+      "questionIds": [
+        "q-service",
+        "q-failure",
+        "q-safety"
+      ]
+    },
+    {
+      "id": "demo-session-08",
+      "airlineId": "oz",
+      "mode": "advanced",
+      "status": "completed",
+      "createdAt": "2026-11-28T17:00:00+09:00",
+      "dayOffset": -8,
+      "isDemo": true,
+      "questionIds": [
+        "q-safety",
+        "q-communication",
+        "q-strength"
+      ]
+    },
+    {
+      "id": "demo-session-09",
+      "airlineId": "yp",
+      "mode": "personalized",
+      "status": "completed",
+      "createdAt": "2026-11-30T17:00:00+09:00",
+      "dayOffset": -6,
+      "isDemo": true,
+      "questionIds": [
+        "q-strength",
+        "q-followup",
+        "q-motivation"
+      ]
+    },
+    {
+      "id": "demo-session-10",
+      "airlineId": "7c",
+      "mode": "basic",
+      "status": "completed",
+      "createdAt": "2026-12-02T17:00:00+09:00",
+      "dayOffset": -4,
+      "isDemo": true,
+      "questionIds": [
+        "q-motivation",
+        "q-conflict",
+        "q-teamwork"
+      ]
+    },
+    {
+      "id": "demo-session-11",
+      "airlineId": "lj",
+      "mode": "advanced",
+      "status": "completed",
+      "createdAt": "2026-12-04T17:00:00+09:00",
+      "dayOffset": -2,
+      "isDemo": true,
+      "questionIds": [
+        "q-teamwork",
+        "q-service",
+        "q-failure"
+      ]
+    },
+    {
+      "id": "demo-session-12",
+      "airlineId": "tw",
+      "mode": "personalized",
+      "status": "completed",
+      "createdAt": "2026-12-06T17:00:00+09:00",
+      "dayOffset": 0,
+      "isDemo": true,
+      "questionIds": [
+        "q-failure",
+        "q-safety",
+        "q-communication"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "demo-answer-001",
+      "sessionId": "demo-session-01",
+      "questionId": "q-motivation",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 67000,
+      "submittedAt": "2026-11-09T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "음, 그러니까 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-002",
+      "sessionId": "demo-session-01",
+      "questionId": "q-conflict",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 35000,
+      "submittedAt": "2026-11-09T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 좀, 약간 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 그게, 좀 도움이 된 것 같습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-003",
+      "sessionId": "demo-session-01",
+      "questionId": "q-teamwork",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 72000,
+      "submittedAt": "2026-11-09T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "어, 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-004",
+      "sessionId": "demo-session-02",
+      "questionId": "q-teamwork",
+      "parentAnswerId": "demo-answer-003",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 43000,
+      "submittedAt": "2026-11-12T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "음, 그러니까 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-005",
+      "sessionId": "demo-session-02",
+      "questionId": "q-service",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 64000,
+      "submittedAt": "2026-11-12T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 좀, 약간 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 그게, 좀 도움이 된 것 같습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-volunteer"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-006",
+      "sessionId": "demo-session-02",
+      "questionId": "q-failure",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 38000,
+      "submittedAt": "2026-11-12T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "어, 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-mistake"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-007",
+      "sessionId": "demo-session-03",
+      "questionId": "q-failure",
+      "parentAnswerId": "demo-answer-006",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 67000,
+      "submittedAt": "2026-11-15T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "음, 그러니까 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-mistake"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-008",
+      "sessionId": "demo-session-03",
+      "questionId": "q-safety",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 35000,
+      "submittedAt": "2026-11-15T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 좀, 약간 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 그게, 좀 도움이 된 것 같습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-safety"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-009",
+      "sessionId": "demo-session-03",
+      "questionId": "q-communication",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 72000,
+      "submittedAt": "2026-11-15T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "어, 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-language"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-010",
+      "sessionId": "demo-session-04",
+      "questionId": "q-communication",
+      "parentAnswerId": "demo-answer-009",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 43000,
+      "submittedAt": "2026-11-18T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "음, 그러니까 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-language"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-011",
+      "sessionId": "demo-session-04",
+      "questionId": "q-strength",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 64000,
+      "submittedAt": "2026-11-18T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 좀, 약간 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 그게, 좀 도움이 된 것 같습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-012",
+      "sessionId": "demo-session-04",
+      "questionId": "q-followup",
+      "parentAnswerId": null,
+      "attempt": 1,
+      "mode": "voice",
+      "activeMs": 38000,
+      "submittedAt": "2026-11-18T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "어, 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-013",
+      "sessionId": "demo-session-05",
+      "questionId": "q-followup",
+      "parentAnswerId": "demo-answer-012",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 67000,
+      "submittedAt": "2026-11-21T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "음, 그러니까 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-014",
+      "sessionId": "demo-session-05",
+      "questionId": "q-motivation",
+      "parentAnswerId": "demo-answer-001",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 35000,
+      "submittedAt": "2026-11-21T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 좀, 약간 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 그게, 좀 도움이 된 것 같습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-015",
+      "sessionId": "demo-session-05",
+      "questionId": "q-conflict",
+      "parentAnswerId": "demo-answer-002",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 72000,
+      "submittedAt": "2026-11-21T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "어, 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-016",
+      "sessionId": "demo-session-06",
+      "questionId": "q-conflict",
+      "parentAnswerId": "demo-answer-015",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 43000,
+      "submittedAt": "2026-11-24T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "음, 그러니까 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-017",
+      "sessionId": "demo-session-06",
+      "questionId": "q-teamwork",
+      "parentAnswerId": "demo-answer-004",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 64000,
+      "submittedAt": "2026-11-24T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 좀, 약간 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 그게, 좀 도움이 된 것 같습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-018",
+      "sessionId": "demo-session-06",
+      "questionId": "q-service",
+      "parentAnswerId": "demo-answer-005",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 38000,
+      "submittedAt": "2026-11-24T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "어, 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 좋은 경험이었다고 생각합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-volunteer"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-019",
+      "sessionId": "demo-session-07",
+      "questionId": "q-service",
+      "parentAnswerId": "demo-answer-018",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 48000,
+      "submittedAt": "2026-11-26T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "상대가 무엇을 어려워하는지 먼저 확인하는 것이 중요하다고 생각합니다. 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 참가자들이 접수 장소를 더 쉽게 찾을 수 있었습니다. 상대방 관점에서 필요한 정보를 먼저 제공해야 합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-volunteer"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-020",
+      "sessionId": "demo-session-07",
+      "questionId": "q-failure",
+      "parentAnswerId": "demo-answer-007",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 52000,
+      "submittedAt": "2026-11-26T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-mistake"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-021",
+      "sessionId": "demo-session-07",
+      "questionId": "q-safety",
+      "parentAnswerId": "demo-answer-008",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 58000,
+      "submittedAt": "2026-11-26T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "안전을 우선 확보하고 가능한 대안을 안내하겠습니다. 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 통로가 정리되어 참가자들이 이동할 수 있었습니다. 서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-safety"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-022",
+      "sessionId": "demo-session-08",
+      "questionId": "q-safety",
+      "parentAnswerId": "demo-answer-021",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 45000,
+      "submittedAt": "2026-11-28T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "안전을 우선 확보하고 가능한 대안을 안내하겠습니다. 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 통로가 정리되어 참가자들이 이동할 수 있었습니다. 서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-safety"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-023",
+      "sessionId": "demo-session-08",
+      "questionId": "q-communication",
+      "parentAnswerId": "demo-answer-010",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 55000,
+      "submittedAt": "2026-11-28T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "상대가 이해할 수 있는 표현으로 안내하겠습니다. 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 방문객이 목적지로 이동할 수 있었습니다. 상대가 이해할 수 있는 표현을 선택해야 합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-language"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-024",
+      "sessionId": "demo-session-08",
+      "questionId": "q-strength",
+      "parentAnswerId": "demo-answer-011",
+      "attempt": 2,
+      "mode": "voice",
+      "activeMs": 61000,
+      "submittedAt": "2026-11-28T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "제 강점은 서로 다른 의견을 정리하고 협력하는 태도입니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-025",
+      "sessionId": "demo-session-09",
+      "questionId": "q-strength",
+      "parentAnswerId": "demo-answer-024",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 48000,
+      "submittedAt": "2026-11-30T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "제 강점은 서로 다른 의견을 정리하고 협력하는 태도입니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-026",
+      "sessionId": "demo-session-09",
+      "questionId": "q-followup",
+      "parentAnswerId": "demo-answer-013",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 52000,
+      "submittedAt": "2026-11-30T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "고객의 요구를 다시 확인하고 제가 해결할 수 있는 범위를 설명하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-027",
+      "sessionId": "demo-session-09",
+      "questionId": "q-motivation",
+      "parentAnswerId": "demo-answer-014",
+      "attempt": 3,
+      "mode": "voice",
+      "activeMs": 58000,
+      "submittedAt": "2026-11-30T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "고객의 불편을 줄이는 서비스와 안전을 함께 책임지고 싶습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-028",
+      "sessionId": "demo-session-10",
+      "questionId": "q-motivation",
+      "parentAnswerId": "demo-answer-027",
+      "attempt": 4,
+      "mode": "voice",
+      "activeMs": 45000,
+      "submittedAt": "2026-12-02T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "고객의 불편을 줄이는 서비스와 안전을 함께 책임지고 싶습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-029",
+      "sessionId": "demo-session-10",
+      "questionId": "q-conflict",
+      "parentAnswerId": "demo-answer-016",
+      "attempt": 4,
+      "mode": "voice",
+      "activeMs": 55000,
+      "submittedAt": "2026-12-02T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "먼저 고객의 불편에 공감하고 사실을 확인하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-cafe"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-030",
+      "sessionId": "demo-session-10",
+      "questionId": "q-teamwork",
+      "parentAnswerId": "demo-answer-017",
+      "attempt": 4,
+      "mode": "voice",
+      "activeMs": 61000,
+      "submittedAt": "2026-12-02T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 의견 차이가 있을 때 공동 목표를 먼저 확인합니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-031",
+      "sessionId": "demo-session-11",
+      "questionId": "q-teamwork",
+      "parentAnswerId": "demo-answer-030",
+      "attempt": 5,
+      "mode": "voice",
+      "activeMs": 48000,
+      "submittedAt": "2026-12-04T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "저는 의견 차이가 있을 때 공동 목표를 먼저 확인합니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-team"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-032",
+      "sessionId": "demo-session-11",
+      "questionId": "q-service",
+      "parentAnswerId": "demo-answer-019",
+      "attempt": 4,
+      "mode": "voice",
+      "activeMs": 52000,
+      "submittedAt": "2026-12-04T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "상대가 무엇을 어려워하는지 먼저 확인하는 것이 중요하다고 생각합니다. 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 참가자들이 접수 장소를 더 쉽게 찾을 수 있었습니다. 상대방 관점에서 필요한 정보를 먼저 제공해야 합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-volunteer"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-033",
+      "sessionId": "demo-session-11",
+      "questionId": "q-failure",
+      "parentAnswerId": "demo-answer-020",
+      "attempt": 4,
+      "mode": "voice",
+      "activeMs": 58000,
+      "submittedAt": "2026-12-04T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-mistake"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-034",
+      "sessionId": "demo-session-12",
+      "questionId": "q-failure",
+      "parentAnswerId": "demo-answer-033",
+      "attempt": 5,
+      "mode": "voice",
+      "activeMs": 45000,
+      "submittedAt": "2026-12-06T17:01:00+09:00",
+      "audioKey": null,
+      "transcript": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-mistake"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-035",
+      "sessionId": "demo-session-12",
+      "questionId": "q-safety",
+      "parentAnswerId": "demo-answer-022",
+      "attempt": 4,
+      "mode": "voice",
+      "activeMs": 55000,
+      "submittedAt": "2026-12-06T17:04:00+09:00",
+      "audioKey": null,
+      "transcript": "안전을 우선 확보하고 가능한 대안을 안내하겠습니다. 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 통로가 정리되어 참가자들이 이동할 수 있었습니다. 서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-safety"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    },
+    {
+      "id": "demo-answer-036",
+      "sessionId": "demo-session-12",
+      "questionId": "q-communication",
+      "parentAnswerId": "demo-answer-023",
+      "attempt": 4,
+      "mode": "voice",
+      "activeMs": 61000,
+      "submittedAt": "2026-12-06T17:07:00+09:00",
+      "audioKey": null,
+      "transcript": "상대가 이해할 수 있는 표현으로 안내하겠습니다. 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 방문객이 목적지로 이동할 수 있었습니다. 상대가 이해할 수 있는 표현을 선택해야 합니다.",
+      "status": "evaluated",
+      "experienceIds": [
+        "exp-language"
+      ],
+      "isDemo": true,
+      "measurementSource": "synthetic_fixture"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "eval-demo-answer-001",
+      "answerId": "demo-answer-001",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-09T17:01:10+09:00",
+      "totalScore": 65,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 63,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 66,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 66,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "음, 그러니까",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "음, 그러니까",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "고객의 불편을 줄이는 서비스와 안전을 함께 책임지고 싶습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-002",
+      "answerId": "demo-answer-002",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-09T17:04:10+09:00",
+      "totalScore": 66,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 64,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 44,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 67,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 44,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 67,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 44,
+              "endChar": 116
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는 좀, 약간",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "저는 좀, 약간",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        },
+        {
+          "kind": "장황한 표현",
+          "quote": "그게, 좀",
+          "suggestion": "구체적인 결과를 직접 설명하세요.",
+          "confidence": 0.85
+        }
+      ],
+      "revisionExample": "먼저 고객의 불편에 공감하고 사실을 확인하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-003",
+      "answerId": "demo-answer-003",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-09T17:07:10+09:00",
+      "totalScore": 67,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 65,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 43,
+              "endChar": 87
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 68,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 43,
+              "endChar": 87
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 68,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 43,
+              "endChar": 87
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "어,",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "어,",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "저는 의견 차이가 있을 때 공동 목표를 먼저 확인합니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-004",
+      "answerId": "demo-answer-004",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-12T17:01:10+09:00",
+      "totalScore": 67,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 65,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 48,
+              "endChar": 92
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 68,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 48,
+              "endChar": 92
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 68,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 48,
+              "endChar": 92
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "음, 그러니까",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "음, 그러니까",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "저는 의견 차이가 있을 때 공동 목표를 먼저 확인합니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-005",
+      "answerId": "demo-answer-005",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-12T17:04:10+09:00",
+      "totalScore": 68,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 66,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 49,
+              "endChar": 87
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 69,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 49,
+              "endChar": 87
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 69,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 49,
+              "endChar": 87
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는 좀, 약간",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "저는 좀, 약간",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        },
+        {
+          "kind": "장황한 표현",
+          "quote": "그게, 좀",
+          "suggestion": "구체적인 결과를 직접 설명하세요.",
+          "confidence": 0.85
+        }
+      ],
+      "revisionExample": "상대가 무엇을 어려워하는지 먼저 확인하는 것이 중요하다고 생각합니다. 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 참가자들이 접수 장소를 더 쉽게 찾을 수 있었습니다. 상대방 관점에서 필요한 정보를 먼저 제공해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-006",
+      "answerId": "demo-answer-006",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-12T17:07:10+09:00",
+      "totalScore": 69,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 67,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 29,
+              "endChar": 80
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 70,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 29,
+              "endChar": 80
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 70,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 29,
+              "endChar": 80
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "어,",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "어,",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-007",
+      "answerId": "demo-answer-007",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-15T17:01:10+09:00",
+      "totalScore": 69,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 67,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 34,
+              "endChar": 85
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 70,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 34,
+              "endChar": 85
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 70,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 34,
+              "endChar": 85
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "음, 그러니까",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "음, 그러니까",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-008",
+      "answerId": "demo-answer-008",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-15T17:04:10+09:00",
+      "totalScore": 70,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 68,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 40,
+              "endChar": 78
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 71,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 40,
+              "endChar": 78
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 71,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 40,
+              "endChar": 78
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는 좀, 약간",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "저는 좀, 약간",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        },
+        {
+          "kind": "장황한 표현",
+          "quote": "그게, 좀",
+          "suggestion": "구체적인 결과를 직접 설명하세요.",
+          "confidence": 0.85
+        }
+      ],
+      "revisionExample": "안전을 우선 확보하고 가능한 대안을 안내하겠습니다. 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 통로가 정리되어 참가자들이 이동할 수 있었습니다. 서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-009",
+      "answerId": "demo-answer-009",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-15T17:07:10+09:00",
+      "totalScore": 71,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 69,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 37,
+              "endChar": 70
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 72,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 37,
+              "endChar": 70
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 72,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 37,
+              "endChar": 70
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "어,",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "어,",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "상대가 이해할 수 있는 표현으로 안내하겠습니다. 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 방문객이 목적지로 이동할 수 있었습니다. 상대가 이해할 수 있는 표현을 선택해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-010",
+      "answerId": "demo-answer-010",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-18T17:01:10+09:00",
+      "totalScore": 71,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 69,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 42,
+              "endChar": 75
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 72,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 42,
+              "endChar": 75
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 72,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 42,
+              "endChar": 75
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "음, 그러니까",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "음, 그러니까",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "상대가 이해할 수 있는 표현으로 안내하겠습니다. 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 방문객이 목적지로 이동할 수 있었습니다. 상대가 이해할 수 있는 표현을 선택해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-011",
+      "answerId": "demo-answer-011",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-18T17:04:10+09:00",
+      "totalScore": 72,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 70,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 49,
+              "endChar": 93
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 73,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 49,
+              "endChar": 93
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 73,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 49,
+              "endChar": 93
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는 좀, 약간",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "저는 좀, 약간",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        },
+        {
+          "kind": "장황한 표현",
+          "quote": "그게, 좀",
+          "suggestion": "구체적인 결과를 직접 설명하세요.",
+          "confidence": 0.85
+        }
+      ],
+      "revisionExample": "제 강점은 서로 다른 의견을 정리하고 협력하는 태도입니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-012",
+      "answerId": "demo-answer-012",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-18T17:07:10+09:00",
+      "totalScore": 73,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 71,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 38,
+              "endChar": 110
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 74,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 38,
+              "endChar": 110
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 74,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 38,
+              "endChar": 110
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "어,",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "어,",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "고객의 요구를 다시 확인하고 제가 해결할 수 있는 범위를 설명하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-013",
+      "answerId": "demo-answer-013",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-21T17:01:10+09:00",
+      "totalScore": 73,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 71,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 74,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 74,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "음, 그러니까",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "음, 그러니까",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "고객의 요구를 다시 확인하고 제가 해결할 수 있는 범위를 설명하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-014",
+      "answerId": "demo-answer-014",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-21T17:04:10+09:00",
+      "totalScore": 74,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 72,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 44,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 75,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 44,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 75,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 44,
+              "endChar": 116
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는 좀, 약간",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "저는 좀, 약간",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        },
+        {
+          "kind": "장황한 표현",
+          "quote": "그게, 좀",
+          "suggestion": "구체적인 결과를 직접 설명하세요.",
+          "confidence": 0.85
+        }
+      ],
+      "revisionExample": "고객의 불편을 줄이는 서비스와 안전을 함께 책임지고 싶습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-015",
+      "answerId": "demo-answer-015",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-21T17:07:10+09:00",
+      "totalScore": 75,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 73,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 38,
+              "endChar": 110
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 76,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 38,
+              "endChar": 110
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 76,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 38,
+              "endChar": 110
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "어,",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "어,",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "먼저 고객의 불편에 공감하고 사실을 확인하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-016",
+      "answerId": "demo-answer-016",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-24T17:01:10+09:00",
+      "totalScore": 75,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 73,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 76,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 76,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 43,
+              "endChar": 115
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "음, 그러니까",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "음, 그러니까",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "먼저 고객의 불편에 공감하고 사실을 확인하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-017",
+      "answerId": "demo-answer-017",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-24T17:04:10+09:00",
+      "totalScore": 76,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 74,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 49,
+              "endChar": 93
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 77,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 49,
+              "endChar": 93
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 77,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 49,
+              "endChar": 93
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는 좀, 약간",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "저는 좀, 약간",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        },
+        {
+          "kind": "장황한 표현",
+          "quote": "그게, 좀",
+          "suggestion": "구체적인 결과를 직접 설명하세요.",
+          "confidence": 0.85
+        }
+      ],
+      "revisionExample": "저는 의견 차이가 있을 때 공동 목표를 먼저 확인합니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-018",
+      "answerId": "demo-answer-018",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-24T17:07:10+09:00",
+      "totalScore": 77,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 75,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 43,
+              "endChar": 81
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 78,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 43,
+              "endChar": 81
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 78,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 43,
+              "endChar": 81
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "어,",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [
+        {
+          "kind": "습관어",
+          "quote": "어,",
+          "suggestion": "문장 시작 전에 잠깐 호흡하고 핵심부터 말해 보세요.",
+          "confidence": 0.9
+        }
+      ],
+      "revisionExample": "상대가 무엇을 어려워하는지 먼저 확인하는 것이 중요하다고 생각합니다. 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 참가자들이 접수 장소를 더 쉽게 찾을 수 있었습니다. 상대방 관점에서 필요한 정보를 먼저 제공해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-019",
+      "answerId": "demo-answer-019",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-26T17:01:10+09:00",
+      "totalScore": 77,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 75,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 79,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 78,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 79,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 78,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 79,
+              "endChar": 117
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "상대가",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "상대가 무엇을 어려워하는지 먼저 확인하는 것이 중요하다고 생각합니다. 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 참가자들이 접수 장소를 더 쉽게 찾을 수 있었습니다. 상대방 관점에서 필요한 정보를 먼저 제공해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-020",
+      "answerId": "demo-answer-020",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-26T17:04:10+09:00",
+      "totalScore": 78,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 76,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 79,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 79,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "실수를",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-021",
+      "answerId": "demo-answer-021",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-26T17:07:10+09:00",
+      "totalScore": 79,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 77,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 80,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 80,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "안전을",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "안전을 우선 확보하고 가능한 대안을 안내하겠습니다. 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 통로가 정리되어 참가자들이 이동할 수 있었습니다. 서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-022",
+      "answerId": "demo-answer-022",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-28T17:01:10+09:00",
+      "totalScore": 79,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 77,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 80,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 80,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "안전을",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "안전을 우선 확보하고 가능한 대안을 안내하겠습니다. 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 통로가 정리되어 참가자들이 이동할 수 있었습니다. 서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-023",
+      "answerId": "demo-answer-023",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-28T17:04:10+09:00",
+      "totalScore": 80,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 78,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 61,
+              "endChar": 94
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 81,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 61,
+              "endChar": 94
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 81,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 61,
+              "endChar": 94
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "상대가",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "상대가 이해할 수 있는 표현으로 안내하겠습니다. 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 방문객이 목적지로 이동할 수 있었습니다. 상대가 이해할 수 있는 표현을 선택해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-024",
+      "answerId": "demo-answer-024",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-28T17:07:10+09:00",
+      "totalScore": 81,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 79,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 73,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 82,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 73,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 82,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 73,
+              "endChar": 117
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "제",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "제 강점은 서로 다른 의견을 정리하고 협력하는 태도입니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-025",
+      "answerId": "demo-answer-025",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-30T17:01:10+09:00",
+      "totalScore": 81,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 79,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 73,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 82,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 73,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 82,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 73,
+              "endChar": 117
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "제",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "제 강점은 서로 다른 의견을 정리하고 협력하는 태도입니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-026",
+      "answerId": "demo-answer-026",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-30T17:04:10+09:00",
+      "totalScore": 82,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 80,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 76,
+              "endChar": 148
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 83,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 76,
+              "endChar": 148
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 83,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 76,
+              "endChar": 148
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "고객의",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "고객의 요구를 다시 확인하고 제가 해결할 수 있는 범위를 설명하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-027",
+      "answerId": "demo-answer-027",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-11-30T17:07:10+09:00",
+      "totalScore": 83,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 81,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 70,
+              "endChar": 142
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 84,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 70,
+              "endChar": 142
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 84,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 70,
+              "endChar": 142
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "고객의",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "고객의 불편을 줄이는 서비스와 안전을 함께 책임지고 싶습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-028",
+      "answerId": "demo-answer-028",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-02T17:01:10+09:00",
+      "totalScore": 83,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 81,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 70,
+              "endChar": 142
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 84,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 70,
+              "endChar": 142
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 84,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 70,
+              "endChar": 142
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "고객의",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "고객의 불편을 줄이는 서비스와 안전을 함께 책임지고 싶습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-029",
+      "answerId": "demo-answer-029",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-02T17:04:10+09:00",
+      "totalScore": 84,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 82,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 64,
+              "endChar": 136
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 85,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 64,
+              "endChar": 136
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 85,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+              "startChar": 64,
+              "endChar": 136
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "먼저",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "먼저 고객의 불편에 공감하고 사실을 확인하겠습니다. 주말 카페 근무 중 주문이 늦어져 고객이 불만을 표현했습니다. 불편에 공감하고 주문 순서를 확인한 뒤 예상 대기 시간을 설명했습니다. 동료에게 제조 현황을 확인하고 고객에게 다시 안내했습니다. 고객이 안내를 받아들였고 주문을 정상적으로 전달했습니다. 공감과 사실 확인을 함께 해야 신뢰를 얻을 수 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-030",
+      "answerId": "demo-answer-030",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-02T17:07:10+09:00",
+      "totalScore": 85,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 83,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 72,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 86,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 72,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 86,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 72,
+              "endChar": 116
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "저는 의견 차이가 있을 때 공동 목표를 먼저 확인합니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-031",
+      "answerId": "demo-answer-031",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-04T17:01:10+09:00",
+      "totalScore": 85,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 83,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 72,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 86,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 72,
+              "endChar": 116
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 86,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+              "startChar": 72,
+              "endChar": 116
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "저는",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "저는 의견 차이가 있을 때 공동 목표를 먼저 확인합니다. 대학 팀 과제에서 발표 자료 담당 범위를 두고 의견 차이가 있었습니다. 각자의 가능 시간을 듣고 작업을 나눈 뒤 공유 문서에 마감 일정을 기록했습니다. 팀원들이 합의한 일정으로 발표 자료를 완성했습니다. 상대의 제약을 듣고 공동 목표를 확인하는 과정이 중요합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-032",
+      "answerId": "demo-answer-032",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-04T17:04:10+09:00",
+      "totalScore": 86,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 84,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 79,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 87,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 79,
+              "endChar": 117
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 87,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+              "startChar": 79,
+              "endChar": 117
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "상대가",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "상대가 무엇을 어려워하는지 먼저 확인하는 것이 중요하다고 생각합니다. 지역 행사에서 처음 방문한 참가자들이 접수 장소를 찾기 어려워했습니다. 자주 묻는 질문을 정리하고 담당자와 협의해 안내 표지를 추가했습니다. 참가자들이 접수 장소를 더 쉽게 찾을 수 있었습니다. 상대방 관점에서 필요한 정보를 먼저 제공해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-033",
+      "answerId": "demo-answer-033",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-04T17:07:10+09:00",
+      "totalScore": 87,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 85,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 88,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 88,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "실수를",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-034",
+      "answerId": "demo-answer-034",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-06T17:01:10+09:00",
+      "totalScore": 87,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 85,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 88,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 88,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+              "startChar": 60,
+              "endChar": 111
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "실수를",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "실수를 발견하면 바로 공유하고 재발 방지 절차를 마련합니다. 아르바이트 중 예약 시간을 잘못 확인했습니다. 즉시 사과하고 담당자와 예약 정보를 재확인했습니다. 이후 교대 때 확인 목록을 사용했습니다. 예약 정보를 바로잡았고 이후 확인 절차를 지킬 수 있었습니다. 실수는 숨기지 않고 신속하게 공유해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-035",
+      "answerId": "demo-answer-035",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-06T17:04:10+09:00",
+      "totalScore": 88,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 86,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 89,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 89,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+              "startChar": 60,
+              "endChar": 98
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "안전을",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "안전을 우선 확보하고 가능한 대안을 안내하겠습니다. 교내 행사 중 통로에 물품이 쌓여 이동이 어려웠습니다. 운영 담당자에게 상황을 알리고 동료와 물품을 지정 장소로 옮겼습니다. 통로가 정리되어 참가자들이 이동할 수 있었습니다. 서비스보다 안전 확보가 우선되는 상황이 있습니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    },
+    {
+      "id": "eval-demo-answer-036",
+      "answerId": "demo-answer-036",
+      "rubricVersion": "demo-common-v1",
+      "modelVersion": "fixture-not-ai",
+      "evaluatedAt": "2026-12-06T17:07:10+09:00",
+      "totalScore": 89,
+      "dimensions": [
+        {
+          "key": "structure",
+          "score": 87,
+          "reason": "핵심 결론과 경험의 연결을 점검했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 61,
+              "endChar": 94
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "score": 90,
+          "reason": "실제 행동과 상황의 구체성을 연습용으로 평가했습니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 61,
+              "endChar": 94
+            }
+          ]
+        },
+        {
+          "key": "delivery",
+          "score": 90,
+          "reason": "예시 녹음 시간과 전사상의 언어 습관을 기준으로 구성한 모의 지표입니다.",
+          "evidence": [
+            {
+              "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+              "startChar": 61,
+              "endChar": 94
+            }
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "quote": "간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다.",
+          "comment": "본인이 실제로 수행한 행동을 구체적으로 설명한 예시입니다."
+        }
+      ],
+      "improvements": [
+        {
+          "quote": "상대가",
+          "comment": "질문에 대한 핵심 결론을 간결하게 제시하고 직무와 연결하세요."
+        }
+      ],
+      "habits": [],
+      "revisionExample": "상대가 이해할 수 있는 표현으로 안내하겠습니다. 행사에서 한국어 안내를 이해하기 어려운 방문객을 만났습니다. 간단한 영어와 지도 표시를 사용하고 이해했는지 확인했습니다. 방문객이 목적지로 이동할 수 있었습니다. 상대가 이해할 수 있는 표현을 선택해야 합니다.",
+      "limitations": [
+        "가상 데이터로 실제 AI 평가나 전문가 검증이 아닙니다.",
+        "음원 미포함: 발음·억양·실제 말하기 속도 측정 불가."
+      ],
+      "expertStatus": "not_requested",
+      "isDemo": true
+    }
+  ]
+}

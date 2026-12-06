@@ -11,6 +11,12 @@ const appPort = Number(process.env.APP_PORT ?? 3101);
 const channel = process.env.PW_CHANNEL ?? "chrome";
 /** file(기본): 개발용 파일 저장소 / supabase: .env.local의 Supabase로 앱 E2E 실행 (npm run test:supabase) */
 const backend = process.env.TEST_BACKEND === "supabase" ? "supabase" : "file";
+/**
+ * 발표용 계정 비밀번호는 저장소에 두지 않는다. 자동 테스트는 테스트 전용 DB(.data-test)에
+ * 별도 값으로 시드하며, 실행자가 DEMO_TEST_PASSWORD를 주면 그 값을 쓴다.
+ */
+process.env.DEMO_TEST_PASSWORD ||= "e2e-only-Seed#Pass";
+const appEnv = `APP_ENV=local DEMO_ACCOUNT_ENABLED=true AUTH_SIGNUP_LIMIT_PER_HOUR=1000 OPENAI_API_KEY= GROQ_API_KEY=`;
 
 export default defineConfig({
   testDir: "./tests",
@@ -25,7 +31,7 @@ export default defineConfig({
     },
     {
       name: "app",
-      testMatch: /app\.spec\.ts/,
+      testMatch: /[\\/](app|auth|demo)\.spec\.ts$/,
       timeout: 180_000,
       expect: { timeout: 20_000 },
       use: {
@@ -49,11 +55,11 @@ export default defineConfig({
         ]
       : []),
     {
-      // 테스트는 여러 사용자가 필요하므로 AUTH_MODE=dev (계정마다 새 UUID)
+      // 테스트 전용 파일 DB를 비우고 발표용 계정·샘플을 시드한 뒤 dev 서버 실행 (가입 테스트는 매번 새 계정)
       command:
         backend === "file"
-          ? `rm -rf .data-test && NEXT_DIST_DIR=.next-dev DATA_BACKEND=file AUTH_MODE=dev IF_DATA_DIR=.data-test OPENAI_API_KEY= GROQ_API_KEY= npx next dev -p ${appPort}`
-          : `NEXT_DIST_DIR=.next-dev DATA_BACKEND=supabase AUTH_MODE=dev OPENAI_API_KEY= GROQ_API_KEY= npx next dev -p ${appPort}`,
+          ? `rm -rf .data-test && ENABLE_DEMO_SEED=true APP_ENV=local DATA_BACKEND=file IF_DATA_DIR=.data-test npx tsx --conditions=react-server scripts/seed-demo.ts && NEXT_DIST_DIR=.next-dev DATA_BACKEND=file IF_DATA_DIR=.data-test ${appEnv} npx next dev -p ${appPort}`
+          : `NEXT_DIST_DIR=.next-dev DATA_BACKEND=supabase ${appEnv} npx next dev -p ${appPort}`,
       port: appPort,
       reuseExistingServer: false,
       timeout: 180_000,

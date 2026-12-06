@@ -1,11 +1,13 @@
 # Supabase 연결 가이드
 
 ## 1. 마이그레이션 실행
-Supabase 대시보드 → **SQL Editor** → New query →
-`supabase/migrations/20261205000000_interviewfit_init.sql` 전체를 붙여넣고 **Run**.
+Supabase 대시보드 → **SQL Editor** → New query → 아래 파일을 순서대로 전체 붙여넣고 **Run**.
+1. `supabase/migrations/20261205000000_interviewfit_init.sql`
+2. `supabase/migrations/20261206000000_auth_and_demo.sql` (Phase 4: 계정·세션·가입 동의·`is_sample`)
 
 생성되는 것
-- 테이블 6개: `profiles`, `experiences`, `interview_sessions`, `answers`, `evaluations`, `consents`
+- 연습 데이터 테이블 6개: `profiles`, `experiences`, `interview_sessions`, `answers`, `evaluations`, `consents`
+- 계정 테이블 4개: `app_users`, `auth_sessions`, `auth_attempts`, `account_consents` + 함수 `if_create_account`, `if_add_attempt` (service role만 실행)
 - RLS 켜짐 + 정책 없음 → 브라우저용 anon 키로는 어떤 데이터도 읽거나 쓸 수 없음
 - 비공개 Storage 버킷 `interview-audio` (최대 12MB, 음성 형식만)
 
@@ -28,23 +30,23 @@ npm run db:check            # 테이블, 비공개 버킷, RLS 확인
 npm run db:check -- --write # 임시 데이터로 쓰기·업로드 왕복 확인 (흔적 남기지 않음)
 ```
 
-## 4. 실행
+## 4. 발표용 계정과 샘플 데이터
+`.env.local`에 `APP_ENV=local`, `ENABLE_DEMO_SEED=true`, `DEMO_ACCOUNT_ENABLED=true`, `DEMO_TEST_PASSWORD`, `DEMO_SEED_ALLOWED_DB`(프로젝트 ref)를 넣고
+```bash
+npm run demo:seed -- --dry-run   # 쓰기 없이 검산
+npm run demo:seed                # testuser01 생성 + 샘플 12세션/36답변 저장 + 검산
+npm run demo:reset               # 샘플만 다시 만들기
+npm run demo:remove              # 발표 후 계정·데이터 삭제
+```
+
+## 5. 실행
 ```bash
 npm run dev
 ```
-`/login` 또는 `/signup` → **테스트 계정으로 시작** → 대시보드.
-모든 기록은 `TEST_ACCOUNT_ID` 사용자로 저장돼요.
+`/signup`에서 가입하거나 `/login`에서 로그인. 발표용 계정은 `http://localhost:3000`으로 접속했을 때만 로그인돼요.
 
-## 5. 전체 흐름을 Supabase로 테스트 (선택)
+## 6. 전체 흐름을 Supabase로 테스트 (선택)
 ```bash
 npm run test:supabase
 ```
-앱 E2E 12개를 Supabase에 연결해 실행해요. 테스트마다 임시 사용자를 만들고, 끝나면 그 사용자의 데이터를 지워요.
-
-## 샘플 데이터 넣기
-샘플은 테스트 계정 ID(`TEST_ACCOUNT_ID`, 기본 `00000000-0000-4000-8000-000000000001`)를 `user_id`로 넣으면 앱에 바로 나타나요.
-- 질문 ID(`question_id`)는 `src/content/questions.ts`의 ID (예: `b-intro-1`, 꼬리질문 `b-intro-1-f`)
-- 항공사 ID(`airline_id`)는 `src/config/airlines.seed.json`의 ID (예: `ke`, `oz`, `tw`)
-- `interview_sessions.questions`: `[{"questionId":"b-intro-1","parentQuestionId":null}]`
-- `answers.active_ms`는 1~120000, 음성 답변만. 텍스트 답변은 `null`
-- `evaluations.result`는 `src/domain/evaluation.ts`의 `EvaluationResult` 형식
+테스트마다 새 회원을 만들고 끝나면 탈퇴 처리해요. 발표용 계정 시나리오도 실행되므로 먼저 `npm run demo:seed`를 해 두고, 끝난 뒤 `npm run demo:reset`으로 정리하세요.

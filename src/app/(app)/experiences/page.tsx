@@ -12,7 +12,7 @@ export default async function ExperiencesPage({ searchParams }: { searchParams: 
   return (
     <>
       <PageBanner compact title="경험 카드" description="나의 경험을 정리하고, 면접 답변으로 발전시켜 보세요." />
-      <ExperienceManager initial={experiences} startNew={isNew === "1"} demo={v.demo} />
+      <ExperienceManager initial={experiences} startNew={isNew === "1"} />
     </>
   );
 }

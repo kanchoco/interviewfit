@@ -50,16 +50,27 @@ test.describe("랜딩페이지", () => {
 
   for (const [path, title] of [
     ["/login", "로그인"],
-    ["/signup", "무료로 시작하기"],
-    ["/terms", "이용약관"],
-    ["/privacy", "개인정보처리방침"],
+    ["/signup", "회원가입"],
   ]) {
-    test(`준비 중 페이지 ${path}`, async ({ page }) => {
+    test(`인증 페이지 ${path}`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-      await expect(page.getByText("준비 중", { exact: true })).toBeVisible();
-      await expect(page.locator("form")).toHaveCount(0);
+      await expect(page.locator("form")).toHaveCount(1);
+    });
+  }
+
+  for (const [path, title] of [
+    ["/terms", "이용약관"],
+    ["/privacy", "개인정보처리방침"],
+  ]) {
+    test(`약관 초안 페이지 ${path}`, async ({ page }) => {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expect(page.getByText("검토용 초안", { exact: true })).toBeVisible();
+      // 확정되지 않은 운영자 정보를 지어내지 않음
+      await expect(page.locator("main")).not.toContainText("사업자등록번호");
     });
   }
 });

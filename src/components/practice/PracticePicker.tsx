@@ -9,7 +9,7 @@ import f from "@/components/settings/forms.module.css";
 import s from "./practice.module.css";
 
 /** 연습 주제 직접 선택 → 반복 훈련 세션(1문항) 생성 */
-export function PracticePicker({ targetAirlineId, voiceConsented, demo }: { targetAirlineId: string | null; voiceConsented: boolean; demo: boolean }) {
+export function PracticePicker({ targetAirlineId, voiceConsented }: { targetAirlineId: string | null; voiceConsented: boolean }) {
   const id = useId();
   const router = useRouter();
   const cats = useMemo(() => [...new Set(questions.map((q) => q.category))].filter((c) => c !== "intro") as QuestionCategory[], []);
@@ -104,7 +104,7 @@ export function PracticePicker({ targetAirlineId, voiceConsented, demo }: { targ
           {error}
         </p>
       ) : null}
-      <Button onClick={start} disabled={demo || busy || !question || (mode === "voice" && !consent)} icon="arrow-right" className={s.wide}>
+      <Button onClick={start} disabled={busy || !question || (mode === "voice" && !consent)} icon="arrow-right" className={s.wide}>
         {busy ? "준비 중…" : "연습 시작하기"}
       </Button>
     </div>

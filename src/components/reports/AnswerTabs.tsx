@@ -7,7 +7,7 @@ import { AnswerAudioPlayer } from "@/components/interview/AnswerAudioPlayer";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { interviewPolicy } from "@/config/interview-policy";
-import { currentRubric } from "@/content/rubrics";
+import { currentRubric, rubricLabel } from "@/content/rubrics";
 import { dimensionLabels, totalScore, type EvaluationResult } from "@/domain/evaluation";
 import type { Answer } from "@/domain/interview";
 import { classifyAnswerDuration, durationClassLabel, formatClock, formatDuration, speakingRate } from "@/domain/metrics";
@@ -19,9 +19,16 @@ import s from "./reports.module.css";
 export type AttemptView = Pick<
   Answer,
   "id" | "attempt" | "mode" | "activeMs" | "durationSource" | "submittedAt" | "status" | "error" | "transcript" | "transcriptSource" | "segments"
-> & { audioUrl: string | null; evaluation: EvaluationResult | null };
+> & {
+  audioUrl: string | null;
+  evaluation: EvaluationResult | null;
+  /** 발표용 합성 샘플 */
+  isSample: boolean;
+  /** 이전 면접(다른 세션)에서 답한 시도면 그 세션 ID */
+  fromSessionId: string | null;
+};
 
-export type QuestionView = { questionId: string; text: string; isFollowUp: boolean; label: string; attempts: AttemptView[] };
+export type QuestionView = { questionId: string; text: string; isFollowUp: boolean; label: string; sourceLabel: string; attempts: AttemptView[] };
 
 const statusLabel: Record<Answer["status"], string> = {
   uploaded: "분석 대기",
@@ -35,7 +42,7 @@ const statusLabel: Record<Answer["status"], string> = {
 
 const dateFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
-function ProcessAgain({ attempt, demo }: { attempt: AttemptView; demo: boolean }) {
+function ProcessAgain({ attempt }: { attempt: AttemptView }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -69,23 +76,25 @@ function ProcessAgain({ attempt, demo }: { attempt: AttemptView; demo: boolean }
           : attempt.error ?? "아직 분석되지 않은 답변이에요."}
         {msg ? <span className={s.errInline}> {msg}</span> : null}
       </p>
-      <Button size="sm" variant="secondary" icon="refresh" iconFirst onClick={run} disabled={busy || demo}>
+      <Button size="sm" variant="secondary" icon="refresh" iconFirst onClick={run} disabled={busy}>
         {busy ? "처리 중…" : "분석 다시 시도"}
       </Button>
     </div>
   );
 }
 
-function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
+function AttemptDetail({ a }: { a: AttemptView }) {
   const ev = a.evaluation;
   const dc = classifyAnswerDuration(a.mode === "voice" ? a.activeMs : null);
-  const rate = a.mode === "voice" ? speakingRate(a.transcript, a.activeMs) : null;
+  const synthetic = a.durationSource === "synthetic_fixture";
+  const rate = a.mode === "voice" && !synthetic ? speakingRate(a.transcript, a.activeMs) : null;
+  const notAi = ev?.modelVersion === "fixture-not-ai";
   const total = ev ? totalScore(ev.dimensions, currentRubric.weights) : null;
   const evidence = ev ? ev.dimensions.flatMap((d) => d.evidence) : [];
 
   return (
     <div className={s.detail}>
-      {a.status !== "answered" ? <ProcessAgain attempt={a} demo={demo} /> : null}
+      {a.status !== "answered" ? <ProcessAgain attempt={a} /> : null}
 
       <div className={s.metrics}>
         <div className={s.metricBox}>
@@ -98,6 +107,7 @@ function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
             권장 {interviewPolicy.recommendedMinSec}~{interviewPolicy.recommendedMaxSec}초
           </p>
           {a.mode === "text" ? <p className={s.footnote}>텍스트 답변은 답변 시간을 측정하지 않아요.</p> : null}
+          {synthetic ? <p className={s.footnote}>발표용 샘플의 합성 시간이에요. 실제 녹음으로 잰 값이 아니에요.</p> : null}
           {a.durationSource === "transcription" || a.durationSource === "audio_metadata" ? (
             <p className={s.footnote}>{a.durationSource === "audio_metadata" ? "녹음 파일 길이로" : "전사 길이로"} 서버에서 확인한 값이에요.</p>
           ) : null}
@@ -112,7 +122,9 @@ function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
               ? "전사된 글자 수(공백·문장부호 제외) ÷ 활성 녹음 시간(분). 기준이 검증되지 않아 적정 여부는 판단하지 않아요."
               : a.mode === "text"
                 ? "텍스트 답변은 측정하지 않아요."
-                : "전사된 음성이 있어야 측정할 수 있어요."}
+                : synthetic
+                  ? "샘플 기록은 음성 파일 없이 합성 시간만 있어 말하기 속도를 계산하지 않아요."
+                  : "전사된 음성이 있어야 측정할 수 있어요."}
           </p>
         </div>
         <div className={s.metricBox}>
@@ -120,7 +132,7 @@ function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
             <Icon name="chart" size={16} /> 종합 점수
           </p>
           <p className={s.metricValue}>{total !== null ? `${total}점` : "측정 불가"}</p>
-          <p className={s.footnote}>{currentRubric.label} · 합격 여부와 무관해요.</p>
+          <p className={s.footnote}>{ev ? rubricLabel(ev.rubricVersion) : currentRubric.label}{notAi ? " · AI 평가 아님" : ""} · 합격 여부와 무관해요.</p>
         </div>
       </div>
 
@@ -137,7 +149,11 @@ function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
         ) : (
           <p className={s.muted}>아직 전사된 원문이 없어요.</p>
         )}
-        {a.audioUrl ? <AnswerAudioPlayer src={a.audioUrl} /> : null}
+        {a.audioUrl ? (
+          <AnswerAudioPlayer src={a.audioUrl} />
+        ) : a.mode === "voice" ? (
+          <p className={s.footnote}>{a.isSample ? "샘플 기록이라 음성 파일이 없어요. 재생할 수 없어요." : "재생할 음성 파일이 없어요."}</p>
+        ) : null}
         {a.segments?.length ? (
           <details className={s.segments}>
             <summary>구간별 전사 보기 (타임스탬프)</summary>
@@ -166,7 +182,10 @@ function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
         <section className={s.block} aria-label="답변 분석">
           <div className={s.blockHead}>
             <h3>답변 분석</h3>
-            <span className={s.muted}>{currentRubric.label}</span>
+            <span className={s.muted}>
+              {ev ? rubricLabel(ev.rubricVersion) : currentRubric.label}
+              {notAi ? " · AI 평가 아님" : ""}
+            </span>
           </div>
           {ev ? (
             <ul className={s.dims}>
@@ -254,7 +273,7 @@ function AttemptDetail({ a, demo }: { a: AttemptView; demo: boolean }) {
 }
 
 /** 질문별 탭. 좌우 화살표로 이동 */
-export function AnswerTabs({ sessionId, questions, initialQuestionId, demo, sessionOpen }: { sessionId: string; questions: QuestionView[]; initialQuestionId?: string; demo: boolean; sessionOpen: boolean }) {
+export function AnswerTabs({ sessionId, questions, initialQuestionId, sessionOpen }: { sessionId: string; questions: QuestionView[]; initialQuestionId?: string; sessionOpen: boolean }) {
   const start = Math.max(0, questions.findIndex((q) => q.questionId === initialQuestionId));
   const [tab, setTab] = useState(start);
   const q = questions[tab];
@@ -304,6 +323,7 @@ export function AnswerTabs({ sessionId, questions, initialQuestionId, demo, sess
         <div className={s.qHead}>
           <p className={s.qLabel}>{q.isFollowUp ? "꼬리질문" : "질문"}</p>
           <h2 className={s.qText}>{q.text}</h2>
+          <p className={s.muted}>{q.sourceLabel}</p>
           <div className={s.attemptRow}>
             {q.attempts.length > 1 ? (
               <div className={s.attempts} role="group" aria-label="답변 시도 선택">
@@ -315,20 +335,32 @@ export function AnswerTabs({ sessionId, questions, initialQuestionId, demo, sess
                     className={`${s.attemptBtn} ${i === selectedAttempt ? s.attemptOn : ""}`}
                     onClick={() => setAttemptIdx((m) => ({ ...m, [q.questionId]: i }))}
                   >
-                    {x.attempt}차 답변
+                    {x.attempt}차 답변{x.fromSessionId ? " (이전 면접)" : ""}
                   </button>
                 ))}
               </div>
             ) : null}
             <span className={s.muted}>
               {dateFmt.format(new Date(a.submittedAt))} · {a.mode === "voice" ? "음성" : "텍스트"} · <Pill tone={a.status === "answered" ? "good" : "warn"}>{statusLabel[a.status]}</Pill>
+              {a.isSample ? (
+                <>
+                  {" "}
+                  <Pill tone="planned">샘플</Pill>
+                </>
+              ) : null}
+              {a.fromSessionId ? (
+                <>
+                  {" "}
+                  <a href={`/reports/${a.fromSessionId}`}>이전 면접 보기</a>
+                </>
+              ) : null}
             </span>
           </div>
         </div>
 
         {q.attempts.length > 1 ? <AnswerComparison attempts={q.attempts} /> : null}
 
-        <AttemptDetail a={a} demo={demo} />
+        <AttemptDetail a={a} />
 
         <div className={s.ctaRow}>
           <ButtonLink href={`/interview/${sessionId}?retry=${latest.id}`} icon="refresh" iconFirst>

@@ -1,7 +1,7 @@
 import { Pill } from "@/components/app/ui";
 import { Icon } from "@/components/ui/Icon";
 import { interviewPolicy } from "@/config/interview-policy";
-import { currentRubric } from "@/content/rubrics";
+import { currentRubric, rubricLabel } from "@/content/rubrics";
 import { countedHabits, dimensionLabels, totalScore, type DimensionKey } from "@/domain/evaluation";
 import { average, classifyAnswerDuration, durationClassLabel, formatDuration } from "@/domain/metrics";
 import type { QuestionView } from "./AnswerTabs";
@@ -10,7 +10,9 @@ import s from "./reports.module.css";
 /** 세션 종합: 질문별 최신 시도 기준. 측정 불가 항목은 그대로 표시 */
 export function ReportSummary({ questions }: { questions: QuestionView[] }) {
   const latest = questions.map((q) => q.attempts[q.attempts.length - 1]);
-  const evals = latest.map((a) => a.evaluation).filter((e) => e && e.rubricVersion === currentRubric.version);
+  // 가장 최근 평가의 기준 버전으로만 집계 (기준이 다른 점수는 섞지 않음)
+  const version = [...latest].filter((a) => a.evaluation).sort((x, y) => y.submittedAt.localeCompare(x.submittedAt))[0]?.evaluation?.rubricVersion ?? currentRubric.version;
+  const evals = latest.map((a) => a.evaluation).filter((e) => e && e.rubricVersion === version);
   const dims = (Object.keys(dimensionLabels) as DimensionKey[]).map((k) => {
     const vals = evals.map((e) => e!.dimensions.find((d) => d.key === k)?.score).filter((v): v is number => typeof v === "number");
     const avg = average(vals);
@@ -31,7 +33,7 @@ export function ReportSummary({ questions }: { questions: QuestionView[] }) {
         </h2>
         <p className={s.summaryScore}>{total === null ? "측정 불가" : `${Math.round(total)}점`}</p>
         <p className={s.footnote}>
-          {currentRubric.label}({currentRubric.version}) · 질문별 최신 답변 {evaluatedCount}개 기준
+          {rubricLabel(version)}({version}) · 질문별 최신 답변 {evaluatedCount}개 기준
           {total === null ? " · AI 평가가 연결되지 않았거나 측정할 수 없는 항목이 있어요." : ""}
         </p>
       </div>

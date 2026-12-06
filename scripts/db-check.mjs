@@ -14,7 +14,6 @@ const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const anonKey = process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const write = process.argv.includes("--write");
-const testId = process.env.TEST_ACCOUNT_ID ?? "00000000-0000-4000-8000-000000000001";
 
 let failed = 0;
 const ok = (m) => console.log(`  ✓ ${m}`);
@@ -32,21 +31,34 @@ if (Object.keys(process.env).some((k) => k.startsWith("NEXT_PUBLIC_") && k.inclu
   bad("service role 키가 NEXT_PUBLIC_ 변수에 있어요. 브라우저에 노출되니 즉시 이름을 바꾸고 키를 재발급하세요.");
 }
 console.log(`프로젝트: ${url}`);
-console.log(`테스트 계정 ID: ${testId}\n`);
+console.log("");
 
 const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
 console.log("[테이블]");
-for (const t of ["profiles", "experiences", "interview_sessions", "answers", "evaluations", "consents"]) {
+for (const t of ["profiles", "experiences", "interview_sessions", "answers", "evaluations", "consents", "app_users", "auth_sessions", "auth_attempts", "account_consents"]) {
   const { count, error } = await admin.from(t).select("*", { count: "exact", head: true });
   if (error) bad(`${t}: ${error.message} (마이그레이션을 실행했는지 확인)`);
   else ok(`${t} (${count}행)`);
 }
 
-console.log("\n[테스트 계정 데이터]");
-for (const t of ["profiles", "experiences", "interview_sessions", "answers", "evaluations"]) {
-  const { count, error } = await admin.from(t).select("*", { count: "exact", head: true }).eq("user_id", testId);
-  if (!error) ok(`${t}: ${count}행`);
+console.log("\n[샘플 데이터 구분 컬럼]");
+for (const t of ["experiences", "interview_sessions", "answers"]) {
+  const { count, error } = await admin.from(t).select("*", { count: "exact", head: true }).eq("is_sample", true);
+  if (error) bad(`${t}.is_sample: ${error.message} (20261206000000_auth_and_demo.sql 실행 필요)`);
+  else ok(`${t}: 샘플 ${count}행`);
+}
+
+console.log("\n[발표용 계정]");
+{
+  const { data, error } = await admin.from("app_users").select("id, is_demo").eq("username", "testuser01").maybeSingle();
+  if (error) bad(`app_users 조회 실패: ${error.message}`);
+  else if (!data) ok("없음 (npm run demo:seed 로 생성)");
+  else if (!data.is_demo) bad("testuser01이 발표용 계정(is_demo)이 아니에요.");
+  else {
+    const { count } = await admin.from("interview_sessions").select("*", { count: "exact", head: true }).eq("user_id", data.id).eq("is_sample", true);
+    ok(`있음 · 샘플 세션 ${count}건`);
+  }
 }
 
 console.log("\n[음성 버킷]");
@@ -64,6 +76,14 @@ if (anonKey) {
   const { error: insErr } = await anon.from("profiles").insert({ user_id: randomUUID() });
   if (!insErr) bad("anon 키로 profiles에 쓸 수 있어요. RLS를 확인하세요.");
   else ok("anon 쓰기 차단");
+  const { data: users } = await anon.from("app_users").select("id").limit(1);
+  if (users?.length) bad("anon 키로 app_users를 읽을 수 있어요. RLS를 확인하세요.");
+  else ok("anon 계정 테이블 차단");
+  const { error: rpcErr } = await anon.rpc("if_create_account", { p_email: "x@example.com", p_username: "rlscheck", p_password_hash: "x", p_consents: [] });
+  if (!rpcErr) {
+    bad("anon 키로 가입 함수를 실행할 수 있어요. 함수 권한을 확인하세요.");
+    await admin.from("app_users").delete().eq("username", "rlscheck");
+  } else ok("anon 가입 함수 실행 차단");
 } else {
   console.log("\n[RLS] anon 키가 없어 건너뜀 (SUPABASE_ANON_KEY를 넣으면 확인)");
 }
@@ -90,6 +110,13 @@ if (write) {
     if (up) throw up;
     await admin.storage.from("interview-audio").remove([key]);
     ok("세션·답변 저장, 음성 업로드/삭제");
+    const name = `chk${uid.slice(0, 8)}`;
+    const { data: newId, error: e4 } = await admin.rpc("if_create_account", { p_email: `${name}@example.com`, p_username: name, p_password_hash: "scrypt$check", p_consents: [{ purpose: "terms", version: "check", agreed: true }] });
+    if (e4) throw e4;
+    const { error: dupUser } = await admin.rpc("if_create_account", { p_email: `${name}@example.com`, p_username: `${name}x`, p_password_hash: "x", p_consents: [] });
+    if (dupUser?.code === "23505") ok("가입 트랜잭션·이메일 중복 방지");
+    else bad("app_users 이메일 unique 제약이 동작하지 않아요");
+    await admin.from("app_users").delete().eq("id", newId);
   } catch (e) {
     bad(`쓰기 실패: ${e.message ?? e}`);
   } finally {

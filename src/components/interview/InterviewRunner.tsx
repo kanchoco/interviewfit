@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { categoryLabels, type QuestionCategory } from "@/content/questions";
+import type { QuestionCategory } from "@/content/questions";
 import { newIdempotencyKey } from "@/lib/client/media";
 import { InterviewProgress } from "./InterviewProgress";
 import { QuestionPanel } from "./QuestionPanel";
@@ -16,6 +16,7 @@ export type RunnerQuestion = {
   id: string;
   text: string;
   category: QuestionCategory;
+  categoryLabel: string;
   guide: string[];
   followUp: { id: string; text: string; guide: string[] } | null;
 };
@@ -33,10 +34,9 @@ type Props = {
   answeredIds: string[];
   /** 재답변 모드 */
   retry: { questionId: string; parentAnswerId: string } | null;
-  demo: boolean;
 };
 
-type Step = { questionId: string; text: string; guide: string[]; category: QuestionCategory; followUp: boolean; baseIndex: number };
+type Step = { questionId: string; text: string; guide: string[]; categoryLabel: string; followUp: boolean; baseIndex: number };
 
 const stageText: Record<Stage, string> = {
   idle: "",
@@ -48,18 +48,18 @@ const stageText: Record<Stage, string> = {
   failed: "",
 };
 
-export function InterviewRunner({ sessionId, title, inputMode, practice, questions, answeredIds, retry, demo }: Props) {
+export function InterviewRunner({ sessionId, title, inputMode, practice, questions, answeredIds, retry }: Props) {
   const router = useRouter();
 
   const steps: Step[] = useMemo(() => {
     if (retry) {
       const base = questions.find((q) => q.id === retry.questionId || q.followUp?.id === retry.questionId)!;
       const isF = base.followUp?.id === retry.questionId;
-      return [{ questionId: retry.questionId, text: isF ? base.followUp!.text : base.text, guide: isF ? base.followUp!.guide : base.guide, category: base.category, followUp: isF, baseIndex: questions.indexOf(base) }];
+      return [{ questionId: retry.questionId, text: isF ? base.followUp!.text : base.text, guide: isF ? base.followUp!.guide : base.guide, categoryLabel: base.categoryLabel, followUp: isF, baseIndex: questions.indexOf(base) }];
     }
     return questions.flatMap((q, i) => [
-      { questionId: q.id, text: q.text, guide: q.guide, category: q.category, followUp: false, baseIndex: i },
-      ...(q.followUp ? [{ questionId: q.followUp.id, text: q.followUp.text, guide: q.followUp.guide, category: q.category, followUp: true, baseIndex: i }] : []),
+      { questionId: q.id, text: q.text, guide: q.guide, categoryLabel: q.categoryLabel, followUp: false, baseIndex: i },
+      ...(q.followUp ? [{ questionId: q.followUp.id, text: q.followUp.text, guide: q.followUp.guide, categoryLabel: q.categoryLabel, followUp: true, baseIndex: i }] : []),
     ]);
   }, [questions, retry]);
 
@@ -211,7 +211,7 @@ export function InterviewRunner({ sessionId, title, inputMode, practice, questio
       ) : step ? (
         <>
           <QuestionPanel
-            tag={`${step.followUp ? "꼬리질문" : categoryLabels[step.category]} · ${step.followUp ? "이어지는 질문" : `질문 ${step.baseIndex + 1}`}`}
+            tag={`${step.followUp ? "꼬리질문" : step.categoryLabel} · ${step.followUp ? "이어지는 질문" : `질문 ${step.baseIndex + 1}`}`}
             text={step.text}
             guide={step.guide}
             showGuide={practice || phase === "ready"}
@@ -222,7 +222,6 @@ export function InterviewRunner({ sessionId, title, inputMode, practice, questio
             <Recorder
               key={step.questionId}
               initialMode={inputMode}
-              disabled={demo}
               submitting={processing}
               onSubmit={submit}
               onBusyChange={setBusy}

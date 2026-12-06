@@ -6,7 +6,7 @@ import { InterviewRunner, type RunnerQuestion } from "@/components/interview/Int
 import { ButtonLink } from "@/components/ui/Button";
 import { getAirline } from "@/config/airlines";
 import { interviewTypes } from "@/config/interview-policy";
-import { questions as bank, resolveQuestion } from "@/content/questions";
+import { questions as bank, resolveQuestion, resolveSessionQuestion } from "@/content/questions";
 import { requirePageViewer } from "@/lib/viewer";
 
 export const metadata: Metadata = { title: "모의면접 진행" };
@@ -49,11 +49,12 @@ export default async function InterviewPage({
 
   const runnerQuestions: RunnerQuestion[] = session.questions
     .filter((q) => !q.parentQuestionId)
-    .map((q) => {
-      const r = resolveQuestion(q.questionId)!;
+    .flatMap((q) => {
+      const r = resolveSessionQuestion(q);
+      if (!r) return [];
       const f = bank.find((b) => b.id === q.questionId)?.followUps[0] ?? null;
       const fr = f ? resolveQuestion(f.id) : null;
-      return { id: r.id, text: r.text, category: r.category, guide: r.guide, followUp: f && fr ? { id: f.id, text: f.text, guide: fr.guide } : null };
+      return [{ id: r.id, text: r.text, category: r.category, categoryLabel: r.categoryLabel, guide: r.guide, followUp: f && fr ? { id: f.id, text: f.text, guide: fr.guide } : null }];
     });
 
   const title = `${session.mode === "practice" ? "반복 훈련" : "모의면접"} · ${getAirline(session.airlineId)?.name ?? ""} · ${interviewTypes.find((t) => t.id === session.type)?.label ?? ""}`;
@@ -67,7 +68,7 @@ export default async function InterviewPage({
       questions={runnerQuestions}
       answeredIds={[...new Set(answers.map((x) => x.questionId))]}
       retry={retryInfo}
-      demo={v.demo}
+     
     />
   );
 }
