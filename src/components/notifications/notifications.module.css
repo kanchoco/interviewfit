@@ -505,6 +505,11 @@
   cursor: pointer;
   transition: background 0.15s;
 }
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
 .switch::after {
   content: "";
   position: absolute;

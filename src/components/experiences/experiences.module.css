@@ -52,11 +52,13 @@
 }
 .filters {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin: 12px 0;
 }
 .search {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 8px;
   min-height: 42px;
@@ -71,6 +73,7 @@
 }
 .search input {
   flex: 1;
+  width: 100%;
   min-width: 0;
   border: 0;
   outline: 0;
@@ -365,5 +368,12 @@
   }
   .fabRow > * {
     width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .tagBtn,
+  .tagOn {
+    min-height: 40px;
   }
 }

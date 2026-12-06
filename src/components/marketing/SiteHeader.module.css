@@ -65,6 +65,7 @@
 }
 .login {
   padding: 0 14px;
+  white-space: nowrap;
 }
 .actions .ctaMobile {
   display: none;
@@ -131,9 +132,15 @@
     gap: 8px;
   }
   .nav,
-  .actions .login,
   .actions .ctaDesktop {
     display: none;
+  }
+  .actions {
+    gap: 4px;
+  }
+  .actions .login {
+    padding: 0 10px;
+    font-size: 14.5px;
   }
   .actions .ctaMobile {
     display: inline-flex;
@@ -143,5 +150,21 @@
   }
   .menuButton {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 359px) {
+  .inner :global(a[aria-label="InterviewFit 홈"]) {
+    gap: 6px;
+  }
+  .inner :global(a[aria-label="InterviewFit 홈"] span) {
+    font-size: 18px;
+  }
+  .actions .login {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .actions .ctaMobile {
+    padding: 0 10px;
   }
 }
