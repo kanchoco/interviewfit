@@ -97,12 +97,12 @@ tests/landing.spec.ts
 ```bash
 npm install
 cp .env.example .env.local   # 필요한 값만 채우기
-npm run dev                  # http://localhost:3000/login → "로컬 개발 계정으로 시작"
+npm run dev                  # http://localhost:3000/signup 에서 가입 또는 /login
 ```
-- **인증**: 회원가입 기능은 없어요. `AUTH_MODE=test-account`면 테스트 계정 하나로 배포 환경에서도 동작하고, 설정하지 않으면 개발 환경에서만 브라우저별 로컬 계정을 써요. 실제 서비스 전에 `src/lib/auth`의 `getCurrentUser`를 실제 인증으로 교체해야 해요.
+- **인증**: Phase 4의 자체 회원가입·로그인 (아래 "Phase 4" 참고).
 - **저장소**: Supabase(아래 "Supabase 연결"). 환경변수가 없으면 개발 환경에서만 파일 저장소(`.data/`, git 제외)를 써요.
 - **전사·평가**: `GROQ_API_KEY`(무료) 또는 `OPENAI_API_KEY`가 있으면 제출 후 전사 → 모델 평가(JSON schema, 근거 구절 원문 검증). 키가 없으면 녹음은 저장하고 '전사 미연동' 상태로 표시해요.
-- **데모 모드**: 설정에서 켜고 끄며, 읽기 전용 샘플 데이터(실제 계정 데이터와 분리)를 보여줘요. 켜져 있으면 모든 앱 화면에 '샘플 데이터' 배너가 표시되고 쓰기 API는 409로 막혀요.
+- **샘플 데이터**: Phase 3의 페이지 고정 데모 모드는 Phase 4에서 제거했어요. 발표용 계정 testuser01의 DB 기록으로 대체합니다.
 
 ### 환경변수
 | 이름 | 필수 | 설명 |
@@ -111,10 +111,9 @@ npm run dev                  # http://localhost:3000/login → "로컬 개발 �
 | `OPENAI_API_KEY` | 선택 | 유료 대안. 전사 `gpt-transcribe`, 평가 `gpt-6.1-terra` (Groq 키가 있으면 Groq 우선) |
 | `AI_PROVIDER` / `AI_TRANSCRIBE_MODEL` / `AI_EVAL_MODEL` | 선택 | 공급자·모델 직접 지정 |
 | `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | 필수(운영) | Supabase 연결, 서버 전용 |
-| `TEST_ACCOUNT_ID` | 선택 | 테스트 계정 UUID |
 | `AUDIO_SIGNING_SECRET` | 운영 필수 | 음성 재생 서명 URL. 미설정 시 프로세스마다 임의 생성 |
 | `IF_DATA_DIR` | 선택 | 개발 파일 저장소 위치 (기본 `.data`) |
-| `AUTH_MODE` | 선택 | `test-account`(과제·시연), `dev`(개발 기본), `disabled` |
+| `APP_ENV` 외 Phase 4 변수 | | 아래 "Phase 4" 표 참고 |
 
 ### 구조
 ```
@@ -158,12 +157,12 @@ npm run build && npm test     # unit + public(next start) + app(next dev, 가짜
 - 알림, AI 기반 꼬리질문 생성 (현재 질문 은행의 고정 꼬리질문)
 - 실제 OpenAI 호출은 이 환경에서 네트워크가 막혀 검증하지 못했어요 (키 없는 경로만 E2E 검증)
 
-## Supabase 연결 (과제용 테스트 계정)
+## Supabase 연결
 
 - DB: Supabase Postgres. 스키마 `supabase/migrations/20261205000000_interviewfit_init.sql`, 연결 순서는 `supabase/README.md`
 - 접근: 서버(Route Handler, Server Component)만 service role 키로 접근. 브라우저에는 Supabase 키를 노출하지 않고, RLS(정책 없음)로 anon 접근을 막음. 모든 쿼리에 `user_id` 조건
 - 음성: 비공개 버킷 `interview-audio`, 재생은 소유권 확인 + 5분 서명 URL
-- 인증: 회원가입 기능 없이 `AUTH_MODE=test-account`로 테스트 계정 하나를 사용 (회원가입 화면은 시안 전달 후 진행)
+- 인증: 자체 계정(`app_users`)과 세션(`auth_sessions`), 스키마 `supabase/migrations/20261206000000_auth_and_demo.sql`
 - 저장소 선택: Supabase 환경변수가 있으면 Supabase, 없으면 개발 환경에서만 `.data` 파일 저장소
 - 답변 시간 검증: 업로드한 음성 파일 길이를 서버에서 읽어(music-metadata) 클라이언트 값을 제한
 - AI: 과제용 기본은 Groq 무료 티어 (`GROQ_API_KEY`). 전사 `whisper-large-v3`(구간 타임스탬프 포함), 평가 `openai/gpt-oss-120b`(strict JSON schema). OpenAI 키를 넣으면 `gpt-transcribe` + `gpt-6.1-terra`로 전환
@@ -174,3 +173,96 @@ npm run build && npm test     # unit + public(next start) + app(next dev, 가짜
 |---|---|
 | `npm run db:check` | 테이블·버킷·RLS 점검 (`-- --write`로 쓰기 왕복) |
 | `npm run test:supabase` | 앱 E2E를 Supabase에 연결해 실행 |
+
+## Phase 4: 회원가입 · 로그인 · 발표용 데이터
+
+브랜치 `feat/auth-demo`. 기준 문서 `CLAUDE_AUTH.md`(비밀번호 값은 지운 사본), 시안 `references/auth-approved.png`, 문안 `legal/consent-draft.md`, 샘플 `seed/`.
+
+### 인증 방식
+- 이메일·아이디(영문 소문자·숫자 4~20자)·비밀번호(영문·숫자·특수문자 포함 8~128자) 자체 계정. 외부 인증 공급자 없음
+- 비밀번호: Node `crypto.scrypt`(N=2^15, r=8, p=1, 솔트 16바이트) 해시만 저장. 평문은 DB·로그·브라우저 저장소에 남기지 않음
+- 가입: 서버에서 형식·확인 일치·필수 동의·중복을 다시 검증하고, 계정과 동의 기록을 한 트랜잭션(`if_create_account`)으로 저장. 성공하면 바로 세션 발급 → 완료 화면 → 대시보드
+- 로그인: 이메일 또는 아이디. 실패 사유를 구분하지 않는 한 문장 안내, 없는 계정도 같은 시간만큼 해시 계산. 같은 식별자 5회·같은 IP 30회 실패 시 15분 대기(DB 기반)
+- 세션: 무작위 32바이트 토큰 쿠키(HttpOnly, SameSite=Lax, HTTPS면 Secure), DB에는 SHA-256 해시만. 로그인 상태 유지 OFF(기본)는 브라우저 세션 쿠키 + 서버 12시간, ON은 30일. 로그인마다 새 토큰, 로그아웃은 서버 세션 삭제
+- CSRF: 상태 변경 API는 `middleware.ts`에서 Origin·Sec-Fetch-Site가 같은 출처일 때만 허용
+- 페이지·API 모두 서버에서 세션과 `user_id` 소유권 확인 (다른 회원 기록은 404, 비로그인 401)
+- 비밀번호 찾기·재설정: 이메일 발송 기능이 없어 "기능 준비 중" 화면만 제공 (가짜 발송 없음)
+- 회원 탈퇴: 설정 > 회원 탈퇴 (계정·세션·동의·연습 기록·음성 삭제)
+
+### 동의
+- 가입 2단계: [필수] 이용약관, [필수] 개인정보 수집·이용, [안내] 처리 위탁(체크 없음), [선택] 마케팅 수신. 전체 동의는 선택 포함, 기본 OFF. 각 행 상세 dialog
+- `account_consents`에 항목별 동의 여부·버전(`draft-2026-12-06`)·시각 저장. 마케팅은 설정에서 철회 가능 (발송 시스템이 없어 실제 발송 없음)
+- 음성 녹음·AI 분석 동의는 가입이 아니라 면접 기능 첫 사용 시 별도로 받음 (Phase 3 그대로)
+- `/terms`, `/privacy`는 "검토용 초안"으로 공개. 운영자·연락처·위탁업체는 확정 전이라 적지 않음
+
+### 발표용 계정 testuser01
+- 일반 가입 규칙에 예외 없음. `testuser*`는 일반 가입에서 예약어로 막히고, 계정은 서버 시드 스크립트로만 생성
+- 비밀번호는 서버 전용 환경변수 `DEMO_TEST_PASSWORD`로만 주입. 저장소·클라이언트 번들·로그인 화면 어디에도 없음 (번들 검사 테스트 포함)
+- 로그인 허용 조건: `DEMO_ACCOUNT_ENABLED=true` 이고 `APP_ENV=local`(localhost 접속만) 또는 `demo-staging`. 그 외(값 없음 포함)는 운영으로 보고 비밀번호가 맞아도 로그인·기존 세션 모두 거부
+- 관리자 권한 없음 (일반 회원과 같은 권한)
+
+### 환경변수 (Phase 4)
+| 이름 | 설명 |
+|---|---|
+| `APP_ENV` | `local` / `demo-staging` / `production`(기본) |
+| `DEMO_ACCOUNT_ENABLED` | `true`일 때만 발표용 계정 로그인 허용 (위 조건과 함께) |
+| `ENABLE_DEMO_SEED` | `true`일 때만 시드·초기화 스크립트 실행 |
+| `DEMO_TEST_PASSWORD` | 발표용 계정 비밀번호 (서버 전용, 커밋 금지) |
+| `DEMO_SEED_ALLOWED_DB` | 시드 대상 Supabase 프로젝트 ref 또는 호스트 (명시한 DB에만 시드) |
+| `AUTH_SIGNUP_LIMIT_PER_HOUR` | 자동 테스트 서버 전용. IP당 가입 한도 조정 (기본 10) |
+
+### 마이그레이션
+Supabase SQL Editor에서 순서대로 실행 (여러 번 실행해도 안전)
+1. `supabase/migrations/20261205000000_interviewfit_init.sql`
+2. `supabase/migrations/20261206000000_auth_and_demo.sql` (계정·세션·시도 제한·가입 동의 테이블, `is_sample` 컬럼, 가입 트랜잭션 함수)
+
+확인: `npm run db:check -- --write`
+
+### 샘플 데이터 명령
+| 명령 | 설명 |
+|---|---|
+| `npm run demo:seed -- --dry-run` | DB에 쓰지 않고 변환·검산만 |
+| `npm run demo:seed` | testuser01 생성(또는 비밀번호 갱신) + 샘플 upsert + 저장소에서 다시 읽어 검산 |
+| `npm run demo:reset` | testuser01의 샘플만 지우고 다시 시드 (새로 연습한 기록은 유지) |
+| `npm run demo:reset -- --include-practice` | testuser01의 모든 기록을 지우고 다시 시드 |
+| `npm run demo:remove` | 발표 종료 후 testuser01 계정과 데이터 삭제 |
+
+- 결정적 UUID(fixture ID + 계정 ID)로 upsert → 몇 번 실행해도 중복 없음. 일반 회원 데이터는 조회·수정·삭제하지 않음
+- 같은 아이디·이메일의 일반 계정이 있으면 덮어쓰지 않고 중단
+- 날짜: 기준일 2026-12-06(KST)과 실행일의 차이만큼 세션·답변·평가 시각을 함께 이동, 순서 유지, 미래 시각 없음
+- 샘플은 `is_sample=true`, 답변 시간 출처 `synthetic_fixture`, 음원 없음, 평가 `fixture-not-ai`(AI 평가 아님), 기준 `demo-common-v1`(발표용 모의 기준). 화면에 "샘플" 표시, 음성 재생 대신 "음성 파일이 없어요", 합성 시간으로 말하기 속도·분당 습관 횟수를 계산하지 않음
+- 검산(기준일 실행): 세션 12, 답변 36, 평가 36, 경험 6, 질문 9, 재답변 27, 주간 638초(10분 38초), 전체 1,914초(31분 54초)
+- 샘플 질문은 질문 은행이 아니라 세션 기록(`questions[].snapshot`)에 문구가 저장되어 DB만으로 렌더링
+
+### 로컬 실행 (발표 준비)
+```bash
+npm install
+cp .env.example .env.local     # SUPABASE_*, DEMO_TEST_PASSWORD 채우기
+# Supabase SQL Editor에서 마이그레이션 2개 실행
+npm run db:check -- --write
+npm run demo:seed
+npm run dev                    # http://localhost:3000 (localhost로 접속해야 발표용 계정 로그인 가능)
+```
+
+### 테스트
+```bash
+npm run lint && npm run typecheck && npm run build
+npx playwright test            # unit + public(next start) + app(next dev, 테스트 전용 .data-test에 시드)
+```
+자동 테스트는 발표용 비밀번호 대신 테스트 전용 값으로 `.data-test`에 시드해요. `npm run test:supabase`는 Supabase에 testuser01이 시드되어 있고 `DEMO_TEST_PASSWORD`가 설정된 상태에서 실행하세요 (발표용 계정의 새 연습 기록이 하나 생겨요, `npm run demo:reset`으로 정리).
+
+### 시안과 다른 점
+- 가입 2단계 버튼: 시안 "다음" → "가입하기". 이 버튼에서 실제로 계정이 만들어져서 의미를 분명히 함
+- 위탁 행: 시안 "[필수] 개인정보 처리 위탁 동의" 체크 → "[안내] 개인정보 처리 위탁 안내" 열람 행 (문안 초안 지시: 실제 위탁 계약 확인 전 필수 동의로 받지 않음)
+- "로그인 상태 유지": 시안은 체크된 상태 → 기본 OFF (CLAUDE_AUTH.md 제안)
+- 이메일 예시: 시안의 실제 주소 대신 `user@example.com`
+- 2·3단계 카드에도 로고와 제목을 같은 위치에 둬 단계 이동 시 레이아웃이 흔들리지 않게 함
+- 로그인·가입 화면에는 사이트 헤더를 두지 않음 (시안처럼 카드만, 로고가 홈 링크)
+- 390px에서는 긴 비밀번호 placeholder가 잘려 보여요. 입력을 시작하면 아래에 조건 체크(8~128자·영문·숫자·특수문자)가 표시됩니다
+
+### 미구현 / 확인 필요
+- 이메일 인증, 비밀번호 찾기·재설정, 비밀번호 변경 (메일 발송 수단 없음)
+- 실제 위탁·국외 이전 고지 (Supabase·Groq 사용 시 계약·고지 확인 필요), 운영자 정보, 법률 검토
+- 마케팅 발송 시스템 (동의만 기록, 발송 없음), 만 14세 미만 확인 절차
+- 결제, 전문가 검토, 실제 합격 데이터
+- 공개 배포 전: 발표용 계정 삭제(`npm run demo:remove`), `APP_ENV=production`, `DEMO_ACCOUNT_ENABLED` 미설정

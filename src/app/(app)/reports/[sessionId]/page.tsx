@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EmptyState, PageBanner } from "@/components/app/ui";
+import { EmptyState, PageBanner, SampleNotice } from "@/components/app/ui";
 import a from "@/components/app/app.module.css";
 import { AnswerTabs } from "@/components/reports/AnswerTabs";
 import { ReportSummary } from "@/components/reports/ReportSummary";
@@ -37,8 +37,9 @@ export default async function ReportDetailPage({ params, searchParams }: { param
         </div>
       ) : (
         <div className={a.stack}>
+          {session.isSample ? <SampleNotice>발표용 합성 샘플 기록이에요. 점수와 피드백은 모의 기준으로 만든 예시이며 실제 AI 평가나 전문가 평가가 아니에요. 음성 파일은 없어요.</SampleNotice> : null}
           <ReportSummary questions={questions} />
-          <AnswerTabs sessionId={session.id} questions={questions} initialQuestionId={q} demo={v.demo} sessionOpen={session.status === "in_progress" || session.status === "created"} />
+          <AnswerTabs sessionId={session.id} questions={questions} initialQuestionId={q} sessionOpen={session.status === "in_progress" || session.status === "created"} />
         </div>
       )}
     </>

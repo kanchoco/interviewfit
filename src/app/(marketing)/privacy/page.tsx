@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/marketing/ComingSoon";
+import { LegalPage } from "@/components/marketing/LegalPage";
+import { privacyPolicySections } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침 | 인터뷰핏",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ComingSoon title="개인정보처리방침" description="개인정보처리방침은 서비스 정식 출시 전에 게시될 예정입니다. 현재 페이지는 확정된 방침이 아닙니다." />;
+  return <LegalPage title="개인정보처리방침" sections={privacyPolicySections} />;
 }

@@ -9,7 +9,9 @@ import { WeeklyDurationChart } from "@/components/progress/WeeklyDurationChart";
 import { ButtonLink } from "@/components/ui/Button";
 import { interviewPolicy } from "@/config/interview-policy";
 import { routes } from "@/config/routes";
-import { currentRubric } from "@/content/rubrics";
+import { questionLookup } from "@/content/questions";
+import { rubricLabel } from "@/content/rubrics";
+import { SampleNotice } from "@/components/app/ui";
 import { dailySeries, durationBreakdown, findWeaknesses, joinEvaluations, recentAverageScore } from "@/domain/insights";
 import { average, durationClassLabel, formatDuration, kstDateKey, kstWeekStart, rangeStart, type RangeKey } from "@/domain/metrics";
 import { requirePageViewer } from "@/lib/viewer";
@@ -32,7 +34,7 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
   const now = new Date();
   const from = rangeStart(range, now);
 
-  const [answers, evals] = await Promise.all([v.repo.listAnswers(v.dataUserId), v.repo.listEvaluations(v.dataUserId)]);
+  const [answers, evals, sessions] = await Promise.all([v.repo.listAnswers(v.dataUserId), v.repo.listEvaluations(v.dataUserId), v.repo.listSessions(v.dataUserId)]);
   const all = joinEvaluations(answers, evals);
   const items = all.filter((x) => !from || new Date(x.answer.submittedAt) >= from);
   const inRange = items.map((x) => x.answer);
@@ -60,7 +62,11 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
   const totalMs = voice.reduce((n, x) => n + (x.activeMs ?? 0), 0);
   const avgDur = average(voice.map((x) => x.activeMs!));
   const score = recentAverageScore(items, 1000);
-  const habitPoints = series.filter((p) => p.habitsPerMin !== null).map((p) => ({ label: md(p.date), value: p.habitsPerMin! }));
+  // 실제 녹음 시간이 있으면 분당 횟수, 합성 샘플만 있으면 답변당 개수로 표시
+  const perMinPoints = series.filter((p) => p.habitsPerMin !== null).map((p) => ({ label: md(p.date), value: p.habitsPerMin! }));
+  const habitByMinute = perMinPoints.length > 0;
+  const habitPoints = habitByMinute ? perMinPoints : series.filter((p) => p.habitsPerAnswer !== null).map((p) => ({ label: md(p.date), value: p.habitsPerAnswer! }));
+  const hasSample = items.some((x) => x.answer.isSample);
   const scorePoints = series.filter((p) => p.avgScore !== null).map((p) => ({ label: md(p.date), value: p.avgScore! }));
   const durPoints = series.filter((p) => p.avgDurationMs !== null).map((p) => ({ label: md(p.date), value: Math.round(p.avgDurationMs! / 1000) }));
   const breakdown = durationBreakdown(voice);
@@ -91,11 +97,17 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
         </div>
       ) : (
         <div className={a.stack}>
+          {hasSample ? <SampleNotice /> : null}
           <div className={s.kpis}>
             <MetricCard icon="clock" label="누적 인터뷰 시간" value={totalMs ? formatDuration(totalMs) : "—"} sub="음성 답변의 실제 녹음 시간 합계 (재답변 포함, 텍스트 제외)" />
             <MetricCard icon="waveform" label="평균 답변 시간" badge={`${interviewPolicy.recommendedMinSec}~${interviewPolicy.recommendedMaxSec}초 권장`} value={avgDur ? formatDuration(avgDur) : "—"} sub={`음성 답변 ${voice.length}개 기준`} />
-            <MetricCard icon="chat" label="불필요한 언어 습관" value={habitAvg !== null ? `분당 ${Math.round(habitAvg * 10) / 10}회` : "—"} sub="음성 1분당 습관어·반복 표현 후보 (보조 지표)" />
-            {score ? <MetricCard icon="chart" label="평균 평가 점수" value={`${score.value}점`} sub={`평가 ${score.count}개 · ${currentRubric.label}`} /> : null}
+            <MetricCard
+              icon="chat"
+              label="불필요한 언어 습관"
+              value={habitAvg !== null ? (habitByMinute ? `분당 ${Math.round(habitAvg * 10) / 10}회` : `답변당 ${Math.round(habitAvg * 10) / 10}개`) : "—"}
+              sub={habitByMinute ? "음성 1분당 습관어·반복 표현 후보 (보조 지표)" : "답변 1개당 습관어·장황한 표현 후보 (보조 지표)"}
+            />
+            {score ? <MetricCard icon="chart" label="평균 평가 점수" value={`${score.value}점`} sub={`평가 ${score.count}개 · ${rubricLabel(score.rubricVersion)}`} /> : null}
           </div>
 
           <div className={a.grid2}>
@@ -123,16 +135,21 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
 
           <div className={a.grid2}>
             <Card title="불필요한 언어 습관 추세" icon="chat" id="habit">
-              <ScoreTrend points={habitPoints} unit="회/분" caption="일별 음성 1분당 습관어·반복 표현 후보 수 (전사 기준, 습관어가 지워졌을 수 있음)" min={0} />
+              <ScoreTrend
+                points={habitPoints}
+                unit={habitByMinute ? "회/분" : "개"}
+                caption={habitByMinute ? "일별 음성 1분당 습관어·반복 표현 후보 수 (전사 기준, 습관어가 지워졌을 수 있음)" : "일별 답변 1개당 언어 습관 후보 수 (합성 샘플은 녹음 시간이 없어 분당 횟수를 계산하지 않아요)"}
+                min={0}
+              />
             </Card>
             <Card title="평가 점수 추세" icon="chart" id="score">
-              <ScoreTrend points={scorePoints} unit="점" caption={`일별 평균 종합 점수 (${currentRubric.label} ${currentRubric.version}만 포함)`} min={0} max={100} />
+              <ScoreTrend points={scorePoints} unit="점" caption={`일별 평균 종합 점수 (${rubricLabel(score?.rubricVersion)}만 포함, 기준이 다른 점수는 섞지 않아요)`} min={0} max={100} />
             </Card>
           </div>
 
           {weaknesses.length ? (
             <Card title="다음 연습 추천" icon="target" id="next">
-              <PracticeRecommendation items={weaknesses} demo={v.demo} />
+              <PracticeRecommendation items={weaknesses} lookup={questionLookup(sessions)} />
             </Card>
           ) : null}
 

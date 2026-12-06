@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { DevLoginPanel } from "@/components/auth/DevLoginPanel";
-import { ComingSoon } from "@/components/marketing/ComingSoon";
-import { safeNextPath } from "@/config/routes";
-import { authMode, getCurrentUser, loginAvailable } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { AuthShell } from "@/components/auth/AuthShell";
+import { SignupWizard } from "@/components/auth/SignupWizard";
+import { routes } from "@/config/routes";
+import { getCurrentUser } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "무료로 시작하기 | 인터뷰핏",
+  title: "회원가입 | 인터뷰핏",
   robots: { index: false },
 };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next } = await searchParams;
-  const mode = authMode();
-  const available = loginAvailable();
-  const user = available ? await getCurrentUser() : null;
+export default async function Page() {
+  if (await getCurrentUser()) redirect(routes.dashboard);
   return (
-    <ComingSoon title="무료로 시작하기" description="회원가입 기능은 준비 중입니다. 서비스가 열리면 이 페이지에서 무료로 시작할 수 있습니다.">
-      {available && mode !== "disabled" ? <DevLoginPanel next={safeNextPath(next)} signedIn={!!user} mode={mode} /> : null}
-    </ComingSoon>
+    <AuthShell title="회원가입" subtitle="지금 가입하고 나만의 면접 코치를 만나보세요.">
+      <SignupWizard />
+    </AuthShell>
   );
 }

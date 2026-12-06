@@ -11,6 +11,7 @@ export const routes = {
   signup: "/signup",
   terms: "/terms",
   privacy: "/privacy",
+  forgotPassword: "/forgot-password",
   // 로그인 이후 앱
   dashboard: "/dashboard",
   interviewSetup: "/interview/setup",
@@ -67,6 +68,6 @@ export function activeAppHref(pathname: string): string | null {
 
 /** 로그인 후 돌아갈 경로는 앱 내부 경로만 허용 */
 export function safeNextPath(next: string | null | undefined): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/api")) return routes.dashboard;
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\") || next.startsWith("/api")) return routes.dashboard;
   return next;
 }

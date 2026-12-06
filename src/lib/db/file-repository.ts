@@ -3,6 +3,7 @@ import path from "path";
 import { randomUUID } from "crypto";
 import type { Answer, InterviewSession } from "@/domain/interview";
 import type { Experience, ExperienceInput } from "@/domain/experience";
+import type { AccountConsent, SessionRecord, UserRecord } from "@/lib/auth/store/types";
 import type { Consent, ConsentPurpose, EvaluationRecord, Profile, Repository } from "./types";
 
 /**
@@ -16,9 +17,27 @@ type Tables = {
   answers: Answer[];
   evaluations: EvaluationRecord[];
   consents: Consent[];
+  // 계정 (lib/auth/store/file-store.ts)
+  users: UserRecord[];
+  authSessions: SessionRecord[];
+  attempts: { key: string; count: number; windowStart: string }[];
+  accountConsents: AccountConsent[];
 };
 
-const empty = (): Tables => ({ profiles: [], experiences: [], sessions: [], answers: [], evaluations: [], consents: [] });
+const empty = (): Tables => ({
+  profiles: [],
+  experiences: [],
+  sessions: [],
+  answers: [],
+  evaluations: [],
+  consents: [],
+  users: [],
+  authSessions: [],
+  attempts: [],
+  accountConsents: [],
+});
+
+export type FileTables = Tables;
 
 export function dataDir() {
   return path.resolve(process.env.IF_DATA_DIR ?? ".data");
@@ -44,8 +63,8 @@ async function save(t: Tables) {
   await fs.rename(tmp, file);
 }
 
-/** 읽기-수정-쓰기를 직렬화 */
-function tx<T>(fn: (t: Tables) => T | Promise<T>, write = true): Promise<T> {
+/** 읽기-수정-쓰기를 직렬화 (계정 저장소·시드 스크립트도 같은 큐를 쓴다) */
+export function tx<T>(fn: (t: Tables) => T | Promise<T>, write = true): Promise<T> {
   const run = queue.then(async () => {
     const t = await load();
     const out = await fn(t);
@@ -55,7 +74,7 @@ function tx<T>(fn: (t: Tables) => T | Promise<T>, write = true): Promise<T> {
   queue = run.catch(() => undefined);
   return run;
 }
-const read = <T>(fn: (t: Tables) => T) => tx(fn, false);
+export const read = <T>(fn: (t: Tables) => T) => tx(fn, false);
 const now = () => new Date().toISOString();
 
 export const fileRepository: Repository = {

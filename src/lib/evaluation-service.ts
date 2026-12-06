@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "crypto";
 import { currentRubric } from "@/content/rubrics";
-import { resolveQuestion } from "@/content/questions";
+import { resolveQuestionInSession } from "@/content/questions";
 import {
   countedHabits,
   detectHabits,
@@ -23,7 +23,8 @@ import type { EvaluationRecord, Repository } from "./db";
  * - AI: 구조·내용·전달력 (키가 없으면 측정하지 않고 null)
  */
 export async function runEvaluation(repo: Repository, userId: string, answer: Answer): Promise<EvaluationRecord> {
-  const question = resolveQuestion(answer.questionId);
+  const session = await repo.getSession(userId, answer.sessionId);
+  const question = session ? resolveQuestionInSession(session, answer.questionId) : null;
   const transcript = answer.transcript ?? "";
   if (!question || !transcript) throw new Error("평가할 답변 원문이 없어요.");
 
