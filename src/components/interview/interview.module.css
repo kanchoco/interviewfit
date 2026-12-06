@@ -67,10 +67,12 @@
 }
 .setupMain {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   min-width: 0;
 }
 .panel {
+  min-width: 0;
   padding: 20px 22px;
   border-radius: 14px;
   border: 1px solid #dce4f0;
@@ -124,6 +126,7 @@
   background: #fff;
   color: var(--text-muted);
   flex: 1 1 240px;
+  min-width: 0;
   max-width: 340px;
 }
 .searchBox:focus-within {
@@ -132,6 +135,7 @@
 }
 .searchBox input {
   flex: 1;
+  width: 100%;
   min-width: 0;
   border: 0;
   outline: 0;

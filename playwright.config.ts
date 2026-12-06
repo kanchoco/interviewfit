@@ -31,7 +31,7 @@ export default defineConfig({
     },
     {
       name: "app",
-      testMatch: /tests[\\/](app|auth|demo|notifications)\.spec\.ts$/,
+      testMatch: /tests[\\/](app|auth|demo|notifications|mobile)\.spec\.ts$/,
       timeout: 180_000,
       expect: { timeout: 20_000 },
       use: {
