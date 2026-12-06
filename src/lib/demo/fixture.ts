@@ -106,7 +106,7 @@ const confidence = (v: number): Habit["confidence"] => (v >= 0.8 ? "high" : v >=
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s);
 const withQuote = (comment: string, quote: string) => (quote ? `${comment} (근거: “${clip(quote, 40)}”)` : comment);
 
-export const SAMPLE_RUBRIC_LABEL = "발표용 모의 기준(demo-common-v1)";
+export const SAMPLE_RUBRIC_LABEL = "공통 모의 기준(demo-common-v1)";
 export const SAMPLE_MODEL_VERSION = "fixture-not-ai";
 
 export type DemoRecords = {
@@ -154,7 +154,7 @@ export function buildDemoRecords(fx: DemoFixture, userId: string, now: Date = ne
     const questions: SessionQuestion[] = s.questionIds.map((qid) => {
       const q = questionById.get(qid);
       if (!q) throw new Error(`fixture 질문을 찾을 수 없어요: ${qid}`);
-      return { questionId: qid, parentQuestionId: null, snapshot: { text: q.text, categoryLabel: q.category, source: q.source } };
+      return { questionId: qid, parentQuestionId: null, snapshot: { text: q.text, categoryLabel: q.category, source: q.source.replace(/^가상\s*/, "") } };
     });
     return {
       id: id(s.id),
@@ -221,7 +221,7 @@ export function buildDemoRecords(fx: DemoFixture, userId: string, now: Date = ne
       improvements: e.improvements.map((x) => withQuote(x.comment, x.quote)),
       habits,
       revisionExample: e.revisionExample || null,
-      limitations: e.limitations,
+      limitations: ["공통 모의 기준으로 평가한 연습용 피드백이에요. 합격 여부를 판단하지 않아요."],
       expertReview: "not_requested",
     };
     return {

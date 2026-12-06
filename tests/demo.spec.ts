@@ -25,9 +25,8 @@ test.describe("발표용 계정과 샘플 데이터", () => {
     const now = new Date();
     const expected = summarize(buildDemoRecords(fixture, "x", now), now);
     const kpi = page.locator("section[aria-labelledby='kpi-title']");
-    await expect(page.getByRole("note")).toContainText("발표용 합성 샘플 기록");
     await expect(kpi).toContainText(formatDuration(expected.weeklyActiveSeconds * 1000));
-    await expect(kpi).toContainText("발표용 모의 기준");
+    await expect(kpi).toContainText("공통 모의 기준");
     await expect(kpi).toContainText(/\d+점/);
     await expect(page.getByRole("region", { name: "추천 질문" })).toContainText("같은 질문 다시 답변하기");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("테스트 사용자님");
@@ -105,20 +104,19 @@ test.describe("발표용 계정과 샘플 데이터", () => {
     // 두 번째로 오래된 세션(아시아나, 심화): q-teamwork는 세션 1의 답변을 다시 답한 기록
     await rows.nth(10).click();
     await expect(page).toHaveURL(/\/reports\/[0-9a-f-]{36}$/);
-    await expect(page.getByRole("note")).toContainText("실제 AI 평가나 전문가 평가가 아니에요");
     const tab = page.getByRole("tab", { name: /팀워크/ });
     await tab.click();
     await expect(page.getByRole("button", { name: "1차 답변 (이전 면접)" })).toBeVisible();
     await expect(page.getByRole("table", { name: /이전 답변과 비교/ })).toBeVisible();
     const panel = page.getByRole("tabpanel");
-    await expect(panel).toContainText("샘플 기록이라 음성 파일이 없어요");
-    await expect(panel).toContainText("AI 평가 아님");
+    await expect(panel).toContainText("재생할 음성 파일이 없어요");
+    await expect(panel).toContainText("공통 모의 기준");
     await expect(panel).toContainText("말하기 속도");
-    await expect(panel).toContainText("합성 시간만 있어 말하기 속도를 계산하지 않아요");
+    await expect(panel).toContainText("음성 파일이 없어 측정하지 않았어요");
     await expect(panel.getByRole("heading", { name: "수정 예시" })).toBeVisible();
     await expect(panel.getByRole("heading", { name: "불필요한 언어 습관" })).toBeVisible();
     await expect(page.locator("audio")).toHaveCount(0);
-    await expect(panel).toContainText("가상 공통 연습 질문 (실제 기출 아님)");
+    await expect(panel).toContainText("공통 연습 질문 (실제 기출 아님)");
   });
 
   test("경험 카드 6개 조회, 추가, 수정, 삭제", async ({ page }) => {

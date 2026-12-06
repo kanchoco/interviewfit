@@ -15,7 +15,7 @@ export const currentRubric = {
 } as const;
 
 /** 발표용 합성 샘플의 모의 기준 (AI·전문가 평가 아님) */
-export const sampleRubric = { version: "demo-common-v1", label: "발표용 모의 기준" } as const;
+export const sampleRubric = { version: "demo-common-v1", label: "공통 모의 기준" } as const;
 
 /** 평가 기준 버전 → 화면 표시 이름. 버전이 다르면 점수를 섞지 않는다 */
 export function rubricLabel(version: string | null | undefined): string {
