@@ -27,16 +27,28 @@ const ranges: { key: RangeKey; label: string }[] = [
 const DAY = 86_400_000;
 const md = (key: string) => `${Number(key.slice(5, 7))}.${Number(key.slice(8, 10))}`;
 
-export default async function ProgressPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+/** ?week=YYYY-MM-DD (월요일): 주간 리포트 알림에서 들어온 특정 주 (한국 시간 월~일) */
+function parseWeek(w: string | undefined): Date | null {
+  if (!w || !/^\d{4}-\d{2}-\d{2}$/.test(w)) return null;
+  const start = new Date(Date.parse(`${w}T00:00:00+09:00`));
+  if (Number.isNaN(start.getTime()) || kstDateKey(kstWeekStart(start)) !== w) return null;
+  return start;
+}
+
+export default async function ProgressPage({ searchParams }: { searchParams: Promise<{ range?: string; week?: string }> }) {
   const v = await requirePageViewer();
-  const { range: r } = await searchParams;
-  const range: RangeKey = r === "7d" || r === "all" ? r : "30d";
-  const now = new Date();
-  const from = rangeStart(range, now);
+  const { range: r, week: w } = await searchParams;
+  const weekStart = parseWeek(w);
+  const range: RangeKey = weekStart ? "7d" : r === "7d" || r === "all" ? r : "30d";
+  const realNow = new Date();
+  // 특정 주를 볼 때는 그 주 일요일 끝을 '지금'으로 보고 계산 (미래 주는 허용하지 않음)
+  const weekEnd = weekStart ? new Date(Math.min(weekStart.getTime() + 7 * DAY, realNow.getTime())) : null;
+  const now = weekEnd ? new Date(weekEnd.getTime() - 1) : realNow;
+  const from = weekStart ?? rangeStart(range, now);
 
   const [answers, evals, sessions] = await Promise.all([v.repo.listAnswers(v.dataUserId), v.repo.listEvaluations(v.dataUserId), v.repo.listSessions(v.dataUserId)]);
   const all = joinEvaluations(answers, evals);
-  const items = all.filter((x) => !from || new Date(x.answer.submittedAt) >= from);
+  const items = all.filter((x) => (!from || new Date(x.answer.submittedAt) >= from) && (!weekEnd || new Date(x.answer.submittedAt) < weekEnd));
   const inRange = items.map((x) => x.answer);
   const series = dailySeries(all, from, now);
 
@@ -79,11 +91,15 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
       <PageBanner
         compact
         title="성장 리포트"
-        description="연습 기록으로 확인하는 나의 변화예요. 합격 가능성을 뜻하지 않아요."
+        description={
+          weekStart
+            ? `${kstDateKey(weekStart).replaceAll("-", ".")} ~ ${kstDateKey(new Date(weekStart.getTime() + 6 * DAY)).replaceAll("-", ".")} 주간 리포트예요. 합격 가능성을 뜻하지 않아요.`
+            : "연습 기록으로 확인하는 나의 변화예요. 합격 가능성을 뜻하지 않아요."
+        }
         aside={
           <nav aria-label="기간" className={s.ranges}>
             {ranges.map((x) => (
-              <Link key={x.key} href={`/progress?range=${x.key}`} aria-current={range === x.key ? "page" : undefined} className={range === x.key ? s.rangeOn : s.range}>
+              <Link key={x.key} href={`/progress?range=${x.key}`} aria-current={!weekStart && range === x.key ? "page" : undefined} className={!weekStart && range === x.key ? s.rangeOn : s.range}>
                 {x.label}
               </Link>
             ))}

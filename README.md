@@ -285,3 +285,60 @@ npx playwright test            # unit + public(next start) + app(next dev, 테�
 - 환경변수를 바꾼 뒤에는 **Deployments → Redeploy**를 해야 반영돼요
 - **Settings → Functions → Function Region**을 Supabase 프로젝트 리전과 같은 곳으로 맞추면 화면이 빨라져요 (Supabase **Project Settings → General**에서 확인, 서울이면 `icn1`)
 - 발표 후: 로컬에서 `npm run demo:remove` → Vercel에서 `APP_ENV=production`, `DEMO_ACCOUNT_ENABLED` 삭제 → Redeploy
+
+## Phase 5: 알림
+
+브랜치 `feat/notifications`. 기준 문서 `CLAUDE_NOTIFICATIONS.md`, 시안 `references/notifications-approved.png`, 아이콘 `public/assets/icons/notifications/`, 샘플 `seed/notifications.demo.json`.
+
+### 화면
+- 헤더 벨: 읽지 않은 수 배지(1~99, 99+, 0이면 숨김), 접근성 레이블에 실제 수. 드롭다운은 최근 5건, 열기만 해서는 읽음 처리 안 함, 모두 읽음, 모든 알림 보기, Esc·바깥 클릭으로 닫기, 방향키 이동. 모바일은 헤더 아래 화면 폭 시트
+- `/notifications`: 전체·학습·피드백·서비스 탭, 읽지 않은 알림만, 20건씩 더 보기(created_at+id 커서), 개별 읽음, 모두 읽음, 설정 링크. 필터는 URL에 남아 새로고침해도 유지
+- `/notifications/[id]`: 아이콘, 제목, 한국 시간 날짜, 본문(공지는 DB 본문), 연결 화면 버튼. 열면 읽음 처리. 대상이 삭제되면 버튼 대신 안내
+- `/settings/notifications`: 유형별 수신 설정(저장 후 새 알림에만 적용), 계정 보안은 끌 수 없음, 이메일·웹 푸시는 "제공 예정"(토글 없음)
+- 알림 클릭은 `/notifications/{id}/open`을 거쳐 소유권 확인 → 읽음 처리 → 연결 화면으로 이동
+
+### 알림이 만들어지는 실제 이벤트
+| 유형 | 조건 | 이동 |
+|---|---|---|
+| 면접 피드백 | 세션 완료 + 질문별 최신 답변 전부에 AI 평가(점수) 저장. 규칙 기반 평가만 있으면 만들지 않음 | `/reports/{id}` |
+| 반복 훈련 추천 | 위와 같은 시점, 이번 면접 평가에서 확인된 취약점 1개 (세션·취약점당 1회) | `/interview/{id}?retry={answerId}` |
+| 주간 학습 리포트 | Vercel Cron 월요일 09:00 KST(`CRON_SECRET` 필요), 직전 주 음성 답변이 있는 회원 | `/progress?week=YYYY-MM-DD` |
+| 서비스 공지 / 질문 안내 | 운영자가 `npm run notice:publish`로 게시 (웹 관리자 화면 없음) | 알림 상세(공지 본문) / 상세 |
+| 계정 보안 | 같은 아이디로 로그인 실패가 제한 횟수(5회)에 도달 | `/settings` |
+
+- (user_id, event_key) unique로 같은 이벤트는 한 번만. 알림 실패가 면접 기록·평가 저장을 되돌리지 않음
+- 알림 본문에 답변 원문·이메일·음성 URL을 넣지 않음. 연결 경로는 서버 allowlist로만 만들고 외부 URL 없음
+- 상태 동기화: 실시간 연결 없이 화면이 보일 때 30초마다, 창 포커스·탭 전환 때, 읽음 처리 직후 다시 조회. 다른 탭은 BroadcastChannel로 갱신
+- 생성 API는 공개하지 않음 (서버 내부 서비스만)
+
+### 마이그레이션
+SQL Editor에서 `supabase/migrations/20261207000000_notifications.sql` 실행 → `npm run db:check -- --write`
+
+### 샘플 알림
+| 명령 | 설명 |
+|---|---|
+| `npm run demo:seed` | 학습 샘플 + 샘플 알림 7건(읽지 않음 4건), testuser01 수신 설정 |
+| `npm run demo:notifications` | 샘플 알림만 처음 상태로 (발표 리허설 후 읽음 상태 되돌리기) |
+| `npm run demo:reset` | 샘플 기록·샘플 알림 삭제 후 다시 시드 |
+
+샘플 알림은 학습 샘플과 같은 결정적 ID로 실제 세션·답변을 가리키고, 같은 날짜 이동 규칙을 따릅니다(피드백 알림 = 평가 완료 시각, 주간 알림 = 실제 월요일 09:00 KST, 미래 시각 없음). 화면에 "샘플" 표시.
+
+### 운영 명령
+| 명령 | 설명 |
+|---|---|
+| `npm run notice:publish -- --title "..." --body "..." [--kind question_update] [--dry-run]` | 공지 게시 + 활성 일반 회원에게 알림 |
+| `npm run cron:weekly [-- --at 2026-12-07T09:00:00+09:00]` | 주간 리포트 알림을 지금 생성 (점검용) |
+
+Vercel에는 `CRON_SECRET`(임의의 긴 문자열)을 넣어야 주간 크론이 동작해요. Hobby 플랜 크론은 지정 시각 기준 1시간 안에서 실행될 수 있어요.
+
+### 테스트
+`npm run test:int`(알림 생성 규칙 10개, 임시 파일 DB) + `npx playwright test`(알림 E2E 포함)
+
+### 시안과 다른 점
+- 아이콘 색: 시안은 유형별 색(노랑·빨강 등), 구현은 명세의 "배지 외 과도한 색상 금지"에 따라 브랜드 블루로 통일
+- 질문 업데이트 문구: 시안의 "최근 기출 질문"은 실제 기출 확인 수단이 없어 쓰지 않음
+- 보안 알림: 시안의 "새로운 기기 로그인 감지"는 기기 식별 기능이 없어 구현하지 않고, 실제 있는 이벤트인 로그인 실패 제한으로 대체
+- 알림 클릭은 연결 화면으로 바로 이동하고, 상세 화면은 알림함의 "상세"로 열어요 (공지·보안처럼 연결 화면이 없으면 클릭 시 상세)
+
+### 미구현
+- 이메일·웹 푸시 발송, 새 기기 로그인 감지, 웹 관리자 공지 화면, 실시간 푸시(SSE/WebSocket), 알림 보존 기간(90일) 자동 삭제

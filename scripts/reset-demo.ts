@@ -42,11 +42,15 @@ async function main() {
     }
     if (remove || includePractice) {
       await repo.deleteAllUserData(user.id);
+      const { getNotificationStore } = await import("@/lib/notifications/store");
+      await getNotificationStore()?.deleteDemo(user.id);
       await deleteUserAudio(user.id);
     } else {
       const seedStore = backend === "supabase" ? supabaseDemoStore : fileDemoStore;
       const r = await seedStore.deleteSamples(user.id);
-      console.log(`샘플 삭제: 세션 ${r.sessions}건, 경험 카드 ${r.experiences}건`);
+      const { getNotificationStore } = await import("@/lib/notifications/store");
+      const removed = (await getNotificationStore()?.deleteDemo(user.id)) ?? 0;
+      console.log(`샘플 삭제: 세션 ${r.sessions}건, 경험 카드 ${r.experiences}건, 샘플 알림 ${removed}건`);
     }
     if (remove) {
       await store.deleteUser(user.id);

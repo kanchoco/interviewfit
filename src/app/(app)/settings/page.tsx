@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/app/ui";
+import { ButtonLink } from "@/components/ui/Button";
 import { SettingsPanel } from "@/components/settings/SettingsPanel";
 import { TargetAirlineForm } from "@/components/settings/TargetAirlineForm";
 import { getAirline } from "@/config/airlines";
@@ -35,6 +36,13 @@ export default async function SettingsPage() {
           consents={Object.fromEntries(consentPurposes.map((p) => [p, hasConsent(consents, p)]))}
           marketing={marketing}
         />
+        <section className={s.section} aria-labelledby="sec-notifications">
+          <h2 id="sec-notifications">알림</h2>
+          <p className={s.desc}>면접 피드백, 주간 학습 리포트, 반복 훈련 추천, 공지 알림을 받을지 정해요.</p>
+          <ButtonLink href="/settings/notifications" variant="secondary" size="sm" icon="arrow-right">
+            알림 설정
+          </ButtonLink>
+        </section>
         <section className={s.section} aria-labelledby="sec-account">
           <h2 id="sec-account">계정</h2>
           <dl className={s.kv}>

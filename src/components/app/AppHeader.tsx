@@ -6,10 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/ui/Brand";
 import { Icon } from "@/components/ui/Icon";
 import { routes } from "@/config/routes";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { AppNav } from "./AppNav";
 import s from "./app.module.css";
 
-/** 앱 상단: 브랜드, 모바일 메뉴 드로어, 알림(준비 중), 계정 메뉴 */
+/** 앱 상단: 브랜드, 모바일 메뉴 드로어, 알림, 계정 메뉴 */
 export function AppHeader({ displayName }: { displayName: string | null }) {
   const [drawer, setDrawer] = useState(false);
   const [account, setAccount] = useState(false);
@@ -55,6 +56,8 @@ export function AppHeader({ displayName }: { displayName: string | null }) {
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
+    // 로그아웃하면 다른 탭의 알림 상태도 다시 조회(401 → 비움)되도록 알린다
+    if ("BroadcastChannel" in window) new BroadcastChannel("interviewfit-notifications").postMessage("logout");
     router.push(routes.home);
     router.refresh();
   };
@@ -80,9 +83,7 @@ export function AppHeader({ displayName }: { displayName: string | null }) {
       </div>
 
       <div className={s.headerRight}>
-        <button type="button" className={s.iconBtn} aria-label="알림 (준비 중)" title="알림 기능은 준비 중이에요" aria-disabled="true">
-          <Icon name="bell" size={20} />
-        </button>
+        <NotificationBell />
         <div className={s.account}>
           <button
             ref={accountBtn}
@@ -102,6 +103,9 @@ export function AppHeader({ displayName }: { displayName: string | null }) {
           <div id="account-menu" ref={accountRef} role="menu" className={s.accountMenu} hidden={!account}>
             <Link role="menuitem" href={routes.settings} className={s.accountItem}>
               <Icon name="settings" size={17} /> 설정
+            </Link>
+            <Link role="menuitem" href="/settings/notifications" className={s.accountItem}>
+              <Icon name="bell" size={17} /> 알림 설정
             </Link>
             <Link role="menuitem" href={routes.subscription} className={s.accountItem}>
               <Icon name="calendar" size={17} /> 구독 관리
