@@ -4,6 +4,7 @@
 Supabase 대시보드 → **SQL Editor** → New query → 아래 파일을 순서대로 전체 붙여넣고 **Run**.
 1. `supabase/migrations/20261205000000_interviewfit_init.sql`
 2. `supabase/migrations/20261206000000_auth_and_demo.sql` (Phase 4: 계정·세션·가입 동의·`is_sample`)
+3. `supabase/migrations/20261207000000_notifications.sql` (Phase 5: 알림·수신 설정·공지)
 
 생성되는 것
 - 연습 데이터 테이블 6개: `profiles`, `experiences`, `interview_sessions`, `answers`, `evaluations`, `consents`

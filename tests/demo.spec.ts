@@ -33,6 +33,69 @@ test.describe("발표용 계정과 샘플 데이터", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("테스트 사용자님");
   });
 
+  test("알림: 배지 4개 → 드롭다운 열어도 유지 → 피드백 클릭 시 리포트 이동·배지 3개 → 새로고침·다른 탭 유지 → 필터 → 모두 읽음", async ({ page, context }) => {
+    const bell = page.getByRole("button", { name: /^알림, / });
+    await expect(bell).toHaveAccessibleName("알림, 읽지 않은 알림 4개");
+    await expect(page.getByTestId("notification-badge")).toHaveText("4");
+    await bell.click();
+    const pop = page.getByRole("dialog", { name: "최근 알림" });
+    await expect(pop.getByRole("listitem")).toHaveCount(5);
+    await page.waitForTimeout(500);
+    await expect(bell).toHaveAccessibleName("알림, 읽지 않은 알림 4개");
+    // Esc로 닫고 버튼으로 포커스 복귀
+    await page.keyboard.press("Escape");
+    await expect(pop).toBeHidden();
+    await expect(bell).toBeFocused();
+
+    await bell.click();
+    await pop.getByRole("link", { name: /모의면접 피드백이 완료되었어요/ }).first().click();
+    await page.waitForURL(/\/reports\/[0-9a-f-]{36}$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(bell).toHaveAccessibleName("알림, 읽지 않은 알림 3개");
+    await page.reload();
+    await expect(bell).toHaveAccessibleName("알림, 읽지 않은 알림 3개");
+    const other = await context.newPage();
+    await other.goto("/dashboard");
+    await expect(other.getByRole("button", { name: /^알림, / })).toHaveAccessibleName("알림, 읽지 않은 알림 3개");
+    await other.close();
+
+    await page.goto("/notifications");
+    const rows = page.getByRole("list", { name: /알림$/ }).getByRole("listitem");
+    await expect(rows).toHaveCount(7);
+    await expect(rows.first()).toContainText("샘플");
+    await page.getByRole("link", { name: "피드백", exact: true }).click();
+    await expect(page).toHaveURL(/category=feedback/);
+    await expect(rows).toHaveCount(3);
+    await page.getByRole("link", { name: "학습", exact: true }).click();
+    await expect(rows).toHaveCount(3);
+    await page.getByRole("link", { name: "서비스", exact: true }).click();
+    await expect(rows).toHaveCount(1);
+    // 공지 상세: DB에 저장된 공지 본문
+    await rows.first().getByRole("link", { name: /상세 보기/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "인터뷰핏 학습 기록 이용 안내" })).toBeVisible();
+    await expect(page.locator("main").getByText("이전 답변과 재답변을 비교할 수 있습니다")).toBeVisible();
+
+    await page.goto("/notifications?unread=1");
+    await page.reload();
+    await expect(page.getByRole("button", { name: /읽지 않은 알림만/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(rows).toHaveCount(3);
+    // 개별 읽음
+    await rows.first().getByRole("button", { name: /읽음으로 표시/ }).click();
+    await expect(page.getByRole("status").filter({ hasText: "읽음으로 표시했어요." })).toBeVisible();
+    await expect(bell).toHaveAccessibleName("알림, 읽지 않은 알림 2개");
+    // 주간 리포트 → 해당 주 성장 리포트
+    await page.goto("/notifications?category=learning");
+    await rows.filter({ hasText: "지난주 학습 리포트" }).getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/progress\?week=\d{4}-\d{2}-\d{2}$/);
+    await expect(page.getByText(/주간 리포트예요/)).toBeVisible();
+
+    await page.goto("/notifications");
+    await page.getByRole("button", { name: "모두 읽음" }).click();
+    await expect(page.getByRole("status").filter({ hasText: /읽음으로 표시했어요/ })).toBeVisible();
+    await expect(bell).toHaveAccessibleName("알림, 읽지 않은 알림 없음");
+    await expect(page.getByTestId("notification-badge")).toHaveCount(0);
+  });
+
   test("면접 기록 12회, 리포트 상세, 이전 답변과 재답변 비교", async ({ page }) => {
     await page.goto("/reports");
     const rows = page.getByRole("region", { name: "면접 기록" }).getByRole("listitem");
@@ -119,5 +182,7 @@ test.describe("발표용 계정과 샘플 데이터", () => {
     await expect(kpi).not.toHaveText(before);
     await page.goto("/reports");
     await expect(page.getByRole("region", { name: "면접 기록" }).getByRole("listitem")).toHaveCount(13);
+    // AI 평가가 연결되지 않은 환경: 피드백 완료 알림을 만들지 않음
+    await expect(page.getByRole("button", { name: /^알림, / })).toHaveAccessibleName("알림, 읽지 않은 알림 없음");
   });
 });

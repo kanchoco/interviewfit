@@ -44,5 +44,5 @@ export async function guard(opts: { needPassword: boolean }) {
 
 export function loadFixture() {
   const read = (f: string) => JSON.parse(readFileSync(path.resolve("seed", f), "utf8"));
-  return { fixture: read("demo-fixture.json"), expected: read("expected-summary.json") };
+  return { fixture: read("demo-fixture.json"), expected: read("expected-summary.json"), notificationsFixture: read("notifications.demo.json") };
 }

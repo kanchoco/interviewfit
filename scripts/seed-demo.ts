@@ -3,6 +3,7 @@
  *
  *   npm run demo:seed              계정 생성/비밀번호 갱신 + 샘플 upsert + 검산
  *   npm run demo:seed -- --dry-run DB에 쓰지 않고 변환 결과와 검산만 출력
+ *   npm run demo:seed -- --notifications-only  학습 샘플은 그대로 두고 샘플 알림 7건(읽지 않음 4건)만 처음 상태로
  *
  * - 비밀번호는 DEMO_TEST_PASSWORD(서버 전용 환경변수)에서만 읽는다. 일반 회원가입 규칙을 거치지 않는 대신 이 스크립트로만 만들 수 있다.
  * - 같은 아이디/이메일의 일반 계정이 있으면 중단한다 (덮어쓰지 않음).
@@ -14,7 +15,9 @@ async function main() {
   const dryRun = flags.has("--dry-run");
   const { backend, target } = await guard({ needPassword: !dryRun });
   const { buildDemoRecords, compareSummary, summarize } = await import("@/lib/demo/fixture");
-  const { fixture, expected } = loadFixture();
+  const { fixture, expected, notificationsFixture } = loadFixture();
+  const { buildDemoNotifications } = await import("@/lib/demo/notifications-fixture");
+  const notificationsOnly = flags.has("--notifications-only");
   if (fixture.profile.username !== DEMO_USERNAME || fixture.profile.email !== DEMO_EMAIL) fail("fixture의 계정 정보가 예상과 달라요.");
   const { isValidAirlineId } = await import("@/config/airlines");
   const badAirlines = [...new Set([fixture.profile.targetAirlineId, ...fixture.sessions.map((x: { airlineId: string }) => x.airlineId)])].filter((id) => !isValidAirlineId(id));
@@ -29,6 +32,8 @@ async function main() {
     console.log(`날짜 이동: ${r.dayShift}일 (${Math.round(r.shiftMs / 60000)}분)`);
     console.log("변환 결과:", s);
     const issues = compareSummary(s, expected, r.dayShift);
+    const dn = buildDemoNotifications(notificationsFixture, "00000000-0000-4000-8000-00000000dead", r, now);
+    console.log(`샘플 알림: ${dn.notifications.length}건, 읽지 않음 ${dn.notifications.filter((n) => !n.readAt).length}건`);
     console.log(issues.length ? `검산 불일치:\n- ${issues.join("\n- ")}` : "검산 일치 (DB에는 쓰지 않았어요)");
     return;
   }
@@ -46,7 +51,22 @@ async function main() {
 
   const records = buildDemoRecords(fixture, user.id, now);
   const seedStore = backend === "supabase" ? supabaseDemoStore : fileDemoStore;
-  await seedStore.upsert(user.id, records);
+  if (!notificationsOnly) await seedStore.upsert(user.id, records);
+
+  // 샘플 알림: 학습 샘플과 같은 ID·시각 규칙으로 매핑해 (user, eventKey) 기준 upsert. 읽음 상태도 처음으로 되돌린다
+  const { getNotificationStore } = await import("@/lib/notifications/store");
+  const nstore = getNotificationStore();
+  if (!nstore) fail("알림 저장소를 찾지 못했어요.");
+  const dn = buildDemoNotifications(notificationsFixture, user.id, records, now);
+  for (const notice of dn.notices) await nstore.createNotice(notice);
+  for (const n of dn.notifications) await nstore.upsertDemo(n);
+  await nstore.setPreferences(user.id, dn.preferences);
+  const storedNotifications = (await nstore.list(user.id, { types: null, unreadOnly: false, cursor: null, limit: 100 })).filter((n) => n.isDemo);
+  const unreadDemo = storedNotifications.filter((n) => !n.readAt).length;
+  console.log(`샘플 알림: ${storedNotifications.length}건, 읽지 않음 ${unreadDemo}건`);
+  if (storedNotifications.length !== notificationsFixture.notifications.length || unreadDemo !== notificationsFixture.expectedUnreadCount)
+    fail(`샘플 알림 검산 불일치: 기대 ${notificationsFixture.notifications.length}건/읽지 않음 ${notificationsFixture.expectedUnreadCount}건`);
+  if (notificationsOnly) return console.log("✔ 샘플 알림만 처음 상태로 되돌렸어요.");
 
   // 앱이 쓰는 같은 저장소로 다시 읽어 검산
   const [sessions, answers, evaluations, experiences] = await Promise.all([

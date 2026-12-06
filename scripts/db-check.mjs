@@ -36,7 +36,7 @@ console.log("");
 const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
 console.log("[테이블]");
-for (const t of ["profiles", "experiences", "interview_sessions", "answers", "evaluations", "consents", "app_users", "auth_sessions", "auth_attempts", "account_consents"]) {
+for (const t of ["profiles", "experiences", "interview_sessions", "answers", "evaluations", "consents", "app_users", "auth_sessions", "auth_attempts", "account_consents", "notifications", "notification_preferences", "notices"]) {
   // head 요청은 테이블이 없어도 오류 본문이 비어 있을 수 있어 limit(0) GET으로 확인
   const { count, error } = await admin.from(t).select("*", { count: "exact" }).limit(0);
   if (error || count === null) bad(`${t}: ${error?.message || "테이블 없음"} (마이그레이션을 실행했는지 확인)`);
@@ -83,6 +83,10 @@ if (anonKey) {
   if (missing(usersErr)) bad("app_users 테이블이 없어 확인할 수 없어요 (마이그레이션 실행 필요)");
   else if (users?.length) bad("anon 키로 app_users를 읽을 수 있어요. RLS를 확인하세요.");
   else ok("anon 계정 테이블 차단");
+  const { data: notes, error: notesErr } = await anon.from("notifications").select("id").limit(1);
+  if (missing(notesErr)) bad("notifications 테이블이 없어 확인할 수 없어요 (20261207000000_notifications.sql 실행 필요)");
+  else if (notes?.length) bad("anon 키로 notifications를 읽을 수 있어요. RLS를 확인하세요.");
+  else ok("anon 알림 테이블 차단");
   const { error: rpcErr } = await anon.rpc("if_create_account", { p_email: "x@example.com", p_username: "rlscheck", p_password_hash: "x", p_consents: [] });
   if (missing(rpcErr)) bad("if_create_account 함수가 없어 확인할 수 없어요 (마이그레이션 실행 필요)");
   else if (!rpcErr) {

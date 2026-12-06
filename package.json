@@ -13,7 +13,11 @@
     "db:check": "node scripts/db-check.mjs",
     "demo:seed": "tsx --conditions=react-server scripts/seed-demo.ts",
     "demo:reset": "tsx --conditions=react-server scripts/reset-demo.ts",
-    "demo:remove": "tsx --conditions=react-server scripts/reset-demo.ts --remove-account"
+    "demo:remove": "tsx --conditions=react-server scripts/reset-demo.ts --remove-account",
+    "demo:notifications": "tsx --conditions=react-server scripts/seed-demo.ts --notifications-only",
+    "notice:publish": "tsx --conditions=react-server scripts/publish-notice.ts",
+    "cron:weekly": "tsx --conditions=react-server scripts/run-weekly-report.ts",
+    "test:int": "tsx --conditions=react-server tests/integration/notifications.int.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

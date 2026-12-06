@@ -4,6 +4,8 @@ import { randomUUID } from "crypto";
 import type { Answer, InterviewSession } from "@/domain/interview";
 import type { Experience, ExperienceInput } from "@/domain/experience";
 import type { AccountConsent, SessionRecord, UserRecord } from "@/lib/auth/store/types";
+import type { Notice } from "@/lib/notifications/store/types";
+import type { NotificationPreferences, NotificationRecord } from "@/lib/notifications/types";
 import type { Consent, ConsentPurpose, EvaluationRecord, Profile, Repository } from "./types";
 
 /**
@@ -22,6 +24,10 @@ type Tables = {
   authSessions: SessionRecord[];
   attempts: { key: string; count: number; windowStart: string }[];
   accountConsents: AccountConsent[];
+  // 알림 (lib/notifications/store/file-store.ts)
+  notifications: NotificationRecord[];
+  notificationPreferences: (NotificationPreferences & { userId: string; updatedAt: string })[];
+  notices: Notice[];
 };
 
 const empty = (): Tables => ({
@@ -35,6 +41,9 @@ const empty = (): Tables => ({
   authSessions: [],
   attempts: [],
   accountConsents: [],
+  notifications: [],
+  notificationPreferences: [],
+  notices: [],
 });
 
 export type FileTables = Tables;

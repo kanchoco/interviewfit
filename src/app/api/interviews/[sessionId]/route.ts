@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { notifySessionFeedback } from "@/lib/notifications/service";
 import { apiError, isResponse, readJson, requireViewer } from "@/lib/api";
 
 type Ctx = { params: Promise<{ sessionId: string }> };
@@ -27,5 +28,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
     if (answers.length === 0) return apiError("NO_ANSWERS", "제출한 답변이 없어 완료할 수 없어요.", 409);
   }
   const updated = await v.repo.updateSession(v.dataUserId, sessionId, { status: body.status, completedAt: new Date().toISOString() });
+  // 평가가 이미 모두 저장된 상태에서 면접을 끝낸 경우 여기서 피드백 알림 생성 (평가가 남아 있으면 평가 저장 후 생성)
+  if (body.status === "completed") await notifySessionFeedback(v.repo, v.dataUserId, sessionId);
   return NextResponse.json({ session: updated });
 }

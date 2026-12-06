@@ -45,6 +45,8 @@ export const fileAuthStore: AuthStore = {
       t.users = t.users.filter((u) => u.id !== id);
       t.authSessions = t.authSessions.filter((s) => s.userId !== id);
       t.accountConsents = t.accountConsents.filter((c) => c.userId !== id);
+      t.notifications = t.notifications.filter((n) => n.userId !== id);
+      t.notificationPreferences = t.notificationPreferences.filter((p) => p.userId !== id);
     }),
 
   createSession: (s) =>

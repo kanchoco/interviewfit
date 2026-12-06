@@ -7,6 +7,7 @@ import { clientIp, limitKey, loginLimits } from "@/lib/auth/guard";
 import { burnPasswordCheck, verifyPassword } from "@/lib/auth/password";
 import { SESSION_COOKIE, issueSession } from "@/lib/auth/session";
 import { getAuthStore } from "@/lib/auth/store";
+import { notifyLoginLimited } from "@/lib/notifications/service";
 import { normalizeLoginId } from "@/lib/auth/validation";
 
 const GENERIC = "아이디(이메일) 또는 비밀번호를 확인해 주세요.";
@@ -44,7 +45,9 @@ export async function POST(req: Request) {
   // 비활성 계정, 공개 환경의 발표용 계정은 비밀번호가 맞아도 같은 실패 응답
   const allowed = !!user && ok && !user.disabledAt && (!user.isDemo || demoAccountAllowed(req.headers.get("host")));
   if (!allowed || !user) {
-    await Promise.all([store.addAttempt(idKey, loginLimits.perId.windowSec), store.addAttempt(ipKey, loginLimits.perIp.windowSec)]);
+    const [idAttempts] = await Promise.all([store.addAttempt(idKey, loginLimits.perId.windowSec), store.addAttempt(ipKey, loginLimits.perIp.windowSec)]);
+    // 실제 계정에 대한 실패가 제한 횟수에 닿으면 계정 보안 알림 (응답은 동일하게 유지해 계정 존재를 드러내지 않음)
+    if (user && idAttempts === loginLimits.perId.max) await notifyLoginLimited(user.id);
     return apiError("INVALID_CREDENTIALS", GENERIC, 401);
   }
 

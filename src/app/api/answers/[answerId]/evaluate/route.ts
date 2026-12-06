@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { apiError, isResponse, rateLimit, requireViewer } from "@/lib/api";
 import { runEvaluation } from "@/lib/evaluation-service";
+import { notifySessionFeedback } from "@/lib/notifications/service";
 
 type Ctx = { params: Promise<{ answerId: string }> };
 
@@ -21,6 +22,8 @@ export async function POST(_req: Request, { params }: Ctx) {
   try {
     const record = await runEvaluation(v.repo, v.dataUserId, answer);
     const updated = await v.repo.updateAnswer(v.dataUserId, answerId, { status: "answered" });
+    // 세션의 모든 답변 평가가 저장되었으면 피드백 완료 알림 (아니면 아무것도 만들지 않음)
+    await notifySessionFeedback(v.repo, v.dataUserId, answer.sessionId);
     return NextResponse.json({ answer: updated, evaluation: record });
   } catch {
     await v.repo.updateAnswer(v.dataUserId, answerId, { status: "evaluation_failed", error: "평가에 실패했어요." });
