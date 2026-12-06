@@ -5,6 +5,9 @@ import { runEvaluation } from "@/lib/evaluation-service";
 type Ctx = { params: Promise<{ answerId: string }> };
 
 /** 답변 평가 (제출·전사 이후 비동기 단계). 평가 결과는 서버에서만 생성하며 클라이언트 점수는 받지 않는다 */
+/** 음성 전사·AI 평가는 외부 API 응답을 기다리므로 서버리스 실행 시간을 넉넉히 (Vercel Hobby 최대 60초) */
+export const maxDuration = 60;
+
 export async function POST(_req: Request, { params }: Ctx) {
   const v = await requireViewer({ write: true });
   if (isResponse(v)) return v;

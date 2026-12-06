@@ -6,6 +6,9 @@ import { readAudio } from "@/lib/storage";
 type Ctx = { params: Promise<{ answerId: string }> };
 
 /** 제출된 음성 답변 전사. 전사 서비스가 없으면 상태를 '미연동'으로 기록하고 503 */
+/** 음성 전사·AI 평가는 외부 API 응답을 기다리므로 서버리스 실행 시간을 넉넉히 (Vercel Hobby 최대 60초) */
+export const maxDuration = 60;
+
 export async function POST(_req: Request, { params }: Ctx) {
   const v = await requireViewer({ write: true });
   if (isResponse(v)) return v;
