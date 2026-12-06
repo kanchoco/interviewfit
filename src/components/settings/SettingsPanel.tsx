@@ -17,10 +17,10 @@ const purposes: { key: ConsentPurpose; label: string; desc: string; available: b
 type Props = {
   displayName: string | null;
   consents: Partial<Record<ConsentPurpose, boolean>>;
-  demo: boolean;
+  marketing: boolean;
 };
 
-export function SettingsPanel({ displayName, consents, demo }: Props) {
+export function SettingsPanel({ displayName, consents, marketing }: Props) {
   const router = useRouter();
   const nameId = useId();
   const [name, setName] = useState(displayName ?? "");
@@ -30,6 +30,10 @@ export function SettingsPanel({ displayName, consents, demo }: Props) {
   const [deleteText, setDeleteText] = useState("");
   const [deleteMsg, setDeleteMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [marketingOn, setMarketingOn] = useState(marketing);
+  const [marketingMsg, setMarketingMsg] = useState<string | null>(null);
+  const [leaveText, setLeaveText] = useState("");
+  const [leaveMsg, setLeaveMsg] = useState<string | null>(null);
 
   const saveName = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,10 +54,25 @@ export function SettingsPanel({ displayName, consents, demo }: Props) {
     }
   };
 
-  const setDemo = async (enabled: boolean) => {
+  const toggleMarketing = async (on: boolean) => {
+    setMarketingMsg(null);
+    const res = await fetch("/api/account", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ marketing: on }) });
+    if (res.ok) {
+      setMarketingOn(on);
+      setMarketingMsg(on ? "마케팅 정보 수신에 동의했어요." : "마케팅 정보 수신 동의를 철회했어요.");
+    } else setMarketingMsg("변경하지 못했어요.");
+  };
+
+  const leave = async () => {
     setBusy(true);
-    await fetch("/api/demo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled }) });
-    router.refresh();
+    const res = await fetch("/api/account?scope=account", { method: "DELETE" });
+    if (res.ok) {
+      router.push("/");
+      router.refresh();
+      return;
+    }
+    const j = await res.json().catch(() => null);
+    setLeaveMsg(j?.error?.message ?? "탈퇴를 처리하지 못했어요.");
     setBusy(false);
   };
 
@@ -79,8 +98,8 @@ export function SettingsPanel({ displayName, consents, demo }: Props) {
           <label htmlFor={nameId} className={s.label}>
             표시 이름 <small>(선택, 홈 인사말에 사용)</small>
           </label>
-          <input id={nameId} className={f.input} style={{ maxWidth: 260 }} value={name} maxLength={20} onChange={(e) => setName(e.target.value)} disabled={demo} placeholder="이름 또는 닉네임" />
-          <Button type="submit" size="sm" variant="secondary" disabled={demo}>
+          <input id={nameId} className={f.input} style={{ maxWidth: 260 }} value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="이름 또는 닉네임" />
+          <Button type="submit" size="sm" variant="secondary">
             저장
           </Button>
           <span role="status" className={f.ok}>
@@ -109,7 +128,6 @@ export function SettingsPanel({ displayName, consents, demo }: Props) {
                     aria-label={p.label}
                     className={`${s.switch} ${on ? s.switchOn : ""}`}
                     onClick={() => toggleConsent(p.key, !on)}
-                    disabled={demo}
                   >
                     <span>{on ? "동의" : "미동의"}</span>
                   </button>
@@ -146,8 +164,8 @@ export function SettingsPanel({ displayName, consents, demo }: Props) {
             확인을 위해 <b>삭제</b>를 입력해 주세요
           </label>
           <div className={f.inline}>
-            <input id="del-confirm" className={f.input} style={{ maxWidth: 160 }} value={deleteText} onChange={(e) => setDeleteText(e.target.value)} disabled={demo} />
-            <Button variant="danger" size="sm" icon="trash" iconFirst disabled={demo || busy || deleteText !== "삭제"} onClick={deleteAll}>
+            <input id="del-confirm" className={f.input} style={{ maxWidth: 160 }} value={deleteText} onChange={(e) => setDeleteText(e.target.value)} />
+            <Button variant="danger" size="sm" icon="trash" iconFirst disabled={busy || deleteText !== "삭제"} onClick={deleteAll}>
               전체 삭제
             </Button>
           </div>
@@ -157,14 +175,51 @@ export function SettingsPanel({ displayName, consents, demo }: Props) {
         </div>
       </section>
 
-      <section className={s.section} aria-labelledby="sec-demo">
-        <h2 id="sec-demo">데모 모드</h2>
-        <p className={s.desc}>
-          샘플 데이터로 화면을 둘러보는 모드예요. 샘플 기록은 실제 계정 데이터와 분리되어 있고 저장되지 않아요. 켜져 있는 동안 모든 화면에 ‘샘플 데이터’가 표시돼요.
+      <section className={s.section} aria-labelledby="sec-marketing">
+        <h2 id="sec-marketing">마케팅 정보 수신</h2>
+        <ul className={s.consents}>
+          <li>
+            <span>
+              <b>이벤트·신규 기능 안내 (이메일, 선택)</b>
+              <small>현재 발송 시스템이 없어 동의해도 메일을 보내지 않아요. 언제든 철회할 수 있어요.</small>
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={marketingOn}
+              aria-label="마케팅 정보 수신 동의"
+              className={`${s.switch} ${marketingOn ? s.switchOn : ""}`}
+              onClick={() => toggleMarketing(!marketingOn)}
+            >
+              <span>{marketingOn ? "동의" : "미동의"}</span>
+            </button>
+          </li>
+        </ul>
+        <p role="status" className={f.ok}>
+          {marketingMsg}
         </p>
-        <Button variant={demo ? "secondary" : "ghost"} size="sm" onClick={() => setDemo(!demo)} disabled={busy}>
-          {demo ? "데모 모드 끄기" : "데모 모드 켜기"}
-        </Button>
+      </section>
+
+      <section className={s.section} aria-labelledby="sec-leave">
+        <h2 id="sec-leave">회원 탈퇴</h2>
+        <div className={s.danger}>
+          <p>
+            <b>계정과 모든 데이터 삭제</b>
+            <small>계정, 로그인 세션, 가입 동의 기록, 연습 기록과 음성 파일을 모두 삭제해요. 되돌릴 수 없어요.</small>
+          </p>
+          <label className={s.label} htmlFor="leave-confirm">
+            확인을 위해 <b>탈퇴</b>를 입력해 주세요
+          </label>
+          <div className={f.inline}>
+            <input id="leave-confirm" className={f.input} style={{ maxWidth: 160 }} value={leaveText} onChange={(e) => setLeaveText(e.target.value)} />
+            <Button variant="danger" size="sm" icon="trash" iconFirst disabled={busy || leaveText !== "탈퇴"} onClick={leave}>
+              회원 탈퇴
+            </Button>
+          </div>
+          <p role="status" className={f.ok}>
+            {leaveMsg}
+          </p>
+        </div>
       </section>
     </div>
   );

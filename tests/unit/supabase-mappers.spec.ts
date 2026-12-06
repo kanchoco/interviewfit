@@ -22,6 +22,7 @@ const answer: Answer = {
   status: "answered",
   error: null,
   idempotencyKey: "abc12345",
+  isSample: false,
 };
 
 test.describe("Supabase 행 변환", () => {
@@ -49,6 +50,7 @@ test.describe("Supabase 행 변환", () => {
       status: "in_progress",
       createdAt: "2026-12-05T09:00:00.000Z",
       completedAt: null,
+      isSample: false,
     };
     expect(toSession(fromSession(s))).toEqual(s);
   });

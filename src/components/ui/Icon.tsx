@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { ChevronLeft, ChevronRight, RefreshCw, TriangleAlert, X } from "lucide-react";
+import { ChevronLeft, RefreshCw, TriangleAlert, X } from "lucide-react";
 
 /**
  * 제공된 아이콘 SVG(public/assets/icons/*.svg)의 path를 그대로 옮겨
  * currentColor로 색을 바꿀 수 있게 만든 인라인 아이콘.
- * 제공 세트에 없는 refresh, close, chevron-right/left, alert만 lucide-react로 보충한다.
+ * 제공 세트에 없는 refresh, close, chevron-left, alert만 lucide-react로 보충한다.
  */
 const provided = {
   bot: (
@@ -83,6 +83,38 @@ const provided = {
       <path d="m10 3-1 3-3 1-3 3v4l3 3 3 1 1 3h4l1-3 3-1 3-3v-4l-3-3-3-1-1-3z" />
     </>
   ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  "eye-off": <path d="m3 3 18 18M10 5c.7-.1 1.3-.2 2-.2 6.5 0 10 7.2 10 7.2a19 19 0 0 1-3 4M6 6a19 19 0 0 0-4 6s3.5 7 10 7c1.6 0 3-.4 4.2-1M10 10a3 3 0 0 0 4 4" />,
+  "alert-circle": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v6m0 4h.01" />
+    </>
+  ),
+  "check-circle": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </>
+  ),
+  "chevron-right": <path d="m9 6 6 6-6 6" />,
   stop: <rect x="6" y="6" width="12" height="12" rx="2" />,
   target: (
     <>
@@ -102,7 +134,6 @@ const provided = {
 const lucide = {
   refresh: RefreshCw,
   close: X,
-  "chevron-right": ChevronRight,
   "chevron-left": ChevronLeft,
   alert: TriangleAlert,
 } as const;

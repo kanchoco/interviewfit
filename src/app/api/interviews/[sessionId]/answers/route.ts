@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { interviewPolicy } from "@/config/interview-policy";
-import { resolveQuestion } from "@/content/questions";
+import { resolveQuestionInSession } from "@/content/questions";
 import type { Answer } from "@/domain/interview";
 import { apiError, isResponse, rateLimit, requireViewer } from "@/lib/api";
 import { hasConsent } from "@/lib/consent";
@@ -50,7 +50,7 @@ export async function POST(req: Request, { params }: Ctx) {
 
   // 질문 검증: 세션의 기본 문항 또는 그 꼬리질문만 허용
   const questionId = str("questionId") ?? "";
-  const q = resolveQuestion(questionId);
+  const q = resolveQuestionInSession(session, questionId);
   const sessionBaseIds = session.questions.filter((x) => !x.parentQuestionId).map((x) => x.questionId);
   const allowed = q && (q.isFollowUp ? !!q.parentId && sessionBaseIds.includes(q.parentId) : sessionBaseIds.includes(questionId));
   if (!q || !allowed) return apiError("INVALID_QUESTION", "이 면접의 질문이 아니에요.", 400);
@@ -69,7 +69,7 @@ export async function POST(req: Request, { params }: Ctx) {
     sessionId,
     userId: v.dataUserId,
     questionId,
-    attempt: prior.length + 1,
+    attempt: Math.max(0, ...prior.map((a) => a.attempt)) + 1,
     parentAnswerId: parentAnswerId ?? null,
     mode,
     submittedAt: new Date().toISOString(),

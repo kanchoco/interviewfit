@@ -10,7 +10,7 @@ export function apiError(code: string, message: string, status: number) {
 export async function requireViewer(opts: { write?: boolean } = {}): Promise<Viewer | NextResponse> {
   const viewer = await getViewer();
   if (!viewer) return apiError("UNAUTHENTICATED", "로그인이 필요해요.", 401);
-  if (opts.write && viewer.demo) return apiError("DEMO_READ_ONLY", "데모 모드에서는 저장할 수 없어요. 설정에서 데모 모드를 끄고 이용해 주세요.", 409);
+  void opts;
   return viewer;
 }
 

@@ -1,19 +1,24 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * 로그인 이후 앱 E2E (next dev, 개발용 로컬 계정, 가짜 마이크 장치).
+ * 로그인 이후 앱 E2E (next dev, 테스트마다 새 일반 회원, 가짜 마이크 장치).
  * 전사·AI 평가 키는 비워서 '미연동' 경로와 규칙 기반 지표를 검증한다.
  */
 
-// 각 테스트가 만든 계정 데이터 정리 (Supabase로 실행할 때 DB에 남지 않도록)
+// 각 테스트가 만든 계정 삭제 (Supabase로 실행할 때 DB에 남지 않도록)
 test.afterEach(async ({ page }) => {
-  await page.request.post("/api/demo", { data: { enabled: false } }).catch(() => undefined);
-  await page.request.delete("/api/account").catch(() => undefined);
+  await page.request.delete("/api/account?scope=account").catch(() => undefined);
 });
 
+/** 새 일반 회원으로 가입(서버 API, 세션 발급)한 뒤 해당 경로로 이동 */
 async function login(page: Page, next = "/dashboard") {
-  await page.goto(`/login?next=${encodeURIComponent(next)}`);
-  await page.getByRole("button", { name: "로컬 개발 계정으로 시작" }).click();
+  const id = `e2e${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`.slice(0, 20);
+  const password = "Practice#2026";
+  const res = await page.request.post("/api/auth/signup", {
+    data: { email: `${id}@example.com`, username: id, password, passwordConfirm: password, consents: { terms: true, privacy_collection: true, marketing: false } },
+  });
+  expect(res.status(), await res.text()).toBe(201);
+  await page.goto(next);
   await page.waitForURL((u) => u.pathname === next, { timeout: 120_000 });
 }
 
@@ -246,7 +251,7 @@ test.describe("경험 카드 CRUD와 소유권", () => {
     const list = await (await page.request.get("/api/experiences")).json();
     const id = list.experiences[0].id;
 
-    // 다른 사용자(새 로컬 계정)는 조회·수정·삭제 불가
+    // 다른 사용자(새 일반 회원)는 조회·수정·삭제 불가
     const other = await browser.newContext();
     const op = await other.newPage();
     await login(op);
@@ -263,28 +268,15 @@ test.describe("경험 카드 CRUD와 소유권", () => {
   });
 });
 
-test.describe("데모 모드와 빈 상태", () => {
-  test("빈 상태 → 데모 켜기(모든 화면 배너, 쓰기 차단) → 끄기", async ({ page }) => {
+test.describe("빈 상태", () => {
+  test("신규 회원은 빈 대시보드와 빈 성장 리포트", async ({ page }) => {
     await login(page);
     await expect(page.getByText("아직 기록이 없습니다").first()).toBeVisible();
     const kpi = page.locator("section[aria-labelledby='kpi-title']");
     await expect(kpi.getByText("—").first()).toBeVisible();
+    await expect(page.getByText("발표용 합성 샘플")).toHaveCount(0);
     await page.goto("/progress");
     await expect(page.getByText("아직 기록이 없습니다")).toBeVisible();
-
-    await page.goto("/settings");
-    await page.getByRole("button", { name: "데모 모드 켜기" }).click();
-    await expect(page.getByRole("button", { name: "데모 모드 끄기" })).toBeVisible();
-    for (const path of ["/dashboard", "/reports", "/experiences", "/practice", "/progress", "/interview/setup"]) {
-      await page.goto(path);
-      await expect(page.getByRole("status").filter({ hasText: "샘플 데이터" })).toBeVisible();
-    }
-    const write = await page.request.post("/api/experiences", { data: { title: "t", situation: "s" } });
-    expect(write.status()).toBe(409);
-    await page.goto("/progress?range=all");
-    await expect(page.getByText("누적 인터뷰 시간").first()).toBeVisible();
-    await page.getByRole("button", { name: "데모 끄기" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "샘플 데이터" })).toHaveCount(0);
   });
 });
 
@@ -293,10 +285,7 @@ test.describe("반응형과 금지 문구", () => {
     test(`${width}px 앱 화면 가로 overflow 없음`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await login(page);
-      await page.goto("/settings");
-      await page.getByRole("button", { name: "데모 모드 켜기" }).click();
-      await expect(page.getByRole("button", { name: "데모 모드 끄기" })).toBeVisible();
-      for (const path of ["/dashboard", "/interview/setup", "/reports", "/reports/demo-session-1", "/experiences", "/practice", "/progress", "/settings", "/settings/subscription"]) {
+      for (const path of ["/dashboard", "/interview/setup", "/reports", "/experiences", "/practice", "/progress", "/settings", "/settings/subscription"]) {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

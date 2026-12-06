@@ -21,7 +21,7 @@ export default async function SetupPage() {
         targetAirlineId={profile?.targetAirlineId ?? null}
         experiences={experiences.map((e) => ({ id: e.id, title: e.title, tags: e.tags }))}
         voiceConsented={hasConsent(consents, "voice_processing")}
-        demo={v.demo}
+       
       />
     </>
   );

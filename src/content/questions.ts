@@ -1,4 +1,5 @@
 import type { InterviewType } from "@/config/interview-policy";
+import type { InterviewSession, SessionQuestion } from "@/domain/interview";
 
 /**
  * 공통 연습 질문 은행.
@@ -74,22 +75,65 @@ export type ResolvedQuestion = {
   id: string;
   text: string;
   category: QuestionCategory;
+  categoryLabel: string;
   type: InterviewType;
   guide: string[];
   isFollowUp: boolean;
   parentId: string | null;
   airlineId: string | null;
-  source: Question["source"];
+  source: Question["source"] | "sample-fixture";
+  /** 질문 출처 안내 문구 (샘플 질문은 저장된 문구) */
+  sourceLabel: string;
   verifiedAt: string | null;
 };
 
+const commonSourceLabel = "인터뷰핏 공통 연습 질문 (실제 기출 아님)";
+
 export function resolveQuestion(id: string): ResolvedQuestion | null {
   const base = byId.get(id);
-  if (base) return { id, text: base.text, category: base.category, type: base.type, guide: base.guide, isFollowUp: false, parentId: null, airlineId: base.airlineId, source: base.source, verifiedAt: base.verifiedAt };
+  if (base) return { id, text: base.text, category: base.category, categoryLabel: categoryLabels[base.category], type: base.type, guide: base.guide, isFollowUp: false, parentId: null, airlineId: base.airlineId, source: base.source, sourceLabel: commonSourceLabel, verifiedAt: base.verifiedAt };
   const parent = followUpParent.get(id);
   if (!parent) return null;
   const f = parent.followUps.find((x) => x.id === id)!;
-  return { id, text: f.text, category: parent.category, type: parent.type, guide: ["앞선 답변과 이어지도록 짧고 구체적으로 답해 보세요."], isFollowUp: true, parentId: parent.id, airlineId: parent.airlineId, source: parent.source, verifiedAt: parent.verifiedAt };
+  return { id, text: f.text, category: parent.category, categoryLabel: categoryLabels[parent.category], type: parent.type, guide: ["앞선 답변과 이어지도록 짧고 구체적으로 답해 보세요."], isFollowUp: true, parentId: parent.id, airlineId: parent.airlineId, source: parent.source, sourceLabel: commonSourceLabel, verifiedAt: parent.verifiedAt };
+}
+
+/**
+ * 세션에 저장된 질문을 해석한다. 질문 은행에 있으면 은행 문구를, 없으면 세션에 저장된 문구(snapshot)를 쓴다.
+ * (발표용 샘플 질문은 질문 은행이 아니라 DB의 세션 기록에만 존재)
+ */
+export function resolveSessionQuestion(sq: SessionQuestion): ResolvedQuestion | null {
+  const fromBank = resolveQuestion(sq.questionId);
+  if (fromBank) return fromBank;
+  if (!sq.snapshot) return null;
+  return {
+    id: sq.questionId,
+    text: sq.snapshot.text,
+    category: "experience",
+    categoryLabel: sq.snapshot.categoryLabel,
+    type: "basic",
+    guide: ["결론을 먼저 말하고 실제 경험의 상황·행동·결과 순서로 답해 보세요."],
+    isFollowUp: false,
+    parentId: null,
+    airlineId: null,
+    source: "sample-fixture",
+    sourceLabel: sq.snapshot.source,
+    verifiedAt: null,
+  };
+}
+
+/** 세션 안에서 질문 ID 해석 (기본 문항, 꼬리질문, 샘플 질문) */
+export function resolveQuestionInSession(session: Pick<InterviewSession, "questions">, questionId: string): ResolvedQuestion | null {
+  const sq = session.questions.find((x) => x.questionId === questionId);
+  if (sq) return resolveSessionQuestion(sq);
+  return resolveQuestion(questionId);
+}
+
+/** 여러 세션의 질문을 한 번에 해석하는 조회표 (대시보드·추천 화면용) */
+export function questionLookup(sessions: Pick<InterviewSession, "questions">[]): (questionId: string) => ResolvedQuestion | null {
+  const snap = new Map<string, SessionQuestion>();
+  for (const s of sessions) for (const q of s.questions) if (q.snapshot && !snap.has(q.questionId)) snap.set(q.questionId, q);
+  return (id) => resolveQuestion(id) ?? (snap.has(id) ? resolveSessionQuestion(snap.get(id)!) : null);
 }
 
 /** 항공사·유형에 맞는 질문 선택. 항공사별 검수 질문이 없으면 공통 질문을 사용 */

@@ -14,6 +14,8 @@ export type Experience = {
   lesson: string;
   createdAt: string;
   updatedAt: string;
+  /** 발표용 합성 샘플 카드 */
+  isSample?: boolean;
 };
 
 export type ExperienceInput = Pick<Experience, "title" | "tags" | "situation" | "task" | "action" | "result" | "lesson">;

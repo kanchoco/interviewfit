@@ -5,7 +5,7 @@ import { apiError, isResponse, readJson, requireViewer } from "@/lib/api";
 export async function GET() {
   const v = await requireViewer();
   if (isResponse(v)) return v;
-  return NextResponse.json({ profile: await v.repo.getProfile(v.dataUserId), demo: v.demo });
+  return NextResponse.json({ profile: await v.repo.getProfile(v.dataUserId) });
 }
 
 export async function PATCH(req: Request) {

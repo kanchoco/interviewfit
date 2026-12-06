@@ -1,6 +1,6 @@
 import { currentRubric } from "@/content/rubrics";
 import { countedHabits, totalScore, type EvaluationResult } from "./evaluation";
-import type { Answer } from "./interview";
+import { hasMeasuredAudio, type Answer } from "./interview";
 import { average, classifyAnswerDuration, countSpokenChars, kstDateKey, type DurationClass } from "./metrics";
 
 /**
@@ -18,16 +18,30 @@ export function joinEvaluations(answers: Answer[], evals: { answerId: string; re
   return answers.map((answer) => ({ answer, evaluation: latest.get(answer.id)?.result ?? null }));
 }
 
-/** 최근 평균 평가 점수: 현재 rubric 버전, 총점이 있는 답변 최근 n개. 없으면 null */
-export function recentAverageScore(items: AnswerWithEval[], n = 5): { value: number; count: number } | null {
+/**
+ * 점수 집계에 쓸 평가 기준 버전: 총점이 있는 가장 최근 평가의 버전.
+ * 버전이 다른 점수(예: 발표용 모의 기준과 연습용 기준)는 섞지 않는다.
+ */
+export function scoreRubricVersion(items: AnswerWithEval[]): string | null {
+  let best: { at: string; version: string } | null = null;
+  for (const x of items) {
+    if (!x.evaluation || totalScore(x.evaluation.dimensions, currentRubric.weights) === null) continue;
+    if (!best || x.answer.submittedAt > best.at) best = { at: x.answer.submittedAt, version: x.evaluation.rubricVersion };
+  }
+  return best?.version ?? null;
+}
+
+/** 최근 평균 평가 점수: 같은 rubric 버전, 총점이 있는 답변 최근 n개. 없으면 null */
+export function recentAverageScore(items: AnswerWithEval[], n = 5, version: string | null = scoreRubricVersion(items)): { value: number; count: number; rubricVersion: string } | null {
+  if (!version) return null;
   const scored = items
-    .filter((x) => x.evaluation && x.evaluation.rubricVersion === currentRubric.version)
+    .filter((x) => x.evaluation && x.evaluation.rubricVersion === version)
     .map((x) => ({ at: x.answer.submittedAt, total: totalScore(x.evaluation!.dimensions, currentRubric.weights) }))
     .filter((x): x is { at: string; total: number } => x.total !== null)
     .sort((a, b) => b.at.localeCompare(a.at))
     .slice(0, n);
   const avg = average(scored.map((x) => x.total));
-  return avg === null ? null : { value: Math.round(avg), count: scored.length };
+  return avg === null ? null : { value: Math.round(avg), count: scored.length, rubricVersion: version };
 }
 
 /** 최근 평가된 답변 n개의 불필요한 언어 습관 (확신도 높음·보통 후보) */
@@ -38,7 +52,8 @@ export function recentHabits(items: AnswerWithEval[], n = 5): { total: number; a
     .slice(0, n);
   if (!recent.length) return null;
   const total = recent.reduce((sum, x) => sum + countedHabits(x.evaluation!.habits).length, 0);
-  const voice = recent.filter((x) => x.answer.mode === "voice" && x.answer.activeMs);
+  // 분당 횟수는 실제 녹음 시간이 있는 답변만 (합성 샘플 시간 제외)
+  const voice = recent.filter((x) => hasMeasuredAudio(x.answer) && x.answer.activeMs);
   const minutes = voice.reduce((m, x) => m + (x.answer.activeMs ?? 0) / 60000, 0);
   const voiceHabits = voice.reduce((sum, x) => sum + countedHabits(x.evaluation!.habits).length, 0);
   return { total, answers: recent.length, perMinute: minutes > 0 ? Math.round((voiceHabits / minutes) * 10) / 10 : null };
@@ -85,8 +100,9 @@ export function findWeaknesses(items: AnswerWithEval[], n = 10): Weakness[] {
   const recent = [...latestByQuestion.values()].sort((a, b) => b.answer.submittedAt.localeCompare(a.answer.submittedAt)).slice(0, n);
   if (!recent.length) return [];
 
+  const version = scoreRubricVersion(items);
   const dim = (x: AnswerWithEval, key: "structure" | "content") =>
-    x.evaluation?.rubricVersion === currentRubric.version ? x.evaluation.dimensions.find((d) => d.key === key)?.score ?? null : null;
+    x.evaluation?.rubricVersion === version ? x.evaluation.dimensions.find((d) => d.key === key)?.score ?? null : null;
 
   const tests: { key: WeaknessKey; hit: (x: AnswerWithEval) => boolean; eligible: (x: AnswerWithEval) => boolean; reason: (h: number, s: number) => string }[] = [
     {
@@ -127,9 +143,9 @@ export function findWeaknesses(items: AnswerWithEval[], n = 10): Weakness[] {
 /* ───────── 성장 추세 ───────── */
 export const MIN_TREND_SAMPLES = 3;
 
-export type DailyPoint = { date: string; voiceMs: number; avgDurationMs: number | null; habitsPerMin: number | null; avgScore: number | null; answers: number };
+export type DailyPoint = { date: string; voiceMs: number; avgDurationMs: number | null; habitsPerMin: number | null; habitsPerAnswer: number | null; avgScore: number | null; answers: number };
 
-export function dailySeries(items: AnswerWithEval[], from: Date | null, now: Date = new Date()): DailyPoint[] {
+export function dailySeries(items: AnswerWithEval[], from: Date | null, now: Date = new Date(), version: string | null = scoreRubricVersion(items)): DailyPoint[] {
   const days = new Map<string, AnswerWithEval[]>();
   for (const x of items) {
     const t = new Date(x.answer.submittedAt);
@@ -142,13 +158,15 @@ export function dailySeries(items: AnswerWithEval[], from: Date | null, now: Dat
     .map(([date, xs]) => {
       const voice = xs.filter((x) => x.answer.mode === "voice" && x.answer.activeMs);
       const voiceMs = voice.reduce((s, x) => s + (x.answer.activeMs ?? 0), 0);
-      const habitAnswers = voice.filter((x) => x.evaluation);
+      const habitAnswers = voice.filter((x) => x.evaluation && hasMeasuredAudio(x.answer));
       const habitMin = habitAnswers.reduce((m, x) => m + (x.answer.activeMs ?? 0) / 60000, 0);
       const habitCount = habitAnswers.reduce((s, x) => s + countedHabits(x.evaluation!.habits).length, 0);
       const scores = xs
-        .filter((x) => x.evaluation?.rubricVersion === currentRubric.version)
+        .filter((x) => x.evaluation?.rubricVersion === version)
         .map((x) => totalScore(x.evaluation!.dimensions, currentRubric.weights))
         .filter((v): v is number => v !== null);
+      const evaluated = xs.filter((x) => x.evaluation);
+      const habitsPerAnswer = evaluated.length ? Math.round((evaluated.reduce((s, x) => s + countedHabits(x.evaluation!.habits).length, 0) / evaluated.length) * 10) / 10 : null;
       const avgScore = average(scores);
       const avgDur = average(voice.map((x) => x.answer.activeMs!));
       return {
@@ -156,6 +174,7 @@ export function dailySeries(items: AnswerWithEval[], from: Date | null, now: Dat
         voiceMs,
         avgDurationMs: avgDur === null ? null : Math.round(avgDur),
         habitsPerMin: habitMin > 0 ? Math.round((habitCount / habitMin) * 10) / 10 : null,
+        habitsPerAnswer,
         avgScore: avgScore === null ? null : Math.round(avgScore),
         answers: xs.length,
       };

@@ -19,6 +19,7 @@ export type ExperienceRow = {
   lesson: string;
   created_at: string;
   updated_at: string;
+  is_sample?: boolean;
 };
 export type SessionRow = {
   id: string;
@@ -32,6 +33,7 @@ export type SessionRow = {
   status: InterviewSession["status"];
   created_at: string;
   completed_at: string | null;
+  is_sample?: boolean;
 };
 export type AnswerRow = {
   id: string;
@@ -52,6 +54,7 @@ export type AnswerRow = {
   status: Answer["status"];
   error: string | null;
   idempotency_key: string;
+  is_sample?: boolean;
 };
 export type EvaluationRow = {
   id: string;
@@ -86,6 +89,22 @@ export const toExperience = (r: ExperienceRow): Experience => ({
   lesson: r.lesson,
   createdAt: iso(r.created_at)!,
   updatedAt: iso(r.updated_at)!,
+  isSample: r.is_sample ?? false,
+});
+
+export const fromExperience = (e: Experience): ExperienceRow => ({
+  id: e.id,
+  user_id: e.userId,
+  title: e.title,
+  tags: e.tags,
+  situation: e.situation,
+  task: e.task,
+  action: e.action,
+  result: e.result,
+  lesson: e.lesson,
+  created_at: e.createdAt,
+  updated_at: e.updatedAt,
+  is_sample: e.isSample ?? false,
 });
 
 export const toSession = (r: SessionRow): InterviewSession => ({
@@ -100,6 +119,7 @@ export const toSession = (r: SessionRow): InterviewSession => ({
   status: r.status,
   createdAt: iso(r.created_at)!,
   completedAt: iso(r.completed_at),
+  isSample: r.is_sample ?? false,
 });
 
 export const fromSession = (s: InterviewSession): SessionRow => ({
@@ -114,6 +134,7 @@ export const fromSession = (s: InterviewSession): SessionRow => ({
   status: s.status,
   created_at: s.createdAt,
   completed_at: s.completedAt,
+  is_sample: s.isSample ?? false,
 });
 
 export const toAnswer = (r: AnswerRow): Answer => ({
@@ -135,6 +156,7 @@ export const toAnswer = (r: AnswerRow): Answer => ({
   status: r.status,
   error: r.error,
   idempotencyKey: r.idempotency_key,
+  isSample: r.is_sample ?? false,
 });
 
 const answerColumns: Record<keyof Omit<Answer, "id" | "userId" | "sessionId">, keyof AnswerRow> = {
@@ -153,6 +175,7 @@ const answerColumns: Record<keyof Omit<Answer, "id" | "userId" | "sessionId">, k
   status: "status",
   error: "error",
   idempotencyKey: "idempotency_key",
+  isSample: "is_sample",
 };
 
 export const fromAnswer = (a: Answer): AnswerRow => ({

@@ -1,14 +1,12 @@
 import "server-only";
 import { redirect } from "next/navigation";
-import { DEMO_USER_ID } from "./db/demo-repository";
 import { getRepository, type Repository } from "./db";
-import { getCurrentUser, isDemoMode, type AppUser } from "./auth";
+import { getCurrentUser, type AppUser } from "./auth";
 
 export type Viewer = {
   user: AppUser;
-  /** 저장소 조회에 쓰는 사용자 ID (데모 모드면 데모 ID) */
+  /** 저장소 조회에 쓰는 사용자 ID (로그인 계정 ID) */
   dataUserId: string;
-  demo: boolean;
   repo: Repository;
 };
 
@@ -16,10 +14,9 @@ export type Viewer = {
 export async function getViewer(): Promise<Viewer | null> {
   const user = await getCurrentUser();
   if (!user) return null;
-  const demo = await isDemoMode();
-  const repo = getRepository({ demo });
+  const repo = getRepository();
   if (!repo) return null;
-  return { user, demo, repo, dataUserId: demo ? DEMO_USER_ID : user.id };
+  return { user, repo, dataUserId: user.id };
 }
 
 /** 앱 페이지용: 비로그인이면 로그인 화면으로 이동 */
