@@ -266,3 +266,22 @@ npx playwright test            # unit + public(next start) + app(next dev, 테�
 - 마케팅 발송 시스템 (동의만 기록, 발송 없음), 만 14세 미만 확인 절차
 - 결제, 전문가 검토, 실제 합격 데이터
 - 공개 배포 전: 발표용 계정 삭제(`npm run demo:remove`), `APP_ENV=production`, `DEMO_ACCOUNT_ENABLED` 미설정
+
+## Vercel 배포
+
+1. Vercel → **Add New → Project** → GitHub `kanchoco/interviewfit` Import (Framework: Next.js, 설정 기본값 그대로)
+2. **Environment Variables**에 아래 값을 넣고 Deploy
+
+| 이름 | 값 |
+|---|---|
+| `SUPABASE_URL` | `https://whywexoggvdwgyfthjbn.supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase 비밀 키 (Sensitive로 저장) |
+| `GROQ_API_KEY` | 음성 전사·AI 평가를 쓸 때 |
+| `AUDIO_SIGNING_SECRET` | 임의의 긴 문자열 (`openssl rand -base64 32`) |
+| `APP_ENV` | 발표 기간 `demo-staging`, 발표 후 `production` |
+| `DEMO_ACCOUNT_ENABLED` | 발표 기간 `true`, 발표 후 삭제 |
+
+- `DEMO_TEST_PASSWORD`, `ENABLE_DEMO_SEED`, `DEMO_SEED_ALLOWED_DB`는 시드 스크립트용이라 Vercel에 넣지 않아요 (시드는 로컬에서 실행)
+- 환경변수를 바꾼 뒤에는 **Deployments → Redeploy**를 해야 반영돼요
+- **Settings → Functions → Function Region**을 Supabase 프로젝트 리전과 같은 곳으로 맞추면 화면이 빨라져요 (Supabase **Project Settings → General**에서 확인, 서울이면 `icn1`)
+- 발표 후: 로컬에서 `npm run demo:remove` → Vercel에서 `APP_ENV=production`, `DEMO_ACCOUNT_ENABLED` 삭제 → Redeploy

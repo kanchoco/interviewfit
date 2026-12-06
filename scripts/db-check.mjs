@@ -37,15 +37,16 @@ const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
 
 console.log("[테이블]");
 for (const t of ["profiles", "experiences", "interview_sessions", "answers", "evaluations", "consents", "app_users", "auth_sessions", "auth_attempts", "account_consents"]) {
-  const { count, error } = await admin.from(t).select("*", { count: "exact", head: true });
-  if (error) bad(`${t}: ${error.message} (마이그레이션을 실행했는지 확인)`);
+  // head 요청은 테이블이 없어도 오류 본문이 비어 있을 수 있어 limit(0) GET으로 확인
+  const { count, error } = await admin.from(t).select("*", { count: "exact" }).limit(0);
+  if (error || count === null) bad(`${t}: ${error?.message || "테이블 없음"} (마이그레이션을 실행했는지 확인)`);
   else ok(`${t} (${count}행)`);
 }
 
 console.log("\n[샘플 데이터 구분 컬럼]");
 for (const t of ["experiences", "interview_sessions", "answers"]) {
-  const { count, error } = await admin.from(t).select("*", { count: "exact", head: true }).eq("is_sample", true);
-  if (error) bad(`${t}.is_sample: ${error.message} (20261206000000_auth_and_demo.sql 실행 필요)`);
+  const { count, error } = await admin.from(t).select("*", { count: "exact" }).eq("is_sample", true).limit(0);
+  if (error || count === null) bad(`${t}.is_sample: ${error?.message || "컬럼 없음"} (20261206000000_auth_and_demo.sql 실행 필요)`);
   else ok(`${t}: 샘플 ${count}행`);
 }
 
@@ -76,11 +77,15 @@ if (anonKey) {
   const { error: insErr } = await anon.from("profiles").insert({ user_id: randomUUID() });
   if (!insErr) bad("anon 키로 profiles에 쓸 수 있어요. RLS를 확인하세요.");
   else ok("anon 쓰기 차단");
-  const { data: users } = await anon.from("app_users").select("id").limit(1);
-  if (users?.length) bad("anon 키로 app_users를 읽을 수 있어요. RLS를 확인하세요.");
+  // 테이블·함수가 아예 없으면(PGRST205/PGRST202) 차단 여부를 판단할 수 없음
+  const missing = (e) => e && (e.code === "PGRST205" || e.code === "PGRST202" || /schema cache/.test(e.message ?? ""));
+  const { data: users, error: usersErr } = await anon.from("app_users").select("id").limit(1);
+  if (missing(usersErr)) bad("app_users 테이블이 없어 확인할 수 없어요 (마이그레이션 실행 필요)");
+  else if (users?.length) bad("anon 키로 app_users를 읽을 수 있어요. RLS를 확인하세요.");
   else ok("anon 계정 테이블 차단");
   const { error: rpcErr } = await anon.rpc("if_create_account", { p_email: "x@example.com", p_username: "rlscheck", p_password_hash: "x", p_consents: [] });
-  if (!rpcErr) {
+  if (missing(rpcErr)) bad("if_create_account 함수가 없어 확인할 수 없어요 (마이그레이션 실행 필요)");
+  else if (!rpcErr) {
     bad("anon 키로 가입 함수를 실행할 수 있어요. 함수 권한을 확인하세요.");
     await admin.from("app_users").delete().eq("username", "rlscheck");
   } else ok("anon 가입 함수 실행 차단");
