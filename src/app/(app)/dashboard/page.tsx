@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card, EmptyState, MetricCard, PageBanner, Pill, SampleNotice } from "@/components/app/ui";
+import { Card, EmptyState, MetricCard, PageBanner, Pill } from "@/components/app/ui";
 import a from "@/components/app/app.module.css";
 import { TargetAirlineForm } from "@/components/settings/TargetAirlineForm";
 import { ButtonLink } from "@/components/ui/Button";
@@ -38,7 +38,6 @@ export default async function DashboardPage() {
 
   const diff = weekly.previousSamePeriodMs === null ? null : weekly.currentMs - weekly.previousSamePeriodMs;
   const lookup = questionLookup(sessions);
-  const hasSample = sessions.some((x) => x.isSample);
   const recommendation = weaknesses[0]
     ? { question: lookup(weaknesses[0].target.questionId), reason: weaknesses[0].reason, href: `/interview/${weaknesses[0].target.sessionId}?retry=${weaknesses[0].target.id}` }
     : null;
@@ -61,7 +60,6 @@ export default async function DashboardPage() {
         description="꾸준한 연습 기록이 쌓이면 나에게 필요한 연습을 추천해 드려요."
       />
 
-      {hasSample ? <SampleNotice /> : null}
       <section aria-labelledby="kpi-title" className={s.kpis}>
         <h2 id="kpi-title" className="sr-only">
           학습 지표

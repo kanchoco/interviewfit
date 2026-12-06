@@ -11,7 +11,6 @@ import { interviewPolicy } from "@/config/interview-policy";
 import { routes } from "@/config/routes";
 import { questionLookup } from "@/content/questions";
 import { rubricLabel } from "@/content/rubrics";
-import { SampleNotice } from "@/components/app/ui";
 import { dailySeries, durationBreakdown, findWeaknesses, joinEvaluations, recentAverageScore } from "@/domain/insights";
 import { average, durationClassLabel, formatDuration, kstDateKey, kstWeekStart, rangeStart, type RangeKey } from "@/domain/metrics";
 import { requirePageViewer } from "@/lib/viewer";
@@ -78,7 +77,6 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
   const perMinPoints = series.filter((p) => p.habitsPerMin !== null).map((p) => ({ label: md(p.date), value: p.habitsPerMin! }));
   const habitByMinute = perMinPoints.length > 0;
   const habitPoints = habitByMinute ? perMinPoints : series.filter((p) => p.habitsPerAnswer !== null).map((p) => ({ label: md(p.date), value: p.habitsPerAnswer! }));
-  const hasSample = items.some((x) => x.answer.isSample);
   const scorePoints = series.filter((p) => p.avgScore !== null).map((p) => ({ label: md(p.date), value: p.avgScore! }));
   const durPoints = series.filter((p) => p.avgDurationMs !== null).map((p) => ({ label: md(p.date), value: Math.round(p.avgDurationMs! / 1000) }));
   const breakdown = durationBreakdown(voice);
@@ -113,7 +111,6 @@ export default async function ProgressPage({ searchParams }: { searchParams: Pro
         </div>
       ) : (
         <div className={a.stack}>
-          {hasSample ? <SampleNotice /> : null}
           <div className={s.kpis}>
             <MetricCard icon="clock" label="누적 인터뷰 시간" value={totalMs ? formatDuration(totalMs) : "—"} sub="음성 답변의 실제 녹음 시간 합계 (재답변 포함, 텍스트 제외)" />
             <MetricCard icon="waveform" label="평균 답변 시간" badge={`${interviewPolicy.recommendedMinSec}~${interviewPolicy.recommendedMaxSec}초 권장`} value={avgDur ? formatDuration(avgDur) : "—"} sub={`음성 답변 ${voice.length}개 기준`} />

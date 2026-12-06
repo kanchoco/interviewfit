@@ -81,7 +81,7 @@ test.describe("회원가입", () => {
     // 상세 보기 dialog: 위탁 안내(체크 없음), 이용약관에서 '동의'
     await page.getByRole("button", { name: "개인정보 처리 위탁 안내 자세히 보기" }).click();
     const dialog = page.getByRole("dialog");
-    await expect(dialog).toContainText("필수 동의로 받지 않습니다");
+    await expect(dialog).toContainText("Supabase");
     await expect(dialog.getByRole("button", { name: "동의" })).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -141,7 +141,7 @@ test.describe("회원가입", () => {
       expect(JSON.stringify(db)).not.toContain(PASSWORD);
       const consents = db.accountConsents.filter((c: { userId: string }) => c.userId === user.id);
       expect(consents.map((c: { purpose: string; agreed: boolean }) => `${c.purpose}:${c.agreed}`).sort()).toEqual(["marketing:false", "privacy_collection:true", "terms:true"]);
-      expect(consents.every((c: { version: string; decidedAt: string }) => c.version === "draft-2026-12-06" && !!c.decidedAt)).toBe(true);
+      expect(consents.every((c: { version: string; decidedAt: string }) => c.version === "2026-12-07" && !!c.decidedAt)).toBe(true);
     }
     const dup = await request.post("/api/auth/signup", { data: { ...base, email: `x${id}@example.com`, consents: { terms: true, privacy_collection: true } } });
     expect(dup.status()).toBe(409);

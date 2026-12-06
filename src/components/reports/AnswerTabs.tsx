@@ -88,7 +88,6 @@ function AttemptDetail({ a }: { a: AttemptView }) {
   const dc = classifyAnswerDuration(a.mode === "voice" ? a.activeMs : null);
   const synthetic = a.durationSource === "synthetic_fixture";
   const rate = a.mode === "voice" && !synthetic ? speakingRate(a.transcript, a.activeMs) : null;
-  const notAi = ev?.modelVersion === "fixture-not-ai";
   const total = ev ? totalScore(ev.dimensions, currentRubric.weights) : null;
   const evidence = ev ? ev.dimensions.flatMap((d) => d.evidence) : [];
 
@@ -107,7 +106,6 @@ function AttemptDetail({ a }: { a: AttemptView }) {
             권장 {interviewPolicy.recommendedMinSec}~{interviewPolicy.recommendedMaxSec}초
           </p>
           {a.mode === "text" ? <p className={s.footnote}>텍스트 답변은 답변 시간을 측정하지 않아요.</p> : null}
-          {synthetic ? <p className={s.footnote}>발표용 샘플의 합성 시간이에요. 실제 녹음으로 잰 값이 아니에요.</p> : null}
           {a.durationSource === "transcription" || a.durationSource === "audio_metadata" ? (
             <p className={s.footnote}>{a.durationSource === "audio_metadata" ? "녹음 파일 길이로" : "전사 길이로"} 서버에서 확인한 값이에요.</p>
           ) : null}
@@ -123,7 +121,7 @@ function AttemptDetail({ a }: { a: AttemptView }) {
               : a.mode === "text"
                 ? "텍스트 답변은 측정하지 않아요."
                 : synthetic
-                  ? "샘플 기록은 음성 파일 없이 합성 시간만 있어 말하기 속도를 계산하지 않아요."
+                  ? "음성 파일이 없어 측정하지 않았어요."
                   : "전사된 음성이 있어야 측정할 수 있어요."}
           </p>
         </div>
@@ -132,7 +130,7 @@ function AttemptDetail({ a }: { a: AttemptView }) {
             <Icon name="chart" size={16} /> 종합 점수
           </p>
           <p className={s.metricValue}>{total !== null ? `${total}점` : "측정 불가"}</p>
-          <p className={s.footnote}>{ev ? rubricLabel(ev.rubricVersion) : currentRubric.label}{notAi ? " · AI 평가 아님" : ""} · 합격 여부와 무관해요.</p>
+          <p className={s.footnote}>{ev ? rubricLabel(ev.rubricVersion) : currentRubric.label} · 합격 여부와 무관해요.</p>
         </div>
       </div>
 
@@ -152,7 +150,7 @@ function AttemptDetail({ a }: { a: AttemptView }) {
         {a.audioUrl ? (
           <AnswerAudioPlayer src={a.audioUrl} />
         ) : a.mode === "voice" ? (
-          <p className={s.footnote}>{a.isSample ? "샘플 기록이라 음성 파일이 없어요. 재생할 수 없어요." : "재생할 음성 파일이 없어요."}</p>
+          <p className={s.footnote}>재생할 음성 파일이 없어요.</p>
         ) : null}
         {a.segments?.length ? (
           <details className={s.segments}>
@@ -184,7 +182,6 @@ function AttemptDetail({ a }: { a: AttemptView }) {
             <h3>답변 분석</h3>
             <span className={s.muted}>
               {ev ? rubricLabel(ev.rubricVersion) : currentRubric.label}
-              {notAi ? " · AI 평가 아님" : ""}
             </span>
           </div>
           {ev ? (

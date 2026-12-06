@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { draftNotice, type LegalDoc } from "@/content/legal";
+import type { LegalDoc } from "@/content/legal";
 import { LegalBody } from "./LegalBody";
 import s from "./auth.module.css";
 
@@ -28,7 +28,6 @@ export function ConsentDialog({ doc, onClose, onAgree }: { doc: LegalDoc | null;
             </button>
           </div>
           <div className={s.dialogBody}>
-            <p className={s.draft}>{draftNotice}</p>
             <LegalBody blocks={doc.blocks} />
           </div>
           <div className={s.dialogFoot}>

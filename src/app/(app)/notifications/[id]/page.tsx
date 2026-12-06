@@ -35,7 +35,7 @@ export default async function NotificationDetailPage({ params }: { params: Promi
         </span>
         <span className={s.tagRow}>
           <span className={s.typeTag}>{typeLabels[n.type]}</span>
-          {n.isDemo ? <span className={s.sampleTag}>발표용 샘플 알림</span> : null}
+          {n.isDemo ? <span className={s.sampleTag}>샘플</span> : null}
         </span>
         <h1 id="notification-title" className={s.detailTitle}>
           {n.title}

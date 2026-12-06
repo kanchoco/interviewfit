@@ -112,15 +112,3 @@ export function ErrorState({ title = "문제가 생겼어요.", description, act
 export function Pill({ tone = "neutral", children }: { tone?: "neutral" | "good" | "warn" | "bad" | "brand" | "planned"; children: ReactNode }) {
   return <span className={`${s.pill} ${s[`pill_${tone}`]}`}>{children}</span>;
 }
-
-/** 발표용 합성 샘플이 섞여 있음을 알리는 안내 (학습 기록과 구분) */
-export function SampleNotice({ children }: { children?: ReactNode }) {
-  return (
-    <p className={s.sampleNotice} role="note">
-      <Icon name="alert-circle" size={17} />
-      <span>
-        {children ?? "발표용 합성 샘플 기록이 포함되어 있어요. 실제 AI 평가나 전문가 평가가 아니며, 샘플에는 음성 파일이 없어요."}
-      </span>
-    </p>
-  );
-}
